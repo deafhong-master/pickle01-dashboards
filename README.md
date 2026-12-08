@@ -1,4 +1,4 @@
-# 📊 pickle-dashboards
+# 📊 pickle01-dashboards
 
 미니앱 4종의 정적 사본을 GitHub Pages로 서비스하는 저장소입니다.
 페이지는 `scripts/sync_github_pages.sh`가 미니앱 게시 직후 자동으로 갱신합니다.
