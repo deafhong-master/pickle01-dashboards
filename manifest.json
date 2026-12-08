@@ -1,0 +1,34 @@
+{
+  "generated_kst": "2026-12-08 15:21",
+  "site": "https://deafhong-master.github.io/pickle-dashboards/",
+  "apps": [
+    {
+      "dir": "krx-watchlist",
+      "title": "한국장 관심종목",
+      "desc": "거래량 급증 스크리닝·추적 종목 일별 흐름·주도주 분석",
+      "path": "apps/krx-watchlist/",
+      "updated": "2026-12-07 16:59"
+    },
+    {
+      "dir": "ict-tracker",
+      "title": "ICT 세션·매크로 통계",
+      "desc": "골드·나스닥100 세션 통계, 킬존 매크로, 세션 차트",
+      "path": "apps/ict-tracker/",
+      "updated": "2026-12-08 15:14"
+    },
+    {
+      "dir": "us-dividends",
+      "title": "미장 배당주·리밸런싱",
+      "desc": "미국 배당주 72 + 배당 ETF 8종목 점검과 리밸런싱 가이드",
+      "path": "apps/us-dividends/",
+      "updated": "2026-12-07 23:33"
+    },
+    {
+      "dir": "holiday-events",
+      "title": "휴일에 뭐하지?",
+      "desc": "전국 행사·축제를 날짜·지역·무료 여부로 골라 보기",
+      "path": "apps/holiday-events/",
+      "updated": "2026-12-08"
+    }
+  ]
+}

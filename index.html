@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>대시보드 포털 · 4개 사이트</title>
+<style>
+  :root{
+    --bg:#F5F3EE;
+    --bg2:#EDE9E0;
+    --card:#FFFDF9;
+    --ink:#14171C;
+    --ink2:#414750;
+    --muted:#86806F;
+    --line:#DED7C7;
+    --line2:#EBE6DA;
+    --shadow:0 1px 0 rgba(20,23,28,.04), 0 18px 40px -28px rgba(20,23,28,.55);
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:-apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    --c1:#0B5F4A; --c1s:#DFEDE6;
+    --c2:#9C6E14; --c2s:#F2E6C6;
+    --c3:#1B6A49; --c3s:#E1EBDE;
+    --c4:#C8781A; --c4s:#F7E3C4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1117;
+      --bg2:#11161D;
+      --card:#161B22;
+      --ink:#F2EFE7;
+      --ink2:#B9C0CB;
+      --muted:#8B93A0;
+      --line:#28303A;
+      --line2:#1F262E;
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 20px 44px -30px rgba(0,0,0,.9);
+      --c1:#5FD3AE; --c1s:#123027;
+      --c2:#E6C173; --c2s:#312817;
+      --c3:#77D2A6; --c3s:#132A20;
+      --c4:#F0B45F; --c4s:#322413;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 520px at 12% -8%, color-mix(in oklab, var(--c1s) 70%, transparent), transparent 70%),
+      radial-gradient(900px 460px at 92% -4%, color-mix(in oklab, var(--c4s) 60%, transparent), transparent 72%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+  }
+  main{width:100%; max-width:960px; margin:0 auto; padding:clamp(28px,7vw,72px) clamp(18px,4vw,32px) 0; flex:1}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--muted); border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; background:color-mix(in oklab, var(--card) 70%, transparent);
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px color-mix(in oklab,var(--c1) 22%, transparent)}
+  h1{
+    margin:18px 0 10px; font-size:clamp(28px,6vw,44px); line-height:1.12; letter-spacing:-.02em; font-weight:700;
+  }
+  h1 .thin{font-weight:400; color:var(--ink2)}
+  .lede{margin:0; max-width:56ch; color:var(--ink2); font-size:clamp(14px,2.6vw,16.5px)}
+  .meta-line{margin-top:14px; display:flex; flex-wrap:wrap; gap:6px 16px; font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+  .grid{display:grid; grid-template-columns:1fr; gap:14px; margin:clamp(24px,5vw,40px) 0 0}
+  @media (min-width:620px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  a.card{
+    display:flex; flex-direction:column; gap:12px;
+    text-decoration:none; color:inherit;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px 20px 18px; box-shadow:var(--shadow);
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    position:relative; overflow:hidden;
+    min-height:172px;
+  }
+  a.card::after{
+    content:""; position:absolute; inset:0 auto auto 0; height:3px; width:100%;
+    background:linear-gradient(90deg, var(--accent), transparent 78%); opacity:.85;
+  }
+  @media (hover:hover){ a.card:hover{transform:translateY(-3px); border-color:color-mix(in oklab, var(--accent) 45%, var(--line))} }
+  a.card:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+  .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .badge{
+    width:38px; height:38px; flex:0 0 38px; border-radius:11px;
+    display:grid; place-items:center; font-size:19px;
+    background:var(--accent-soft); border:1px solid color-mix(in oklab, var(--accent) 22%, transparent);
+  }
+  .go{font-family:var(--mono); font-size:11px; letter-spacing:.08em; color:var(--muted); white-space:nowrap; padding-top:4px}
+  .card h2{margin:0; font-size:17.5px; letter-spacing:-.01em; font-weight:650}
+  .card p{margin:0; color:var(--ink2); font-size:13.5px; line-height:1.52}
+  .card-foot{margin-top:auto; padding-top:10px; border-top:1px dashed var(--line2); display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .stamp{font-family:var(--mono); font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:6px}
+  .stamp b{font-weight:500; color:var(--ink2)}
+  .path{font-family:var(--mono); font-size:10.5px; color:var(--muted); opacity:.8}
+  .c1{--accent:var(--c1); --accent-soft:var(--c1s)}
+  .c2{--accent:var(--c2); --accent-soft:var(--c2s)}
+  .c3{--accent:var(--c3); --accent-soft:var(--c3s)}
+  .c4{--accent:var(--c4); --accent-soft:var(--c4s)}
+  footer{
+    width:100%; max-width:960px; margin:0 auto; padding:28px clamp(18px,4vw,32px) 34px;
+    display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
+    font-size:12px; color:var(--muted);
+  }
+  footer a{color:var(--ink2); text-decoration:none; border-bottom:1px solid var(--line)}
+  footer .sync{font-family:var(--mono); font-size:11px}
+  .note{margin-top:18px; font-size:12px; color:var(--muted); max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow"><span class="dot"></span>GitHub Pages · static</span>
+  <h1>내 대시보드 <span class="thin">4종</span></h1>
+  <p class="lede">한국장·미국장·골드·휴일 행사를 한곳에서. 각 페이지는 미니앱과 같은 데이터를 쓰고, 리포트가 갱신될 때마다 자동으로 다시 올라갑니다.</p>
+  <div class="meta-line">
+    <span id="syncState">동기화 시각 확인 중…</span>
+    <span>자동 갱신 · 수동 갱신 모두 가능</span>
+  </div>
+
+  <div class="grid">
+    <a class="card c1" href="apps/krx-watchlist/">
+      <div class="card-top">
+        <span class="badge">📈</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>한국장 관심종목</h2>
+      <p>거래량 급증 스크리닝, 전조·돌파 후보, 추적 종목의 일별 흐름과 오늘의 주도주·주도 섹터.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="krx-watchlist">—</b></span>
+        <span class="path">apps/krx-watchlist/</span>
+      </div>
+    </a>
+
+    <a class="card c2" href="apps/ict-tracker/">
+      <div class="card-top">
+        <span class="badge">🥇</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>ICT 세션·매크로 통계</h2>
+      <p>골드·나스닥100의 아시아·런던·NY 세션 통계, 킬존 5M 매크로, 세션 캔들차트와 일별 기록.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="ict-tracker">—</b></span>
+        <span class="path">apps/ict-tracker/</span>
+      </div>
+    </a>
+
+    <a class="card c3" href="apps/us-dividends/">
+      <div class="card-top">
+        <span class="badge">💵</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>미장 배당주·리밸런싱</h2>
+      <p>미국 배당주 72 + 배당 ETF 8종목 점검. 배당수익률·현금흐름 커버리지와 확대/축소 후보.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="us-dividends">—</b></span>
+        <span class="path">apps/us-dividends/</span>
+      </div>
+    </a>
+
+    <a class="card c4" href="apps/holiday-events/">
+      <div class="card-top">
+        <span class="badge">🎉</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>휴일에 뭐하지?</h2>
+      <p>전국 행사·축제를 날짜·지역·무료 여부로 골라 보기. 주최 측 공개 자료로 확인한 일정만.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="holiday-events">—</b></span>
+        <span class="path">apps/holiday-events/</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="note">정보 제공용 페이지입니다. 투자 판단과 매매는 본인 몫이며, 시세·행사 정보는 각 페이지에 적힌 기준 시각의 값입니다.</p>
+</main>
+
+<footer>
+  <span class="sync" id="footSync">—</span>
+  <a href="https://github.com/deafhong-master/pickle-dashboards" target="_blank" rel="noopener">저장소 · deafhong-master/pickle-dashboards</a>
+</footer>
+
+<script>
+(function(){
+  var LABEL = {
+    "krx-watchlist":"한국장 관심종목",
+    "ict-tracker":"ICT 세션·매크로 통계",
+    "us-dividends":"미장 배당주·리밸런싱",
+    "holiday-events":"휴일에 뭐하지?"
+  };
+  function put(el, txt){ if (el) el.textContent = txt; }
+
+  fetch("manifest.json", {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("manifest " + r.status); return r.json(); })
+    .then(function(m){
+      (m.apps || []).forEach(function(a){
+        var el = document.querySelector('[data-updated="' + a.dir + '"]');
+        put(el, a.updated || "—");
+      });
+      var when = m.generated_kst || "—";
+      put(document.getElementById("syncState"), "마지막 동기화 " + when + " KST");
+      put(document.getElementById("footSync"), "자동 동기화 · " + when + " KST");
+    })
+    .catch(function(){
+      put(document.getElementById("syncState"), "동기화 정보를 읽지 못했습니다 (페이지는 정상)");
+      put(document.getElementById("footSync"), "자동 동기화 연결됨");
+    });
+
+  // 카드마다 마지막 갱신 시각을 data.json 에서도 한 번 더 확인 (manifest 가 없을 때 대비)
+  document.querySelectorAll('[data-updated]').forEach(function(el){
+    var dir = el.getAttribute("data-updated");
+    if (el.textContent !== "—") return;
+    fetch("apps/" + dir + "/data.json", {cache:"no-store"})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || el.textContent !== "—") return;
+        var v = j.updated_at || j.generatedAtKst || j.updated || j.collected || "";
+        if (v) el.textContent = String(v).replace("T", " ").replace(/(\+09:00|Z)$/, "").slice(0, 16);
+      })
+      .catch(function(){});
+  });
+})();
+</script>
+</body>
+</html>
