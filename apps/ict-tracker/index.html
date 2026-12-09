@@ -771,7 +771,7 @@
     if(CX_ARCH.months[m]){ if(cb) cb(true); return; }
     if(CX_ARCH.loading[m]) return;
     CX_ARCH.loading[m] = true;
-    cxArchScript('archive/' + m + '.js', function(ok){
+    cxArchScript('archive/' + m + '.js?v=' + cxArchVer(), function(ok){
       CX_ARCH.loading[m] = false;
       if(!ok || !CX_ARCH.months[m]){ CX_ARCH.errMonth = m; }
       if(cb) cb(!!CX_ARCH.months[m]);
@@ -786,6 +786,12 @@
     CX_ARCH.errMonth = null;
     try{ cxArchRepaintAll(); }catch(e){}
   };
+  /* 아카이브 파일 캐시 키 — publish 마다 바뀌는 인덱스 생성 시각을 쓴다 */
+  function cxArchVer(){
+    var g = (CX_ARCH.idx && CX_ARCH.idx.generated_at) || '';
+    var v = String(g).replace(/[^0-9]/g, '').slice(0, 12);
+    return v || '1';
+  }
   function cxArchRepaintAll(){
     var any = false;
     (D.symbols || []).forEach(function(s, i){
