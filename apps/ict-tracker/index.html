@@ -787,15 +787,18 @@
     try{ cxArchRepaintAll(); }catch(e){}
   };
   function cxArchRepaintAll(){
+    var any = false;
     (D.symbols || []).forEach(function(s, i){
       try{
         var st = cxSt(i);
         if(st.archWant && String(st.archWant).slice(0,7) === String(st.archMonth || '')){
           if(cxArchApply(s, st, st.archWant)) st.archWant = null;
         }
-        if(st.archOpen || st.archDate) cxRepaint(i, s);
+        if(st.archOpen || st.archDate) any = true;
       }catch(e){}
     });
+    // 카드 안의 요약(스윕·타일·세션 레인지)도 그 날짜 기준으로 다시 그린다
+    if(any){ try{ renderCards(); }catch(e){} }
   }
   function cxArchMonthOf(st){
     var idx = CX_ARCH.idx;
@@ -838,8 +841,25 @@
             macros:raw.macros || [], bars:bs, step:raw.tf[tf].step || 15,
             last_min:bs[bs.length - 1][0], res:raw.res, arch:true};
   }
-  function cxArchApply(s, st, d){
-    var raw = cxArchRaw(s, d);
+  /* 아카이브 세션 → 카드의 focus 레코드 모양 (스윕·구간·요약을 그 날짜 것으로) */
+  function cxArchFocus(raw){
+    if(!raw) return null;
+    var sg = raw.seg || {};
+    var sc = raw.scenario;
+    return {
+      date: raw.date, complete: raw.complete, resolution: raw.resolution,
+      day_high: raw.day_high, day_low: raw.day_low, day_range: raw.day_range, change_pct: raw.change_pct,
+      asia: sg.asia || null, london_kz: sg.london_kz || null, london: sg.london || null,
+      ny_am: sg.ny_am || null, ny_pm: sg.ny_pm || null, ny: sg.ny || null,
+      pdh: raw.pdh, pdl: raw.pdl,
+      sweep: {scenario: sc, high: (sc === 'high' || sc === 'both'), low: (sc === 'low' || sc === 'both')},
+      london_dir: raw.london_dir, ny_am_dir: raw.ny_am_dir, ny_vs_london: raw.ny_vs_london,
+      ny_leg: (raw.ny_leg_pct == null ? null : {delta: raw.ny_leg_delta, pct_of_asia: raw.ny_leg_pct}),
+      macros: raw.macros || [], notes: raw.notes || [],
+      progress: {asia: true, london: true, ny_am: true, ny_pm: true}, arch: true
+    };
+  }
+  function cxArchApply(s, st, d){    var raw = cxArchRaw(s, d);
     if(!raw) return false;
     var order = ['5m', '15m', '1h'], have = raw.tf || {}, pick = null;
     for(var k = 0; k < order.length; k++){ if(have[order[k]] && (have[order[k]].bars || []).length){ pick = order[k]; break; } }
@@ -858,12 +878,12 @@
     st.archMonth = String(d).slice(0, 7);
     if(cxArchRaw(s, d)){
       cxArchApply(s, st, d);
-      cxRepaint(i, s);
+      try{ renderCards(); }catch(e){}
       return;
     }
     st.archWant = d;
-    cxArchEnsureMonth(st.archMonth, function(){ try{ cxRepaint(i, s); }catch(e){} });
-    cxRepaint(i, s);
+    cxArchEnsureMonth(st.archMonth, function(){ try{ renderCards(); }catch(e){} });
+    try{ renderCards(); }catch(e){}
   }
   var CX_EASY = {
     asia:'다음 방향을 준비하는 박스권이에요(유동성 축적)',
@@ -1584,7 +1604,14 @@
           b.addEventListener('click', function(){
             var v = b.getAttribute(attr) || '';
             if(attr === 'data-cxtf'){ if(!v || v === st.tf) return; st.tf = v; st.mac = null; st.fix = 0; }
-            else if(attr === 'data-cxsess'){ if(!v) return; st.archDate = null; st.date = v; st.mac = null; st.fix = 0; }
+            else if(attr === 'data-cxsess'){
+              if(!v) return;
+              st.date = v; st.mac = null; st.fix = 0;
+              // 아카이브에만 있는 날짜를 누르면 과거 보기를 유지한다
+              var inBase = false;
+              cxList(s, st.tf).forEach(function(x){ if(x.date === v) inBase = true; });
+              st.archDate = inBase ? null : (cxArchRaw(s, v) ? v : null);
+            }
             else { st.mac = (v && st.mac !== v) ? v : null; }
             cxRepaint(i, s);
           });
@@ -1607,7 +1634,7 @@
       var cb = root.querySelector('[data-cxarchclear]');
       if(cb) cb.addEventListener('click', function(){
         st.archDate = null; st.archWant = null; st.date = null; st.mac = null; st.fix = 0;
-        cxRepaint(i, s);
+        try{ renderCards(); }catch(e){}
       });
       var ds = root.querySelectorAll('[data-cxarchdate]');
       for(var q2 = 0; q2 < ds.length; q2++){(function(b){
@@ -1618,8 +1645,8 @@
         var v = ms.value;
         if(!v) return;
         st.archMonth = v; st.archDate = null; st.archWant = null;
-        cxArchEnsureMonth(v, function(){ try{ cxRepaint(i, s); }catch(e){} });
-        cxRepaint(i, s);
+        cxArchEnsureMonth(v, function(){ try{ renderCards(); }catch(e){} });
+        try{ renderCards(); }catch(e){}
       });
     }
     var box = document.getElementById('cx-plot-' + i);
@@ -1689,7 +1716,11 @@
 
   /* ── 심볼 카드 ───────────────────────────── */
   function card(s, idx){
-    var f = s.focus || {};
+    var stC = cxSt(idx);
+    var archRaw = stC.archDate ? cxArchRaw(s, stC.archDate) : null;
+    var archF = cxArchFocus(archRaw);
+    var f = archF || s.focus || {};
+    var sView = archF ? {focus: archF, decimals: s.decimals, price: null} : s;
     var bias = s.bias;
     var isNas = s.short === 'NAS100';
     var sw = f.sweep || {};
@@ -1748,14 +1779,14 @@
       '</div>'+
       '<div class="verdict"><span class="lbl">'+pk('런던 다음 뉴욕','런던 → NY')+'</span>'+
         '<span class="vd '+(out||'none')+'">'+outTxt+'</span>'+
-        (legPct!=null && f.ny_leg ? '<span class="mini">런던 마감 '+p(f.london.close,s)+' → '+pk('뉴욕 오전 마감 ','NY AM 마감 ')+p(f.ny_am.close,s)+' ('+((f.ny_leg.delta>0?'+':'')+p(f.ny_leg.delta,s))+pk(', 아시아 폭의 ',' 아시아 범위의 ')+pct(legPct)+')</span>' : '')+
+        (legPct!=null && f.ny_leg && f.london && f.ny_am ? '<span class="mini">런던 마감 '+p(f.london.close,s)+' → '+pk('뉴욕 오전 마감 ','NY AM 마감 ')+p(f.ny_am.close,s)+' ('+((f.ny_leg.delta>0?'+':'')+p(f.ny_leg.delta,s))+pk(', 아시아 폭의 ',' 아시아 범위의 ')+pct(legPct)+')</span>' : '')+
       '</div>'+
       (!f.complete && s.last_complete ? '<div class="verdict" style="padding-top:6px"><span class="lbl" style="opacity:.7">'+pk('지난번 마감 ','직전 완료 ')+s.last_complete.date.slice(5).replace('-','.')+'</span>'+
         '<span class="chip">'+scK(s.last_complete.scenario)+'</span>'+
         '<span class="vd '+(s.last_complete.ny_vs_london||'none')+'">'+outK(s.last_complete.ny_vs_london)+'</span>'+
         '<span class="mini">'+pk('뉴욕 오전 변화 = 아시아 폭의 ','NY 다리 아시아범위의 ')+pct(s.last_complete.ny_leg_pct)+'</span></div>' : '')+
       cxPanel(s, idx)+
-      '<div class="rmap-wrap"><div class="rmap-title"><span>'+pk('시간대별 오간 가격 폭','세션 레인지')+' · '+(f.date||'')+(f.complete?'':' (진행 중)')+'</span><span>'+swTxt+'</span></div>'+rangeMap(s)+'</div>'+
+      '<div class="rmap-wrap"><div class="rmap-title"><span>'+pk('시간대별 오간 가격 폭','세션 레인지')+' · '+(f.date||'')+(f.complete?'':' (진행 중)')+(archF?' · 📅 과거':'')+'</span><span>'+swTxt+'</span></div>'+rangeMap(sView)+'</div>'+
       '<div class="grid2">'+tiles+'</div>'+
       '<div class="sweeps">'+
         '<div class="sw-line"><span class="lab">'+pk('런던 때 아시아 고점을 찍고 내려왔나','런던 → 아시아 고점 스윕')+'</span><span class="sw-tag '+(sw.high?'on':'off')+'">'+(sw.high?pk('찔렀음','스윕'):pk('안 찔렀음','없음'))+'</span></div>'+
@@ -1763,11 +1794,14 @@
         '<div class="sw-line"><span class="lab">'+pk('어제 최고점 ','PDH ')+'<span class="mini">'+p(f.pdh,s)+'</span> · '+pk('런던/뉴욕에서 찍었나','런던 스윕 / NY 스윕')+'</span><span class="sw-tag '+(f.london_swept_pdh?'on':'off')+'">L '+(f.london_swept_pdh?'✓':'–')+'</span> <span class="sw-tag '+(f.ny_swept_pdh?'on':'off')+'">NY '+(f.ny_swept_pdh?'✓':'–')+'</span></div>'+
         '<div class="sw-line"><span class="lab">'+pk('어제 최저점 ','PDL ')+'<span class="mini">'+p(f.pdl,s)+'</span> · '+pk('런던/뉴욕에서 찍었나','런던 스윕 / NY 스윕')+'</span><span class="sw-tag '+(f.london_swept_pdl?'on':'off')+'">L '+(f.london_swept_pdl?'✓':'–')+'</span> <span class="sw-tag '+(f.ny_swept_pdl?'on':'off')+'">NY '+(f.ny_swept_pdl?'✓':'–')+'</span></div>'+
       '</div>'+
-      '<div class="sec-head" style="margin:8px 13px 0"><h2>'+pk('급등락 때 비어 있는 가격대 · 세력 흔적','4H FVG · OB')+'</h2><span class="hint">'+pk('안 메워진 것부터','미체결 우선')+'</span></div>'+
-      '<div class="sweeps" style="border-top:0;padding-top:2px">'+(fvg+ob || '<div class="mini">'+pk('표시할 가격대가 없어요','표시할 갭/블록이 없습니다')+'</div>')+'</div>'+
-      (fvg5 ? '<div class="sec-head" style="margin:8px 13px 0"><h2>'+pk('오늘 5분봉 빈 가격대','오늘의 5M FVG')+'</h2><span class="hint">'+pk('안 메워진 것','미체결')+'</span></div><div class="sweeps" style="border-top:0;padding-top:2px">'+fvg5+'</div>' : '')+
+      (archF
+        ? '<div class="sweeps" style="padding-top:6px"><div class="mini">📅 '+esc(pk('과거 세션을 보는 중이라 지금 시장의 4시간 빈 가격대·흔적과 오늘의 5분봉 빈 가격대는 감췄어요. 차트·매크로·요약은 고른 날짜 기준입니다.',
+            '과거 세션 보기 중 — 실시간 4H FVG/OB·오늘 5M FVG 숨김'))+'</div></div>'
+        : '<div class="sec-head" style="margin:8px 13px 0"><h2>'+pk('급등락 때 비어 있는 가격대 · 세력 흔적','4H FVG · OB')+'</h2><span class="hint">'+pk('안 메워진 것부터','미체결 우선')+'</span></div>'+
+          '<div class="sweeps" style="border-top:0;padding-top:2px">'+(fvg+ob || '<div class="mini">'+pk('표시할 가격대가 없어요','표시할 갭/블록이 없습니다')+'</div>')+'</div>'+
+          (fvg5 ? '<div class="sec-head" style="margin:8px 13px 0"><h2>'+pk('오늘 5분봉 빈 가격대','오늘의 5M FVG')+'</h2><span class="hint">'+pk('안 메워진 것','미체결')+'</span></div><div class="sweeps" style="border-top:0;padding-top:2px">'+fvg5+'</div>' : ''))+
       '<div class="sec-head" style="margin:8px 13px 0"><h2>'+pk('5분봉 변동성 구간','5M 매크로')+'</h2><span class="hint">'+((f.macro_hits!=null)?(pk('크게 튄 곳 '+f.macro_hits+'번','포착 '+f.macro_hits+'건')):'')+'</span></div>'+
-      '<div class="macros">'+macroRows(s)+'</div>'+
+      '<div class="macros">'+macroRows(sView)+'</div>'+
       (f.notes && f.notes.length ? '<div class="sweeps" style="border-top:1px solid var(--line-soft)">'+f.notes.map(function(n){return '<div class="mini">· '+esc(easyNote(n))+'</div>';}).join('')+'</div>' : '')+
     '</article>';
   }
