@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-09 07:02",
+  "generated_kst": "2026-12-09 13:02",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -14,7 +14,7 @@
       "title": "ICT 세션·매크로 통계",
       "desc": "골드·나스닥100 세션 통계, 킬존 매크로, 세션 차트",
       "path": "apps/ict-tracker/",
-      "updated": "2026-12-09 07:01"
+      "updated": "2026-12-09 12:59"
     },
     {
       "dir": "us-dividends",

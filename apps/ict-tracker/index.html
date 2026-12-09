@@ -385,6 +385,30 @@
   .cx-foot{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-family:var(--mono);font-size:8.5px;color:var(--muted)}
   .cx-hint{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.4}
 
+  /* ── 과거 세션 불러오기 ─────────────────────── */
+  .cx-arch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 0 0}
+  .cx-arch-btn{font-family:var(--sans);font-size:10px;font-weight:700;padding:4px 9px 3px;border:1px dashed var(--line);
+    border-radius:999px;background:var(--panel-2);color:var(--ink-2);display:inline-flex;align-items:baseline;gap:2px}
+  .cx-arch-btn[aria-expanded="true"]{border-style:solid;background:var(--ink);color:var(--panel)}
+  .cx-arch-btn small{font-family:var(--mono);font-size:8px;font-weight:400;opacity:.75}
+  .cx-arch-clear{font-family:var(--mono);font-size:9px;padding:3px 7px 2px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel)}
+  .cx-arch-body{margin-top:5px;padding:6px 7px;border:1px solid var(--line-soft);border-radius:3px;background:var(--panel-2);min-width:0}
+  .cx-arch-m{display:inline-flex;align-items:center;gap:4px;font-size:9px;color:var(--muted);font-family:var(--sans)}
+  .cx-arch-m select{font-family:var(--mono);font-size:10px;padding:2px 4px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+  .cx-arch-days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:5px;padding-bottom:2px}
+  .cx-arch-days::-webkit-scrollbar{display:none}
+  .cx-arch-day{flex:0 0 auto;font-family:var(--mono);font-size:9.5px;padding:3px 6px;border:1px solid var(--line);border-radius:2px;
+    background:var(--panel);color:var(--muted);line-height:1.2}
+  .cx-arch-day.h1{color:var(--muted);border-style:dashed}
+  .cx-arch-day.on{border-color:var(--ink);color:var(--ink);background:var(--panel);font-weight:700}
+  .cx-arch-day i{font-style:normal;font-size:7.5px;display:block;opacity:.8}
+  .cx-arch-foot{margin-top:4px;font-size:8.5px;color:var(--muted);line-height:1.4}
+  .cx-sess button.arch{border-style:dashed}
+  .dl .res{font-family:var(--mono);font-size:8px;padding:0 4px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+  .daymore{padding:8px 12px;text-align:center}
+  .daymore button{font-size:11px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink-2)}
+  .daymore small{display:block;font-family:var(--mono);font-size:8.5px;color:var(--muted);margin-top:2px;font-weight:400}
+
   @media (min-width:760px){
     .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
     .card{margin-top:12px}
@@ -712,6 +736,135 @@
 
   /* ── 세션 캔들차트 (인라인 SVG) ─────────── */
   var CX_STATE = {}, CX_GEO = {};
+
+  /* ── 과거 세션 아카이브 (archive/YYYY-MM.js 를 골라 열 때만 받는다) ─────────
+     기본 화면은 최근 6세션·3세션만 쓰고, 과거 날짜는 이 아카이브를 온디맨드로 읽는다.
+     동적 <script> 방식이라 file://·앱 WebView·GitHub Pages 어디서든 CORS 없이 동작한다. */
+  var CX_ARCH = { idx:null, months:{}, loading:{}, err:false, errMonth:null };
+  function cxArchScript(src, cb){
+    try{
+      var d = document;
+      var host = d.head || d.body;
+      if(!d.createElement || !host){ cb(false); return; }
+      var el = d.createElement('script');
+      el.src = src;
+      el.onload = function(){ cb(true); };
+      el.onerror = function(){ cb(false); };
+      host.appendChild(el);
+    }catch(e){ cb(false); }
+  }
+  function cxArchEnsure(cb){
+    if(CX_ARCH.idx){ if(cb) cb(true); return; }
+    if(window.__ICT_ARCHIVE_INDEX__){ CX_ARCH.idx = window.__ICT_ARCHIVE_INDEX__; CX_ARCH.err = false; if(cb) cb(true); return; }
+    if(CX_ARCH.loading.idx) return;
+    CX_ARCH.loading.idx = true;
+    cxArchScript('archive/index.js', function(ok){
+      CX_ARCH.loading.idx = false;
+      if(ok && window.__ICT_ARCHIVE_INDEX__){ CX_ARCH.idx = window.__ICT_ARCHIVE_INDEX__; CX_ARCH.err = false; }
+      else { CX_ARCH.err = true; }
+      if(cb) cb(!!CX_ARCH.idx);
+      if(CX_ARCH.idx) cxArchRepaintAll();
+    });
+  }
+  function cxArchEnsureMonth(m, cb){
+    if(!m){ if(cb) cb(false); return; }
+    if(CX_ARCH.months[m]){ if(cb) cb(true); return; }
+    if(CX_ARCH.loading[m]) return;
+    CX_ARCH.loading[m] = true;
+    cxArchScript('archive/' + m + '.js', function(ok){
+      CX_ARCH.loading[m] = false;
+      if(!ok || !CX_ARCH.months[m]){ CX_ARCH.errMonth = m; }
+      if(cb) cb(!!CX_ARCH.months[m]);
+      if(CX_ARCH.months[m]) cxArchRepaintAll();
+    });
+  }
+  /* 월 파일이 도착하면 페이지가 이 함수를 부른다 (window.__ICT_ARCHIVE_LOAD__) */
+  window.__ICT_ARCHIVE_LOAD__ = function(m, payload){
+    if(!m || !payload){ return; }
+    CX_ARCH.months[m] = payload;
+    CX_ARCH.loading[m] = false;
+    CX_ARCH.errMonth = null;
+    try{ cxArchRepaintAll(); }catch(e){}
+  };
+  function cxArchRepaintAll(){
+    (D.symbols || []).forEach(function(s, i){
+      try{
+        var st = cxSt(i);
+        if(st.archWant && String(st.archWant).slice(0,7) === String(st.archMonth || '')){
+          if(cxArchApply(s, st, st.archWant)) st.archWant = null;
+        }
+        if(st.archOpen || st.archDate) cxRepaint(i, s);
+      }catch(e){}
+    });
+  }
+  function cxArchMonthOf(st){
+    var idx = CX_ARCH.idx;
+    if(!idx || !(idx.months || []).length) return '';
+    var have = {};
+    idx.months.forEach(function(x){ have[x.m] = 1; });
+    if(st.archMonth && have[st.archMonth]) return st.archMonth;
+    if(st.archDate && have[String(st.archDate).slice(0,7)]) return String(st.archDate).slice(0,7);
+    return idx.months[idx.months.length - 1].m;
+  }
+  function cxArchIndexMonth(m){
+    var idx = CX_ARCH.idx;
+    if(!idx) return null;
+    for(var k = 0; k < (idx.months || []).length; k++){ if(idx.months[k].m === m) return idx.months[k]; }
+    return null;
+  }
+  function cxArchIndexDay(d){
+    var im = cxArchIndexMonth(String(d).slice(0,7));
+    if(!im) return null;
+    for(var k = 0; k < (im.days || []).length; k++){ if(im.days[k].d === d) return im.days[k]; }
+    return null;
+  }
+  /* 아카이브 세션 → 차트가 쓰는 세션 모양 */
+  function cxArchRaw(s, d){
+    if(!d) return null;
+    var mon = CX_ARCH.months[String(d).slice(0,7)];
+    if(!mon) return null;
+    var slot = (mon.symbols || {})[s.symbol];
+    if(!slot) return null;
+    var list = slot.sessions || [];
+    for(var k = 0; k < list.length; k++){ if(list[k].date === d) return list[k]; }
+    return null;
+  }
+  function cxArchSess(s, d, tf){
+    var raw = cxArchRaw(s, d);
+    if(!raw || !tf || !raw.tf || !raw.tf[tf]) return null;
+    var bs = raw.tf[tf].bars || [];
+    if(!bs.length) return null;
+    return {date:raw.date, complete:raw.complete, pdh:raw.pdh, pdl:raw.pdl, koff:raw.koff,
+            macros:raw.macros || [], bars:bs, step:raw.tf[tf].step || 15,
+            last_min:bs[bs.length - 1][0], res:raw.res, arch:true};
+  }
+  function cxArchApply(s, st, d){
+    var raw = cxArchRaw(s, d);
+    if(!raw) return false;
+    var order = ['5m', '15m', '1h'], have = raw.tf || {}, pick = null;
+    for(var k = 0; k < order.length; k++){ if(have[order[k]] && (have[order[k]].bars || []).length){ pick = order[k]; break; } }
+    if(!pick) return false;
+    st.archDate = d;
+    st.archMonth = String(d).slice(0, 7);
+    st.date = d;
+    st.tf = pick;
+    st.mac = null;
+    st.fix = 0;
+    return true;
+  }
+  /* 날짜 칩 → 그 달 파일이 있으면 바로, 없으면 받은 뒤 적용 */
+  function cxArchPick(s, st, d, i){
+    if(!d) return;
+    st.archMonth = String(d).slice(0, 7);
+    if(cxArchRaw(s, d)){
+      cxArchApply(s, st, d);
+      cxRepaint(i, s);
+      return;
+    }
+    st.archWant = d;
+    cxArchEnsureMonth(st.archMonth, function(){ try{ cxRepaint(i, s); }catch(e){} });
+    cxRepaint(i, s);
+  }
   var CX_EASY = {
     asia:'다음 방향을 준비하는 박스권이에요(유동성 축적)',
     london_kz:'유럽장이 열리며 큰손이 몰려요',
@@ -806,7 +959,8 @@
     }catch(e){ return null; }
   }
   function cxSt(i){
-    if(!CX_STATE[i]) CX_STATE[i] = {tf:'15m', date:null, mac:null, w:0, fix:0};
+    if(!CX_STATE[i]) CX_STATE[i] = {tf:'15m', date:null, mac:null, w:0, fix:0,
+                                     archOpen:false, archDate:null, archMonth:null, archWant:null};
     return CX_STATE[i];
   }
   function cxHM(m){
@@ -822,10 +976,40 @@
     var o = (ch.tf || {})[tf];
     return (o && o.sessions) ? o.sessions : [];
   }
+  /* 이 카드가 지금 쓸 수 있는 봉 주기 — 과거 날짜를 보고 있으면 그 날짜의 봉만 */
+  function cxTfList(s, st){
+    if(st.archDate){
+      var raw = cxArchRaw(s, st.archDate);
+      if(raw && raw.tf && Object.keys(raw.tf).length){
+        return ['5m', '15m', '1h'].filter(function(tf){ return !!(raw.tf[tf] && (raw.tf[tf].bars || []).length); });
+      }
+    }
+    var out = [];
+    ['15m', '5m'].forEach(function(tf){ if(cxList(s, tf).length) out.push(tf); });
+    return out.length ? out : ['15m'];
+  }
+  /* 세션 칩 목록 = 지금 봉 주기의 최근 세션 + 골라 본 과거 날짜 */
+  function cxSessList(s, st){
+    var list = cxList(s, st.tf).slice();
+    if(st.archDate){
+      var a = cxArchSess(s, st.archDate, st.tf);
+      if(a){
+        var has = false;
+        for(var k = 0; k < list.length; k++){ if(list[k].date === a.date) has = true; }
+        if(!has) list.push(a);
+      }
+    }
+    list.sort(function(x, y){ return String(x.date) < String(y.date) ? -1 : String(x.date) > String(y.date) ? 1 : 0; });
+    return list;
+  }
   function cxSessOf(s, st){
-    var list = cxList(s, st.tf), pick = null;
+    var list = cxSessList(s, st);
+    var pick = null;
     for(var k = 0; k < list.length; k++){ if(list[k].date === st.date) pick = list[k]; }
-    return pick || list[list.length - 1] || null;
+    if(pick) return pick;
+    var a = st.archDate ? cxArchSess(s, st.archDate, st.tf) : null;
+    if(a) return a;
+    return list[list.length - 1] || null;
   }
   function cxMacOf(sess, key){
     var ms = (sess && sess.macros) || [];
@@ -883,7 +1067,7 @@
     var pw = Math.max(80, x1 - x0), ph = Math.max(80, y1 - y0);
     var span = ch.span || 1260;
     var tfo = (ch.tf || {})[st.tf] || {};
-    var step = tfo.step || 15;
+    var step = sess.step || tfo.step || 15;
     var bars = sess.bars || [];
     var d0 = 0, d1 = span;
     if(st.mac){
@@ -1127,16 +1311,22 @@
   function cxSessChips(list, st){
     return '<div class="cx-sess" role="group" aria-label="세션 선택">' + list.map(function(x){
       var lab = x.date.slice(5).replace('-', '.');
-      return '<button type="button" data-cxsess="' + x.date + '" aria-pressed="' + (x.date === st.date ? 'true' : 'false') + '">' +
-        lab + '<i>' + wdOf(x.date) + (x.complete === false ? ' ·진행' : '') + '</i></button>';
+      var note = (x.complete === false ? ' ·진행' : '') + (x.arch ? (x.res === '1h' ? ' ·1h' : ' ·과거') : '');
+      return '<button type="button"' + (x.arch ? ' class="arch"' : '') + ' data-cxsess="' + x.date + '" aria-pressed="' +
+        (x.date === st.date ? 'true' : 'false') + '">' +
+        lab + '<i>' + wdOf(x.date) + note + '</i></button>';
     }).join('') + '</div>';
   }
 
   function cxMacBar(s, sess, st){
     var ch = s.chart || {}, mws = ch.macros || [], have = {}, n = 0;
     (sess.macros || []).forEach(function(m){ have[m.key] = m; n++; });
-    if(!n) return '<div class="cx-macwarn">' + pk('이 세션은 아직 매크로 창이 지나지 않았어요. 위에서 지난 세션을 눌러 보세요.',
-      '지난 매크로 창 없음(세션 진행 중). 세션 칩에서 지난 세션을 선택하세요.') + '</div>';
+    if(!n) return '<div class="cx-macwarn">' +
+      (sess.res === '1h'
+        ? pk('1시간봉만 저장된 과거 세션이에요 — 30분 매크로 창은 5분봉이 쌓인 날부터 볼 수 있어요.',
+             '1H 세션 — 매크로 창 데이터 없음(5분봉 비수집 구간)')
+        : pk('이 세션은 아직 매크로 창이 지나지 않았어요. 위에서 지난 세션을 눌러 보세요.',
+             '지난 매크로 창 없음(세션 진행 중). 세션 칩에서 지난 세션을 선택하세요.')) + '</div>';
     var chips = mws.map(function(w){
       var m = have[w.key];
       if(!m) return '';
@@ -1278,11 +1468,70 @@
       (stat ? '<div class="cx-liq-stat">' + stat + '</div>' : '') + '</div>';
   }
 
+  /* ── 과거 세션 불러오기 UI ─────────────────── */
+  function cxTfName(tf){
+    if(tf === '5m') return pk('5분봉', '5M');
+    if(tf === '1h') return pk('1시간봉', '1H');
+    return pk('15분봉', '15M');
+  }
+  function cxTfLong(tf){
+    if(tf === '5m') return pk('5분봉', '5M');
+    if(tf === '1h') return pk('1시간봉', '1H');
+    return pk('15분봉', '15M');
+  }
+  function cxArchBar(s, st){
+    var idx = CX_ARCH.idx, cur = st.archDate;
+    var n = idx && idx.count ? idx.count : 0;
+    var sub = cur ? (' · ' + cur.slice(5).replace('-', '.') + ' ' + pk('보는 중', 'view'))
+                  : (n ? (' · ' + pk('저장된 ' + n + '세션', 'n=' + n)) : '');
+    var h = '<div class="cx-arch"><button type="button" class="cx-arch-btn" data-cxarchbtn aria-expanded="' +
+      (st.archOpen ? 'true' : 'false') + '">📅 ' + pk('과거 세션 불러오기', '과거 세션 아카이브') +
+      '<small>' + esc(sub) + '</small></button>';
+    if(cur) h += '<button type="button" class="cx-arch-clear" data-cxarchclear>' + pk('최근으로', '최근으로') + '</button>';
+    h += '</div>';
+    if(st.archOpen) h += cxArchPanel(s, st);
+    return h;
+  }
+  function cxArchPanel(s, st){
+    var idx = CX_ARCH.idx;
+    if(!idx){
+      var msg = CX_ARCH.err ? pk('과거 기록 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.', '아카이브 인덱스 없음')
+                            : pk('과거 기록 목록을 불러오는 중…', 'loading…');
+      return '<div class="cx-arch-body"><span class="mini">' + esc(msg) + '</span></div>';
+    }
+    var m = cxArchMonthOf(st);
+    st.archMonth = m;
+    var months = (idx.months || []).slice().reverse();
+    var mopts = months.map(function(x){
+      return '<option value="' + x.m + '"' + (x.m === m ? ' selected' : '') + '>' + x.m + '</option>';
+    }).join('');
+    var im = cxArchIndexMonth(m);
+    var days = (im && im.days) ? im.days.slice().reverse() : [];
+    var loaded = !!CX_ARCH.months[m];
+    var chips = days.map(function(x){
+      var dt = x.d.slice(5).replace('-', '.');
+      var on = (x.d === st.archDate);
+      return '<button type="button" class="cx-arch-day' + (on ? ' on' : '') + (x.r === '1h' ? ' h1' : '') +
+        '" data-cxarchdate="' + x.d + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + dt +
+        '<i>' + wdOf(x.d) + (x.r === '1h' ? ' 1h' : '') + '</i></button>';
+    }).join('');
+    var foot = CX_ARCH.errMonth === m ? pk('이 달 파일을 불러오지 못했어요. 다시 눌러 주세요.', '로드 실패')
+      : (loaded ? pk('5분봉→15분봉→1시간봉 순서로 보여줘요. 1h 는 2026-09 이전처럼 분봉이 없는 날이에요.',
+                     'res 우선순위 5m > 15m > 1h')
+                : pk('이 달 기록을 불러오는 중…', 'loading…'));
+    return '<div class="cx-arch-body">' +
+      '<label class="cx-arch-m">' + pk('달', '월') + ' <select data-cxarchmonth>' + mopts + '</select></label>' +
+      '<div class="cx-arch-days" role="group" aria-label="과거 날짜">' + chips + '</div>' +
+      '<div class="cx-arch-foot">' + esc(foot) + '</div></div>';
+  }
+
   function cxBody(s, i){
     var st = cxSt(i), ch = s.chart;
     if(!ch || !ch.tf) return '<div class="cx-empty">' + pk('차트 데이터가 아직 없어요', '차트 데이터 없음') + '</div>';
-    var list = cxList(s, st.tf);
-    if(!list.length && st.tf !== '15m'){ st.tf = '15m'; list = cxList(s, st.tf); }
+    var tfs = cxTfList(s, st);
+    if(tfs.indexOf(st.tf) < 0) st.tf = tfs[0] || '15m';
+    var list = cxSessList(s, st);
+    if(!list.length && st.tf !== '15m'){ st.tf = '15m'; list = cxSessList(s, st); }
     if(!st.date && list.length > 1){
       // 오늘 세션이 막 시작해 봉이 적으면 직전 세션부터 보여준다
       var full = 0, last = list[list.length - 1];
@@ -1298,20 +1547,23 @@
     var koff = (sess.koff == null ? 14 : sess.koff);
     var newest = list[list.length - 1];
     var todayNote = (newest && newest.date !== sess.date && newest.complete === false) ? pk(' · 오늘 진행 중', ' · 오늘 진행 중') : '';
+    var archNote = sess.arch ? ' · 📅' + (sess.res === '1h' ? pk(' 1시간봉 기준', ' 1H') : '') : '';
     var head = '<div class="cx-head"><div class="cx-title">' + pk('세션 차트', '세션 차트') +
       '<span class="d">' + mdOf(sess.date) + '(' + wdOf(sess.date) + ') ' +
-      (sess.complete ? pk('마감', '완료') : pk('진행 중', '진행 중')) + todayNote + '</span></div>' +
+      (sess.complete ? pk('마감', '완료') : pk('진행 중', '진행 중')) + todayNote + archNote + '</span></div>' +
       '<div class="cx-tfs" role="group" aria-label="봉 주기">' +
-      '<button type="button" data-cxtf="15m" aria-pressed="' + (st.tf === '15m' ? 'true' : 'false') + '">' + pk('15분봉', '15M') + '</button>' +
-      '<button type="button" data-cxtf="5m" aria-pressed="' + (st.tf === '5m' ? 'true' : 'false') + '">' + pk('5분봉', '5M') + '</button></div></div>';
+      tfs.map(function(tf){
+        return '<button type="button" data-cxtf="' + tf + '" aria-pressed="' + (st.tf === tf ? 'true' : 'false') + '">' + cxTfName(tf) + '</button>';
+      }).join('') + '</div></div>';
+    var tfNow = st.tf;
     var plot = '<div class="cx-plot" id="cx-plot-' + i + '">' + g.svg + '<div class="cx-tip" id="cx-tip-' + i + '"></div></div>';
     var foot = '<div class="cx-foot"><span>' + pk('뉴욕 시각 · 한국 +', 'NY 시간 · KST +') + koff + 'h · ' +
-      (st.tf === '5m' ? '5' : '15') + pk('분봉 ', 'm ') + (g.geo.vis.length) + pk('개', '') + '</span><span>' +
+      cxTfLong(tfNow) + ' ' + (g.geo.vis.length) + pk('개', '') + '</span><span>' +
       (st.mac ? pk('매크로 확대 보기', '매크로 줌') : pk('세션 전체', '전체 세션')) + '</span></div>';
     var wait = pk('봉에 손을 대면 시가·고가·저가·종가가 보여요', '봉을 눌러 OHLC 확인');
-    return head + cxSessChips(list, st) + plot + '<div class="cx-hint">' + wait + '</div>' +
+    return head + cxArchBar(s, st) + cxSessChips(list, st) + plot + '<div class="cx-hint">' + wait + '</div>' +
       cxMacBar(s, sess, st) + '<div class="cx-md' + (st.mac ? ' on' : '') + '" id="cx-md-' + i + '">' + cxMacDetail(s, sess, st) + '</div>' +
-      cxLegend(s, sess) + cxLiqLegend(s, sess, st.tf) + foot;
+      cxLegend(s, sess) + cxLiqLegend(s, sess, tfNow) + foot;
   }
 
   function cxRepaint(i, s){
@@ -1332,12 +1584,43 @@
           b.addEventListener('click', function(){
             var v = b.getAttribute(attr) || '';
             if(attr === 'data-cxtf'){ if(!v || v === st.tf) return; st.tf = v; st.mac = null; st.fix = 0; }
-            else if(attr === 'data-cxsess'){ if(!v) return; st.date = v; st.mac = null; st.fix = 0; }
+            else if(attr === 'data-cxsess'){ if(!v) return; st.archDate = null; st.date = v; st.mac = null; st.fix = 0; }
             else { st.mac = (v && st.mac !== v) ? v : null; }
             cxRepaint(i, s);
           });
         })(btns[k]); }
       })(fs[q]); }
+      /* 과거 세션 아카이브 */
+      var ab = root.querySelector('[data-cxarchbtn]');
+      if(ab) ab.addEventListener('click', function(){
+        st.archOpen = !st.archOpen;
+        if(st.archOpen){
+          var m = st.archMonth || (st.archDate ? String(st.archDate).slice(0, 7) : null);
+          cxArchEnsure(function(){
+            var mm = m || cxArchMonthOf(st);
+            if(mm) cxArchEnsureMonth(mm, function(){ try{ cxRepaint(i, s); }catch(e){} });
+            try{ cxRepaint(i, s); }catch(e){}
+          });
+        }
+        cxRepaint(i, s);
+      });
+      var cb = root.querySelector('[data-cxarchclear]');
+      if(cb) cb.addEventListener('click', function(){
+        st.archDate = null; st.archWant = null; st.date = null; st.mac = null; st.fix = 0;
+        cxRepaint(i, s);
+      });
+      var ds = root.querySelectorAll('[data-cxarchdate]');
+      for(var q2 = 0; q2 < ds.length; q2++){(function(b){
+        b.addEventListener('click', function(){ cxArchPick(s, st, b.getAttribute('data-cxarchdate'), i); });
+      })(ds[q2]); }
+      var ms = root.querySelector('[data-cxarchmonth]');
+      if(ms) ms.addEventListener('change', function(){
+        var v = ms.value;
+        if(!v) return;
+        st.archMonth = v; st.archDate = null; st.archWant = null;
+        cxArchEnsureMonth(v, function(){ try{ cxRepaint(i, s); }catch(e){} });
+        cxRepaint(i, s);
+      });
     }
     var box = document.getElementById('cx-plot-' + i);
     if(box && box.addEventListener){
@@ -1571,12 +1854,14 @@
   try{ renderStats(); }catch(e){ document.getElementById('stats-body').innerHTML = '<p style="padding:14px;color:#B3322A">통계를 그리지 못했습니다: '+esc(e.message)+'</p>'; }
 
   /* ── 일별 기록 ───────────────────────────── */
+  var LOG_PAGE = 60, logLimit = LOG_PAGE;
   function dayRow(tag, isNas, r, dec){
     if(!r) return '';
     var o = r.ny_vs_london;
     var oTxt = (o && (OUT_E[o]||OUT_K[o])) ? outK(o) : (r.complete ? '–' : pk('진행 중','진행 중'));
     var legCls = (r.ny_leg_pct>0)?'bull':(r.ny_leg_pct<0)?'bear':'flat';
     return '<div class="dl"><span class="tag'+(isNas?' nas':'')+'">'+tag+'</span><div class="body">'+
+      (r.res === '1h' ? '<span class="res" title="'+pk('1시간봉으로 계산한 과거 기록','1H 기반')+'">1h</span>' : '')+
       '<span class="chip">'+scK(r.scenario)+'</span>'+
       '<span class="'+cls(r.london_dir)+'">'+arrow(r.london_dir)+' '+pk('런던','런던')+'</span>'+
       '<span class="vd '+(o||'none')+'" style="font-size:10px;padding:0 5px">'+oTxt+'</span>'+
@@ -1600,7 +1885,8 @@
           (open ? dayDetail(date) : '') + '</div>';
       }).join('');
     }
-    html += D.days.map(function(d){
+    var shown = D.days.slice(0, logLimit);
+    html += shown.map(function(d){
       var g = d['GC=F'], n = d['NQ=F'];
       var open = (openDay === d.date);
       return '<div class="day' + (open ? ' open' : '') + '">' +
@@ -1610,6 +1896,11 @@
         (open ? dayDetail(d.date) : '') +
       '</div>';
     }).join('');
+    if(D.days.length > logLimit){
+      html += '<div class="daymore"><button type="button" data-logmore>' +
+        pk('이전 기록 더 보기', '이전 기록 더 보기') +
+        '<small>' + pk((D.days.length - logLimit) + '일 더 있어요', (D.days.length - logLimit) + ' left') + '</small></button></div>';
+    }
     var body = document.getElementById('log-body');
     body.innerHTML = html || '<div class="day mini">기록 없음</div>';
     Array.prototype.forEach.call(body.querySelectorAll('.day-head'), function(h){
@@ -1620,6 +1911,11 @@
       });
     });
     bindMemo(body);
+    var more = (body && body.querySelector) ? body.querySelector('[data-logmore]') : null;
+    if(more) more.addEventListener('click', function(){
+      logLimit += LOG_PAGE;
+      renderLog();
+    });
     document.getElementById('log-hint').textContent = D.days.length + pk('일치 · 최신순','세션 · 최신순');
   }
   try{ renderLog(); }catch(e){ document.getElementById('log-body').innerHTML = '<div class="day mini">기록을 그리지 못했습니다: '+esc(e.message)+'</div>'; }
@@ -1627,6 +1923,7 @@
   /* ── 설명 ─────────────────────────────────── */
   var dk = D.definitions || {};
   var names = {timeframe:'시간대', day_window:'거래일', chart:'세션 차트', killzones:'킬존', liquidity:'유동성 띠', macro_chart:'차트 매크로 띠',
+    candles:'과거 캔들 저장소',
     asia:'아시아 킬존', london:'런던 킬존', london_tail:'런던 후반·대기', sweep:'스윕 판정',
     dir:'방향 판정', ny_vs_london:'반전/지속', pdh_pdl:'PDH/PDL', structure:'BOS/MSS', fvg:'FVG',
     ob:'주문 블록', macro:'매크로 확장', macro_sweep:'매크로 스윕', displacement:'변위', mss:'미세 MSS', premium:'프리미엄/디스카운트'};
@@ -1634,6 +1931,7 @@
     timeframe:['시간 기준','모든 시각은 뉴욕 시간(ET)이고 서머타임은 자동으로 반영돼요.'],
     day_window:['하루를 묶는 기준','거래일 하루 = 전날 밤 8시 ~ 당일 오후 5시(뉴욕 시간)로 묶어요.'],
     chart:['세션 차트','하루(전날 저녁 8시 ~ 오후 5시, 뉴욕 시간)를 가로로 늘어놓은 봉차트예요. 15분봉은 하루 전체 흐름, 5분봉은 짧은 구간을 자세히 볼 때 씁니다.'],
+    candles:['과거 세션 불러오기','차트 위의 📅 과거 세션 불러오기를 누르면 저장된 지난 날짜를 달·날짜로 골라 그 하루를 다시 볼 수 있어요. 1시간봉만 있는 옛 날짜는 1시간봉 기준으로 보여주고, 30분 변동성 구간 같은 5분봉 지표는 없어요.'],
     killzones:['킬존(큰손 시간대)','큰손 주문이 몰리는 네 시간대예요. 아시아 킬존 20:00~00:00, 런던 킬존 02:00~05:00, 뉴욕 오전 킬존 08:30~11:00, 뉴욕 오후 킬존 13:30~16:00(모두 뉴욕 시간)이고 차트에 색 띠로 칠해져 있어요. 런던 킬존이 끝난 05:00~08:00은 런던 후반·뉴욕 개장 대기 구간이에요.'],
     liquidity:['유동성 지도(언제 활발한가)','시간대마다 거래가 얼마나 활발한지를 차트 맨 아래 띠와 색으로 보여줘요. 가장 진한 주황이 런던·뉴욕이 겹치는 최고 유동성(08:00~11:30 뉴욕 시간 = 한국 밤 10시~새벽 1시반, 서머타임에는 9시~00시반)이고, 앰버색은 주요 킬존, 옅은 회색은 큰손이 빠진 한산한 시간이에요.'],
     london_tail:['런던 후반·대기','런던 킬존이 끝나고 뉴욕이 열리기 전(05:00~08:00 뉴욕 시간)이에요. 큰손이 잠시 빠져 가격이 좁게 움직이는 유동성 공백 구간이에요.'],
