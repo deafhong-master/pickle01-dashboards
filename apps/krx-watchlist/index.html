@@ -105,13 +105,20 @@
   .tabbar{
     position:sticky;top:0;z-index:20;
     display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+    flex-wrap:wrap;
     margin:0 -14px;padding:0 14px;
     background:var(--bg);
     border-bottom:1px solid var(--line);
   }
   .tabs{
-    display:flex;gap:0;min-width:0;
+    display:flex;gap:0;min-width:0;flex:1 1 auto;
     overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  }
+  @media (max-width:560px){
+    .tabbar .seg{order:2;margin:0 0 6px auto;padding:1px}
+    .tabbar .seg button{padding:3px 7px 2px}
+    .tabbar .tabs{order:1;flex:1 1 100%}
+    .tabbar .tab{padding:9px 2px 8px;margin-right:12px}
   }
   .tabs::-webkit-scrollbar{display:none}
   /* ── 쉬운말 / 일반 모드 스위치 ───────────── */
@@ -456,12 +463,184 @@
   .btn-ghost.starred{color:#9A6B00;border-color:#E0A11B}
   .sheet-foot{margin-top:14px;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em}
 
+  /* ── 성과 분석 ───────────────────────────── */
+  .ana-since{
+    margin:12px 0 0;padding:11px 12px 10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);
+  }
+  .ana-since h3{
+    display:flex;align-items:baseline;gap:7px;margin:0 0 8px;
+    font-size:12.5px;font-weight:800;letter-spacing:-.02em;
+  }
+  .ana-since h3 .gk{
+    font-family:var(--mono);font-size:8px;font-weight:500;letter-spacing:.18em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .ana-daterow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .ana-daterow input[type="date"]{
+    font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;
+    padding:7px 9px;border:1px solid var(--line);border-radius:3px;
+    background:var(--bg);color:var(--ink);min-width:0;
+  }
+  .ana-daterow input[type="date"]:focus{outline:none;border-color:var(--ink)}
+  .ana-daterow .to{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .ana-chips{
+    display:flex;gap:6px;overflow-x:auto;margin:0 -2px;padding:9px 2px 2px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .ana-chips::-webkit-scrollbar{display:none}
+  .ana-chip{
+    flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;
+    padding:4px 9px 3px;border:1px solid var(--line);border-radius:999px;
+    background:var(--surface);color:var(--ink-2);
+    font-size:11px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+  }
+  .ana-chip small{font-family:var(--mono);font-size:8.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .ana-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .ana-chip[aria-pressed="true"] small{color:var(--bg);opacity:.66}
+  .ana-note{
+    margin:8px 0 0;padding-top:7px;border-top:1px dashed var(--line-soft);
+    font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--muted);letter-spacing:.01em;
+  }
+  .ana-note b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+  .ana-note .dot{vertical-align:2px;margin:0 2px}
+
+  .ana-kpi{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;margin:12px 0 0;
+    border:1px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--surface);
+  }
+  @media (min-width:760px){ .ana-kpi{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .ana-kpi>div{min-width:0;padding:9px 11px 10px;border-bottom:1px solid var(--line-soft)}
+  .ana-kpi>div:nth-child(odd){border-right:1px solid var(--line-soft)}
+  .ana-kpi>div:nth-last-child(-n+2){border-bottom:0}
+  @media (min-width:760px){
+    .ana-kpi>div{border-bottom:0;border-right:1px solid var(--line-soft)}
+    .ana-kpi>div:last-child{border-right:0}
+  }
+  .ana-kpi .kl{
+    display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+  }
+  .ana-kpi b{
+    display:block;font-family:var(--mono);font-size:20px;font-weight:600;
+    letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1;
+  }
+  .ana-kpi b small{font-size:10px;font-weight:400;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .ana-kpi .ksub{
+    display:block;margin-top:3px;font-size:10px;color:var(--muted);
+    letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ana-dist{
+    display:flex;gap:1px;height:6px;margin:11px 0 4px;
+    border-radius:2px;overflow:hidden;background:var(--surface-2);
+  }
+  .ana-dist i{display:block;height:100%;background:var(--up)}
+  .ana-dist i.flat{background:var(--flat);opacity:.5}
+  .ana-dist i.down{background:var(--down)}
+  .ana-dlegend{
+    display:flex;flex-wrap:wrap;gap:4px 12px;
+    font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.02em;
+  }
+  .ana-dlegend b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+
+  .ana-extremes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0 2px}
+  .ana-ex{
+    display:block;width:100%;min-width:0;text-align:left;
+    padding:8px 10px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface);
+  }
+  .ana-ex:active{border-color:var(--ink-2)}
+  .ana-ex .kl{
+    display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:3px;
+  }
+  .ana-ex b{
+    display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ana-ex .v{display:block;margin-top:2px;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+  .ana-ex .ksub{
+    display:block;margin-top:1px;font-family:var(--mono);font-size:9px;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  .ana-sec{margin:20px 0 2px}
+  .ana-sec h3{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin:0 2px 2px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+  }
+  .ana-sec h3 .gk{
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);
+    text-transform:uppercase;font-weight:500;
+  }
+  .ana-sec p.lnote{margin:0 2px 7px;font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
+  .ana-list{border-top:1px solid var(--ink)}
+  .ana-item{display:block;width:100%;padding:9px 2px;border-bottom:1px solid var(--line-soft);text-align:left}
+  .ana-item:active{background:var(--surface-2)}
+  .ana-item[aria-expanded="true"]{background:var(--surface-2)}
+  .ana-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline}
+  .ana-h b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.015em;min-width:0}
+  .ana-h b .k{
+    font-family:var(--mono);font-size:9.5px;font-weight:500;color:var(--muted);
+    margin-left:6px;letter-spacing:0;white-space:nowrap;
+  }
+  .ana-h .v{
+    font-family:var(--mono);font-size:15.5px;font-weight:600;
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .ana-bar{position:relative;height:5px;margin:6px 0 0;background:var(--surface-2);overflow:hidden}
+  .ana-bar i{position:absolute;top:0;bottom:0;display:block}
+  .ana-bar i.up{background:var(--up)}
+  .ana-bar i.down{background:var(--down)}
+  .ana-bar .z{position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:var(--line);z-index:1}
+  .ana-m{
+    display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:5px;
+    font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.01em;
+  }
+  .ana-m b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+  .ana-ex2{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .ana-ex2 span{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ana-ex2 b{font-weight:600;font-variant-numeric:tabular-nums}
+  .ana-stocks{background:var(--surface-2);border-bottom:1px solid var(--line-soft);padding:1px 0}
+  .ana-srow{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;
+    width:100%;padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;
+  }
+  .ana-srow:last-child{border-bottom:0}
+  .ana-srow:active{background:var(--surface)}
+  .ana-srow .nm{min-width:0;display:block;padding-top:1px}
+  .ana-srow .nm b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ana-srow .sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:2px;font-family:var(--mono);font-size:8.5px;color:var(--muted)}
+  .ana-srow .sub .tag,.ana-srow .sub .src,.ana-srow .sub .sup{font-size:8.5px;padding:0 4px;line-height:1.6}
+  .ana-srow .r{font-family:var(--mono);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-top:1px}
+  .ana-srow .r.pend{font-family:var(--sans);font-size:10px;font-weight:700;color:var(--muted)}
+  .ana-tb{display:grid;gap:16px;margin-top:2px}
+  @media (min-width:760px){ .ana-tb{grid-template-columns:1fr 1fr;gap:28px} }
+  .ana-tb h4{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin:0 2px 3px;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  }
+  .ana-tb h4 span{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted);
+    text-transform:uppercase;font-weight:500;
+  }
+  .ana-trow{
+    display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:start;
+    width:100%;padding:6px 2px;border-bottom:1px solid var(--line-soft);text-align:left;
+  }
+  .ana-trow:active{background:var(--surface-2)}
+  .ana-trow .rk{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:right;padding-top:3px}
+  .ana-trow .nm{min-width:0}
+  .ana-trow .nm b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ana-trow .nm .sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:2px;font-family:var(--mono);font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ana-trow .nm .sub .tag,.ana-trow .nm .sub .src,.ana-trow .nm .sub .sup{font-size:8.5px;padding:0 4px;line-height:1.6}
+  .ana-trow .r{font-family:var(--mono);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
+
   footer{
     margin-top:18px;padding:12px 2px 0;border-top:1px solid var(--line);
     font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--muted);letter-spacing:.02em;
   }
   .hidden{display:none !important}
-  @media (max-width:430px){ .tab{margin-right:14px;font-size:13.5px} }
+  @media (max-width:430px){ .tab{margin-right:12px;font-size:13.5px} }
   @media (min-width:760px){
     .wrap{padding:0 24px}
     .mast{margin:0 -24px;padding-left:24px;padding-right:24px}
@@ -507,6 +686,7 @@
       <button class="tab" id="tabWatch" role="tab" aria-selected="true" data-tab="watch"><span id="tabWatchLbl">관심종목 흐름</span><span class="cnt" id="cntWatch">0</span></button>
       <button class="tab" id="tabScreen" role="tab" aria-selected="false" data-tab="screen"><span id="tabScreenLbl">오늘의 스크리닝</span><span class="cnt" id="cntScreen">0</span></button>
       <button class="tab" id="tabLeaders" role="tab" aria-selected="false" data-tab="leaders"><span id="tabLeadersLbl">주도주 분석</span><span class="cnt" id="cntLeaders">0</span></button>
+      <button class="tab" id="tabAnalysis" role="tab" aria-selected="false" data-tab="analysis"><span id="tabAnalysisLbl">성과 돌아보기</span><span class="cnt" id="cntAnalysis">0</span></button>
     </nav>
     <div class="seg" id="modeSeg" role="group" aria-label="보기 방식">
       <button type="button" data-mode="easy" aria-pressed="true">쉬운말</button>
@@ -556,6 +736,12 @@
         <p class="gfoot">업종 분류는 네이버 금융 업종 기준입니다. 주도 섹터 칸의 숫자는 상위 주도주가 그 업종에 몇 종목 몰렸는지를 나타냅니다.</p>
       </div>
       <div class="gsec">
+        <h4><span class="gk">Performance</span>성과 분석</h4>
+        <span class="gform">평균 = 확정 종목 수익률 합 ÷ 종목 수 · 중앙값 = 한가운데 값 · 승률 = 오른 종목 ÷ 확정 종목</span>
+        <p>기준일자를 정하면 그날 이후에 담긴 종목만 셉니다. 담은 다음 날 시초가가 아직 안 나온 종목(<b>익일 시초가 대기</b>)은 수익률이 없어 평균·중앙값·승률에서 빠지고, 분류별 표에 <b>대기 n</b>으로 따로 적힙니다. 분류 행을 누르면 그 갈래에 든 종목이 바로 아래에 펼쳐집니다.</p>
+        <p class="gfoot">수급 갈래는 편입일 외국인·기관 순매수 부호로 나누고 한 종목은 한 갈래에만 들어갑니다(양매수 → 외인 순매수 → 기관 순매수 → 양매도 → 보합·한쪽 매도). 국면 갈래는 편입일의 시장 국면 기록(`stocks/market_regimes.json`) 기준입니다.</p>
+      </div>
+      <div class="gsec">
         <h4><span class="gk">Auto-track</span>자동 추적 · 추적 취소</h4>
         <p>스크리닝(<b>거래량 3배+</b>·<b>전조·돌파</b>)에 걸린 종목은 모두 자동으로 추적 목록에 들어가고, 다음 거래일부터 매일 종가·등락률·회전율·수급이 기록됩니다. <b>담은 기준가</b>는 편입일 다음 거래일 <b>시초가</b>이고, 편입일 종가는 참고용으로 나란히 보여 줍니다. 시초가가 나오기 전(편입 당일·장 시작 전)에는 `익일 시초가 대기`로 표시되고 수익률은 비어 있습니다.</p>
         <ul class="glist">
@@ -600,6 +786,19 @@
     <div id="leadersBody"></div>
   </main>
 
+  <main id="viewAnalysis" class="hidden">
+    <div class="ana-since">
+      <h3><span class="gk">Since</span>언제부터 누적된 걸 볼까요</h3>
+      <div class="ana-daterow">
+        <input type="date" id="anaFrom" aria-label="기준 시작일">
+        <span class="to" id="anaTo"></span>
+      </div>
+      <div class="ana-chips" id="anaChips"></div>
+      <p class="ana-note" id="anaNote"></p>
+    </div>
+    <div id="anaBody"></div>
+  </main>
+
   <footer id="foot"></footer>
 </div>
 
@@ -624,7 +823,7 @@
   var DATA = window.KRX_DATA || null;
   var PRE = "krx.v1.";
   var state = { tab: "watch", track: "primary", filter: "전체", sort: "ratio",
-                wSrc: "전체", wSize: "전체", mode: "easy" };
+                wSrc: "전체", wSize: "전체", mode: "easy", aFrom: null, aOpen: null };
 
   /* ── 쉬운말 / 일반 모드 ─────────────────── */
   function easy() { return state.mode !== "pro"; }
@@ -810,11 +1009,13 @@
   function renderHeader() {
     var L = (DATA && DATA.leaders) || {};
     var isLead = !!(state.tab === "leaders" && L.available);
+    var isAna = state.tab === "analysis";
     var s = trackRows(state.track);
     var w = (DATA && DATA.watchlist) || [];
     document.getElementById("cntWatch").textContent = w.length;
     document.getElementById("cntScreen").textContent = s.length;
     document.getElementById("cntLeaders").textContent = L.leaderCount || 0;
+    document.getElementById("cntAnalysis").textContent = w.filter(isConf).length;
     document.getElementById("heroDate").textContent = DATA && DATA.trading_date
       ? DATA.trading_date.replace(/-/g, ".") + " 기준" : "데이터 없음";
 
@@ -823,7 +1024,20 @@
     else { st.textContent = "장 마감"; st.className = "stamp"; }
 
     var bar = document.getElementById("compBar");
-    if (isLead) {
+    if (isAna) {
+      var A = statOf(anaRange());
+      document.getElementById("heroCount").textContent = A.n;
+      document.getElementById("heroLabel").textContent = pick("성적 낸 종목", "분석 대상(확정)");
+      var segs = [[A.up, "u"], [A.flat, "f"], [A.down, "d"]];
+      bar.innerHTML = A.n ? segs.map(function (g, i) {
+        return g[0] ? '<i style="width:' + (g[0] / A.n * 100).toFixed(1) + '%"></i>' : "";
+      }).join("") : '<i style="width:100%"></i>';
+      document.getElementById("compLegend").innerHTML =
+        "<span>" + pick("오른 종목", "상승") + " <b>" + A.up + "</b></span>" +
+        "<span>" + pick("그대로", "보합") + " <b>" + A.flat + "</b></span>" +
+        "<span>" + pick("내린 종목", "하락") + " <b>" + A.down + "</b></span>" +
+        "<span>평균 <b>" + (A.mean == null ? "—" : pct(A.mean)) + "</b></span>";
+    } else if (isLead) {
       document.getElementById("heroCount").textContent = L.leaderCount || 0;
       document.getElementById("heroLabel").textContent = pick("돈이 몰린 종목", "Market leaders");
       var ls = (L.leaderSectors || []).slice(0, 4);
@@ -970,6 +1184,391 @@
         pick("오늘 상승률 순 · 거래대금 " + money(crit.gainersMinTradingValue || 5e9) + " 이상만 (너무 작은 종목 제외)",
           "당일 상승률 순 · 거래대금 " + money(crit.gainersMinTradingValue || 5e9) + " 이상만"),
         L.topGainers || [], "gainers");
+  }
+
+  /* ── 성과 분석 탭 ────────────────────────── */
+  var ANA_REG = null;
+  function regimeMap() {
+    if (ANA_REG) return ANA_REG;
+    var m = DATA && DATA.marketRegimes, out = {};
+    if (Array.isArray(m)) {
+      m.forEach(function (r) { if (r && r.date) out[r.date] = r; });
+    } else if (m && typeof m === "object") {
+      Object.keys(m).forEach(function (k) { if (m[k]) out[k] = m[k]; });
+    }
+    ANA_REG = out;
+    return out;
+  }
+  function anaAll() { return (DATA && DATA.watchlist) || []; }
+  function anaDates() {
+    var seen = {};
+    anaAll().forEach(function (it) { if (it.addedDate) seen[it.addedDate] = 1; });
+    return Object.keys(seen).sort();
+  }
+  function anaMin() { var d = anaDates(); return d.length ? d[0] : ((DATA && DATA.trading_date) || ""); }
+  function anaMax() { var d = anaDates(); return d.length ? d[d.length - 1] : ((DATA && DATA.trading_date) || ""); }
+  function anaFrom() {
+    var lo = anaMin(), hi = anaMax(), f = state.aFrom;
+    if (!f || (lo && f < lo)) f = lo;
+    if (hi && f > hi) f = hi;
+    return f || "";
+  }
+  function anaRange() {
+    var f = anaFrom();
+    if (!f) return anaAll();
+    return anaAll().filter(function (it) { return !it.addedDate || it.addedDate >= f; });
+  }
+  function isConf(it) { return it.returnSinceAdded != null && !it.basisPending; }
+  function statOf(items) {
+    var conf = items.filter(isConf).slice();
+    conf.sort(function (a, b) { return Number(a.returnSinceAdded) - Number(b.returnSinceAdded); });
+    var n = conf.length, sum = 0;
+    conf.forEach(function (it) { sum += Number(it.returnSinceAdded); });
+    var med = null;
+    if (n) {
+      med = n % 2
+        ? Number(conf[(n - 1) / 2].returnSinceAdded)
+        : (Number(conf[n / 2 - 1].returnSinceAdded) + Number(conf[n / 2].returnSinceAdded)) / 2;
+    }
+    var up = 0, flat = 0;
+    conf.forEach(function (it) {
+      var v = Number(it.returnSinceAdded);
+      if (v > 0) up += 1; else if (v === 0) flat += 1;
+    });
+    return {
+      list: conf, n: n, pend: items.length - n, all: items.length,
+      mean: n ? sum / n : null, med: med, up: up, flat: flat, down: n - up - flat,
+      win: n ? (up / n) * 100 : null,
+      best: n ? conf[n - 1] : null, worst: n ? conf[0] : null
+    };
+  }
+  function one(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+  function aVal(v) { return (v == null || isNaN(v)) ? null : Math.round(Number(v) * 100) / 100; }
+  function apct(v) { var r = aVal(v); return r == null ? "—" : (r > 0 ? "+" : "") + r.toFixed(2) + "%"; }
+  function adir(v) { var r = aVal(v); return r > 0 ? "up" : (r < 0 ? "down" : "flat"); }
+  function medLbl() { return pick("가운데 값", "중앙값"); }
+  function winLbl() { return pick("오른 비율", "승률"); }
+  function supKey(it) {
+    var f = it.foreignNet, i = it.institutionNet;
+    if (f == null && i == null) return "미기록";
+    f = Number(f || 0); i = Number(i || 0);
+    if (f > 0 && i > 0) return "양매수";
+    if (f > 0) return "외인 순매수";
+    if (i > 0) return "기관 순매수";
+    if (f < 0 && i < 0) return "양매도";
+    return "보합·한쪽 매도";
+  }
+  var ANA_SUP = [
+    ["양매수", "둘 다 삼"],
+    ["외인 순매수", "기관은 매도·보합"],
+    ["기관 순매수", "외인은 매도·보합"],
+    ["양매도", "둘 다 팜"],
+    ["보합·한쪽 매도", "한쪽만 팖·거의 없음"],
+    ["미기록", "수급 자료 없음"]
+  ];
+  function supShort(it) {
+    var k = supKey(it);
+    if (k === "양매수") return "양매수";
+    if (k === "양매도") return "양매도";
+    if (k === "외인 순매수") return "외인+";
+    if (k === "기관 순매수") return "기관+";
+    return "";
+  }
+  var ANA_SIZE_NOTE = { "대형": "1조원↑", "중형": "3,000억↑", "소형": "1,000억↑", "초소형": "1,000억↓" };
+  function anaDims(items) {
+    var reg = regimeMap();
+    var dims = [];
+
+    dims.push({
+      id: "size",
+      title: pick("회사 크기별", "규모별"),
+      tag: "BY SIZE",
+      note: pick("큰 회사는 덜 흔들리고 작은 회사는 크게 튀는지 — 같은 기간에 담긴 종목끼리 비교",
+        "대형·중형·소형·초소형 구간별 평균·중앙값·승률"),
+      buckets: SIZE_DEFS.map(function (k) {
+        return {
+          key: "size:" + k, label: sizeLabel(k), note: ANA_SIZE_NOTE[k] || "",
+          test: function (it) { return it.sizeTag === k; }
+        };
+      }).concat([{
+        key: "size:기타", label: pick("분류 없음", "기타"), note: "",
+        test: function (it) { return SIZE_DEFS.indexOf(it.sizeTag) < 0; }
+      }])
+    });
+
+    dims.push({
+      id: "src",
+      title: pick("어떻게 담겼나별", "편입 유형별"),
+      tag: "BY SOURCE",
+      note: pick("평소 3배 거래로 걸린 종목과 급등 전 신호로 걸린 종목, 직접 담은 종목 중 어느 쪽이 더 잘 갔나",
+        "자동 편입(3배+·전조·돌파)과 직접 등록의 성과 차이"),
+      buckets: [
+        ["screen3x", pick("평소 3배", "3배+"), "거래량 3배+"],
+        ["preBreakout", pick("급등 전 신호", "전조·돌파"), "전조·돌파"],
+        ["manual", pick("직접 등록", "직접"), "직접 담음"]
+      ].map(function (d) {
+        return {
+          key: "src:" + d[0], label: d[1], note: d[2],
+          test: function (it) { return srcOf(it) === d[0]; }
+        };
+      })
+    });
+
+    dims.push({
+      id: "sup",
+      title: pick("누가 사고 있었나별", "수급별"),
+      tag: "BY SUPPLY",
+      note: pick("담긴 날 외국인·기관이 사고 있던 종목이 그 뒤 더 올랐는지 — 한 종목은 한 갈래에만 셈",
+        "편입일 수급 방향별 성과 · 순매수 부호 기준 배타 분류"),
+      buckets: ANA_SUP.map(function (d) {
+        return {
+          key: "sup:" + d[0], label: d[0], note: d[1],
+          test: function (it) { return supKey(it) === d[0]; }
+        };
+      })
+    });
+
+    var dates = {};
+    items.forEach(function (it) { if (it.addedDate) dates[it.addedDate] = 1; });
+    var regKeys = [], seen = {};
+    Object.keys(dates).sort().forEach(function (d) {
+      var r = reg[d] && reg[d].regime;
+      if (r && !seen[r]) { seen[r] = 1; regKeys.push(r); }
+    });
+    dims.push({
+      id: "reg",
+      title: pick("담은 날 장 분위기별", "편입일 국면별"),
+      tag: "BY REGIME",
+      note: pick("상승장에서 담은 종목이 더 잘 갔는지, 횡보장에서 담은 종목은 어땠는지",
+        "편입일 시장 국면(6국면)별 성과"),
+      buckets: regKeys.map(function (r) {
+        return {
+          key: "reg:" + r, label: r, note: pick("그날 장 분위기", "편입일 국면"),
+          test: function (it) { return (reg[it.addedDate] || {}).regime === r; }
+        };
+      }).concat([{
+        key: "reg:미기록", label: pick("분위기 기록 없음", "기타·미기록"), note: "",
+        test: function (it) { return !(reg[it.addedDate] || {}).regime; }
+      }])
+    });
+
+    dims.push({
+      id: "market",
+      title: pick("시장별", "시장별"),
+      tag: "BY MARKET",
+      note: pick("코스피와 코스닥 중 어느 쪽 종목이 더 잘 갔나", "KOSPI·KOSDAQ 성과 비교"),
+      buckets: [["KOSPI", "코스피"], ["KOSDAQ", "코스닥"]].map(function (d) {
+        return {
+          key: "mkt:" + d[0], label: d[1], note: d[0],
+          test: function (it) { return it.market === d[0]; }
+        };
+      })
+    });
+
+    return dims;
+  }
+
+  function anaBar(v, maxAbs) {
+    if (v == null) return '<div class="ana-bar"><span class="z"></span></div>';
+    var w = maxAbs > 0 ? Math.min(50, (Math.abs(v) / maxAbs) * 50) : 0;
+    var cls = v > 0 ? "up" : (v < 0 ? "down" : "");
+    var pos = v >= 0 ? "left:50%;" : "right:50%;";
+    return '<div class="ana-bar"><i class="' + cls + '" style="' + pos +
+      "width:" + w.toFixed(2) + '%"></i><span class="z"></span></div>';
+  }
+
+  function anaStockRows(items) {
+    var conf = items.filter(isConf).slice()
+      .sort(function (a, b) { return Number(b.returnSinceAdded) - Number(a.returnSinceAdded); });
+    var pend = items.filter(function (it) { return !isConf(it); });
+    return '<div class="ana-stocks">' + conf.concat(pend).map(function (it) {
+      var c = isConf(it);
+      return '<button class="ana-srow" data-code="' + esc(it.code) + '" data-kind="watch">' +
+        '<span class="nm"><b>' + esc(it.name) + "</b>" +
+        '<span class="sub"><span class="src ' + esc(srcOf(it)) + '">' + esc(srcLabel(it)) + "</span>" +
+        '<span class="tag ' + esc(it.sizeTag || "") + '">' + esc(sizeLabel(it.sizeTag || "—")) + "</span>" +
+        "<span>" + esc(it.addedDate || "—") + "</span>" +
+        (supShort(it) ? '<span class="sup ' + supCls(it.supplySummary) + '">' + esc(supShort(it)) + "</span>" : "") +
+        "</span></span>" +
+        '<span class="r ' + (c ? adir(it.returnSinceAdded) : "pend") + '">' +
+        (c ? apct(it.returnSinceAdded) : pendingLbl()) + "</span></button>";
+    }).join("") + "</div>";
+  }
+
+  function anaBucketRow(b, items, maxAbs, open) {
+    var s = statOf(items);
+    var isOpen = open === b.key;
+    var avgTxt = s.mean == null
+      ? '<span class="v" style="color:var(--muted)">—</span>'
+      : '<span class="v ' + adir(s.mean) + '">' + apct(s.mean) + "</span>";
+    var ext = s.best && s.worst
+      ? '<div class="ana-ex2"><span>' + pick("제일 잘 간 ", "최고 ") + '<b class="up">' + esc(s.best.name) +
+          " " + apct(s.best.returnSinceAdded) + "</b></span><span>" + pick("제일 안 좋은 ", "최저 ") +
+          '<b class="down">' + esc(s.worst.name) + " " + apct(s.worst.returnSinceAdded) + "</b></span></div>"
+      : "";
+    var meta = '<div class="ana-m">' +
+      "<span>" + medLbl() + " <b>" + apct(s.med) + "</b></span>" +
+      "<span>" + winLbl() + " <b>" + (s.win == null ? "—" : one(s.win) + "%") + "</b></span>" +
+      "<span>" + pick("오른/내린 ", "상승/하락 ") + "<b>" + s.up + "/" + s.down + "</b></span>" +
+      (s.pend ? "<span>" + pendingLbl() + " <b>" + s.pend + "</b></span>" : "") +
+      "</div>";
+    return '<button class="ana-item" data-ana-key="' + esc(b.key) + '" aria-expanded="' + isOpen + '">' +
+      '<div class="ana-h"><b>' + esc(b.label) + '<span class="k">' + esc(b.note || "") +
+        " · 확정 " + s.n + "</span></b>" + avgTxt + "</div>" +
+      anaBar(s.mean, maxAbs) + meta + ext + "</button>" +
+      (isOpen ? anaStockRows(items) : "");
+  }
+
+  function anaSection(dim, items, open) {
+    var rows = [];
+    dim.buckets.forEach(function (b) {
+      var sub = items.filter(b.test);
+      if (sub.length) rows.push({ b: b, items: sub });
+    });
+    if (!rows.length) return "";
+    var maxAbs = 0.01;
+    rows.forEach(function (r) {
+      var m = statOf(r.items).mean;
+      if (m != null) maxAbs = Math.max(maxAbs, Math.abs(m));
+    });
+    return '<div class="ana-sec"><h3>' + esc(dim.title) + '<span class="gk">' + esc(dim.tag) + "</span></h3>" +
+      (dim.note ? '<p class="lnote">' + esc(dim.note) + "</p>" : "") +
+      '<div class="ana-list">' +
+      rows.map(function (r) { return anaBucketRow(r.b, r.items, maxAbs, open); }).join("") +
+      "</div></div>";
+  }
+
+  function anaScore(s) {
+    function cell(label, value, sub, cls) {
+      return "<div><span class=\"kl\">" + label + '</span><b class="' + (cls || "") + '">' + value + "</b>" +
+        (sub ? '<span class="ksub">' + sub + "</span>" : "") + "</div>";
+    }
+    return '<div class="ana-kpi">' +
+      cell(pick("평균 수익", "평균 수익률"), apct(s.mean), "", adir(s.mean)) +
+      cell(medLbl(), apct(s.med), pick("한가운데 종목", "극단값에 덜 흔들리는 값"), adir(s.med)) +
+      cell(winLbl(), s.win == null ? "—" : one(s.win) + "%", pick("오른 " + s.up + " / 전체 " + s.n, "상승 " + s.up + " / " + s.n)) +
+      cell(pick("기준가 나온 종목", "확정 종목"), s.n + "<small>종목</small>",
+        s.pend ? pick("시초가 대기 " + s.pend + "종목 빼고 셈", "미확정 " + s.pend + " 제외") : pick("모두 기준가 확정", "전 종목 확정")) +
+      "</div>";
+  }
+
+  function anaDist(s) {
+    if (!s.n) return "";
+    var w = function (v) { return (v / s.n * 100).toFixed(2) + "%"; };
+    return '<div class="ana-dist">' +
+      (s.up ? '<i class="up" style="width:' + w(s.up) + '"></i>' : "") +
+      (s.flat ? '<i class="flat" style="width:' + w(s.flat) + '"></i>' : "") +
+      (s.down ? '<i class="down" style="width:' + w(s.down) + '"></i>' : "") + "</div>" +
+      '<div class="ana-dlegend"><span>' + pick("오른 종목", "상승") + " <b>" + s.up + "</b></span><span>" +
+      pick("그대로", "보합") + " <b>" + s.flat + "</b></span><span>" +
+      pick("내린 종목", "하락") + " <b>" + s.down + "</b></span></div>";
+  }
+
+  function anaExtremes(s) {
+    if (!s.best) return "";
+    function card(it, label, tag, cls) {
+      return '<button class="ana-ex" data-code="' + esc(it.code) + '" data-kind="watch">' +
+        '<span class="kl">' + label + " · " + tag + "</span>" +
+        "<b>" + esc(it.name) + "</b>" +
+        '<span class="v ' + cls + '">' + apct(it.returnSinceAdded) + "</span>" +
+        '<span class="ksub">' + esc(srcLabel(it)) + " · " + esc(sizeLabel(it.sizeTag || "—")) +
+        " · " + md(it.addedDate) + "</span></button>";
+    }
+    return '<div class="ana-extremes">' +
+      card(s.best, pick("제일 잘 간 종목", "최고 수익"), "BEST", "up") +
+      card(s.worst, pick("제일 안 좋았던 종목", "최저 수익"), "WORST", "down") + "</div>";
+  }
+
+  function anaTopBottom(s) {
+    var conf = s.list;
+    if (!conf.length) return "";
+    function rows(list) {
+      return list.map(function (it, i) {
+        return '<button class="ana-trow" data-code="' + esc(it.code) + '" data-kind="watch">' +
+          '<span class="rk">' + (i + 1) + "</span>" +
+          '<span class="nm"><b>' + esc(it.name) + "</b>" +
+          '<span class="sub"><span class="src ' + esc(srcOf(it)) + '">' + esc(srcLabel(it)) + "</span>" +
+          '<span class="tag ' + esc(it.sizeTag || "") + '">' + esc(sizeLabel(it.sizeTag || "—")) + "</span>" +
+          "<span>" + md(it.addedDate) + "</span>" +
+          (supShort(it) ? '<span class="sup ' + supCls(it.supplySummary) + '">' + esc(supShort(it)) + "</span>" : "") +
+          "</span></span>" +
+          '<span class="r ' + adir(it.returnSinceAdded) + '">' + apct(it.returnSinceAdded) + "</span></button>";
+      }).join("");
+    }
+    return '<div class="ana-sec"><h3>' + pick("제일 잘 간 종목 · 제일 안 좋았던 종목", "수익 상위 · 하위 TOP 10") +
+      '<span class="gk">TOP / BOTTOM</span></h3>' +
+      '<p class="lnote">' + pick("이 기간에 담은 종목 중 담은 뒤 가장 많이 오른 것과 가장 많이 내린 것",
+        "선택한 기간 내 편입 후 수익률 상위 10 · 하위 10") + "</p>" +
+      '<div class="ana-tb">' +
+      '<div><h4>' + pick("제일 잘 간 10", "수익 상위 10") + "<span>TOP 10</span></h4>" +
+      '<div class="ana-list">' + rows(conf.slice(-10).reverse()) + "</div></div>" +
+      '<div><h4>' + pick("제일 안 좋았던 10", "수익 하위 10") + "<span>BOTTOM 10</span></h4>" +
+      '<div class="ana-list">' + rows(conf.slice(0, 10)) + "</div></div>" +
+      "</div></div>";
+  }
+
+  function renderAnalysis() {
+    var body = document.getElementById("anaBody");
+    var chips = document.getElementById("anaChips");
+    var noteEl = document.getElementById("anaNote");
+    var input = document.getElementById("anaFrom");
+    var toEl = document.getElementById("anaTo");
+    if (!body) return;
+    if (!DATA) {
+      body.innerHTML = '<div class="empty"><div class="k">No data</div><h2>데이터를 불러오지 못했습니다</h2>' +
+        "<p>미니앱 폴더의 data.json을 갱신한 뒤 다시 열어 주세요.</p></div>";
+      return;
+    }
+    var lo = anaMin(), hi = anaMax(), from = anaFrom();
+    if (input) { input.value = from || ""; input.min = lo || ""; input.max = hi || ""; }
+    if (toEl) toEl.textContent = hi ? "~ " + hi.replace(/-/g, ".") : "";
+    if (chips) {
+      chips.innerHTML = anaDates().map(function (d, i) {
+        return '<button class="ana-chip" data-afrom="' + esc(d) + '" aria-pressed="' + (d === from) + '">' +
+          (i === 0 ? "전체" : md(d)) + "<small>" + (i === 0 ? md(d) + "부터" : "부터") + "</small></button>";
+      }).join("");
+    }
+    var items = anaRange();
+    var s = statOf(items);
+    if (noteEl) {
+      noteEl.innerHTML = pick("담은 날이 ", "편입일 ") + "<b>" + (from ? from.replace(/-/g, ".") : "—") + "</b>" +
+        pick(" 이후인 종목만 셈", " 이후 종목 기준") +
+        '<span class="dot"></span>' + pick("모두 ", "전체 ") + "<b>" + items.length + "</b>종목" +
+        '<span class="dot"></span>기준가 확정 <b>' + s.n + "</b>종목" +
+        (s.pend ? '<span class="dot"></span>' + pendingLbl() + " <b>" + s.pend + "</b>" +
+          pick("종목은 수익률 계산에서 빼", " 제외") : "");
+    }
+    if (!s.n) {
+      body.innerHTML = '<div class="empty" style="border-style:dashed"><div class="k">No settled</div><h2>' +
+        pick("이 기간은 아직 기준가가 확정된 종목이 없어요", "이 기간에는 기준가가 확정된 종목이 없습니다") + "</h2><p>" +
+        (s.pend
+          ? pick("담긴 " + s.pend + "종목 모두 다음 날 시초가를 기다리는 중이에요. 시초가가 정해지면 수익률이 여기에 쌓입니다.",
+            "대기 " + s.pend + "종목 모두 익일 시초가 확정 전입니다. 확정되면 집계됩니다.")
+          : pick("기준일자를 더 앞으로 옮겨 보세요.", "기준 시작일을 앞당겨 보세요.")) + "</p></div>";
+      return;
+    }
+    body.innerHTML = anaScore(s) + anaDist(s) + anaExtremes(s) +
+      (s.pend ? '<p class="ana-note" style="border-top:0;margin-top:8px">' +
+        pick("시초가가 아직 안 나온 " + s.pend + "종목은 빼고 셈했어요.",
+          "미확정 " + s.pend + "종목은 평균·중앙값·승률 계산에서 제외했습니다.") + "</p>" : "") +
+      anaDims(items).map(function (d) { return anaSection(d, items, state.aOpen); }).join("") +
+      anaTopBottom(s);
+  }
+
+  function setAnaFrom(v) {
+    if (!v) return;
+    var lo = anaMin(), hi = anaMax();
+    if (lo && v < lo) v = lo;
+    if (hi && v > hi) v = hi;
+    state.aFrom = v;
+    try { sessionStorage.setItem(PRE + "ana_from", v); } catch (e) {}
+    renderHeader();
+    renderAnalysis();
+  }
+  function toggleAna(key) {
+    state.aOpen = state.aOpen === key ? null : key;
+    try { sessionStorage.setItem(PRE + "ana_open", state.aOpen || ""); } catch (e) {}
+    renderAnalysis();
   }
 
   /* ── 관심종목 탭 ────────────────────────── */
@@ -1441,15 +2040,21 @@
   function setTab(tab) {
     state.tab = tab;
     try { sessionStorage.setItem(PRE + "tab", tab); } catch (e) {}
-    document.getElementById("viewWatch").classList.toggle("hidden", tab !== "watch");
-    document.getElementById("viewScreen").classList.toggle("hidden", tab !== "screen");
-    document.getElementById("viewLeaders").classList.toggle("hidden", tab !== "leaders");
-    ["watch", "screen", "leaders"].forEach(function (t) {
-      var el = document.getElementById("tab" + t.charAt(0).toUpperCase() + t.slice(1));
-      if (el) el.setAttribute("aria-selected", tab === t ? "true" : "false");
+    ["watch", "screen", "leaders", "analysis"].forEach(function (t) {
+      var nm = t.charAt(0).toUpperCase() + t.slice(1);
+      var v = document.getElementById("view" + nm);
+      if (v) v.classList.toggle("hidden", tab !== t);
+      var b = document.getElementById("tab" + nm);
+      if (b) {
+        b.setAttribute("aria-selected", tab === t ? "true" : "false");
+        if (tab === t && b.scrollIntoView) {
+          try { b.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
+        }
+      }
     });
     renderHeader();
     renderLeaders();
+    renderAnalysis();
     window.scrollTo(0, 0);
   }
 
@@ -1457,6 +2062,10 @@
   document.addEventListener("click", function (e) {
     var mBtn = e.target.closest("[data-mode]");
     if (mBtn) { setMode(mBtn.getAttribute("data-mode")); return; }
+    var af = e.target.closest("[data-afrom]");
+    if (af) { setAnaFrom(af.getAttribute("data-afrom")); return; }
+    var ak = e.target.closest("[data-ana-key]");
+    if (ak) { toggleAna(ak.getAttribute("data-ana-key")); return; }
     var row = e.target.closest("[data-code]");
     if (row && !e.target.closest("[data-star]")) {
       openSheet(row.getAttribute("data-code"), row.getAttribute("data-kind"));
@@ -1544,6 +2153,10 @@
     '<li><span class="sup buy">외국인·기관 동반 매수</span><span>둘 다 사면서 오른 종목</span></li>' +
     '<li><span class="sup mix">기관만 매수·외국인은 매도</span><span>사는 쪽이 갈린 경우 — 누가 받아내는지 봐야 해요</span></li></ul>' +
     '<p class="gfoot">업종은 네이버 금융 분류예요. 업종 칸 숫자는 그 업종에 오늘 돈이 몰린 종목이 몇 개인지를 뜻해요.</p></div>' +
+    '<div class="gsec"><h4><span class="gk">Performance</span>성과 돌아보기</h4>' +
+    '<span class="gform">평균 = 수익률 더해서 종목 수로 나눔 · 가운데 값 = 줄 세웠을 때 한가운데 · 오른 비율 = 오른 종목 ÷ 확정 종목</span>' +
+    '<p>언제부터 담긴 종목을 볼지 날짜로 정하면, 그날 이후에 담긴 종목만 모아 규모·유형·수급·장 분위기별로 성적을 내요. 담은 다음 날 시초가가 아직 안 나온 종목은 수익률이 없으니 평균에서 빼고 <b>대기 n</b>으로 따로 적어요.</p>' +
+    '<p class="gfoot">분류 줄을 누르면 그 갈래에 든 종목이 주르륵 펼쳐지고, 종목을 누르면 상세가 열려요. 수급 갈래는 한 종목이 한 곳에만 들어가게 나눠 셌어요.</p></div>' +
     '<div class="gsec"><h4><span class="gk">Auto-track</span>저절로 담기고 매일 기록</h4>' +
     '<p>아래 두 조건에 걸린 종목은 자동으로 관심 목록에 담겨요. 담은 다음 날 <b>시초가</b>를 기준 가격으로 삼아, 뽑힌 날 종가와 나란히 보여 줘요. 그 기준 가격 대비로 얼마나 올랐는지를 매일 기록해요.</p>' +
     '<ul class="glist">' +
@@ -1571,6 +2184,7 @@
     setText("tabWatchLbl", pick("관심 종목", "관심종목 흐름"));
     setText("tabScreenLbl", pick("오늘 뽑힌 종목", "오늘의 스크리닝"));
     setText("tabLeadersLbl", pick("돈이 몰린 종목", "주도주 분석"));
+    setText("tabAnalysisLbl", pick("성과 돌아보기", "성과 분석"));
     setText("reviewPromptLink", pick("실적·뉴스 검토 요청", "실적·이슈 검토 요청"));
     setText("cancelTrackPromptLink", pick("이 종목 그만 지켜보기", "추적 취소 요청"));
     renderGuide();
@@ -1581,6 +2195,7 @@
     renderWatch();
     renderScreen();
     renderLeaders();
+    renderAnalysis();
   }
   function setMode(next) {
     state.mode = next === "pro" ? "pro" : "easy";
@@ -1604,11 +2219,20 @@
     var savedMode = localStorage.getItem(PRE + "mode");
     state.mode = savedMode === "pro" ? "pro" : "easy";
   } catch (e) { state.mode = "easy"; }
+  try {
+    var savedAnaFrom = sessionStorage.getItem(PRE + "ana_from");
+    if (savedAnaFrom) state.aFrom = savedAnaFrom;
+    var savedAnaOpen = sessionStorage.getItem(PRE + "ana_open");
+    if (savedAnaOpen) state.aOpen = savedAnaOpen;
+  } catch (e) {}
+  var anaInput = document.getElementById("anaFrom");
+  if (anaInput) anaInput.addEventListener("change", function () { setAnaFrom(anaInput.value); });
   applyMode();
   try {
     var saved = sessionStorage.getItem(PRE + "tab");
     if (saved === "screen") setTab("screen");
     else if (saved === "leaders") setTab("leaders");
+    else if (saved === "analysis") setTab("analysis");
   } catch (e) {}
 })();
 </script>
