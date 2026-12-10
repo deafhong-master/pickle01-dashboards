@@ -1537,7 +1537,7 @@
         '<span class="dot"></span>' + pick("모두 ", "전체 ") + "<b>" + items.length + "</b>종목" +
         '<span class="dot"></span>기준가 확정 <b>' + s.n + "</b>종목" +
         (s.pend ? '<span class="dot"></span>' + pendingLbl() + " <b>" + s.pend + "</b>" +
-          pick("종목은 수익률 계산에서 빼", " 제외") : "");
+          pick("종목은 수익률 계산에서 빼고 셈", " 제외") : "");
     }
     if (!s.n) {
       body.innerHTML = '<div class="empty" style="border-style:dashed"><div class="k">No settled</div><h2>' +
