@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>📊</text></svg>">
-<title>대시보드 포털 · 4개 사이트</title>
+<title>대시보드 포털 · 6개 사이트</title>
 <style>
   :root{
     --bg:#F5F3EE;
@@ -25,6 +25,7 @@
     --c3:#1B6A49; --c3s:#E1EBDE;
     --c4:#C8781A; --c4s:#F7E3C4;
     --c5:#0E6E8C; --c5s:#D9EFF5;
+    --c6:#2F4470; --c6s:#E3E8F3;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -41,6 +42,8 @@
       --c2:#E6C173; --c2s:#312817;
       --c3:#77D2A6; --c3s:#132A20;
       --c4:#F0B45F; --c4s:#322413;
+      --c5:#6FC9E0; --c5s:#12303A;
+      --c6:#9DB2E6; --c6s:#1B2337;
     }
   }
   *{box-sizing:border-box}
@@ -106,6 +109,7 @@
   .c3{--accent:var(--c3); --accent-soft:var(--c3s)}
   .c4{--accent:var(--c4); --accent-soft:var(--c4s)}
   .c5{--accent:var(--c5); --accent-soft:var(--c5s)}
+  .c6{--accent:var(--c6); --accent-soft:var(--c6s)}
   footer{
     width:100%; max-width:960px; margin:0 auto; padding:28px clamp(18px,4vw,32px) 34px;
     display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
@@ -119,8 +123,8 @@
 <body>
 <main>
   <span class="eyebrow"><span class="dot"></span>GitHub Pages · static</span>
-  <h1>내 대시보드 <span class="thin">5종</span></h1>
-  <p class="lede">한국장·미국장·골드·휴일 행사·실내 물놀이 숙소를 한곳에서. 각 페이지는 미니앱과 같은 데이터를 쓰고, 리포트가 갱신될 때마다 자동으로 다시 올라갑니다.</p>
+  <h1>내 대시보드 <span class="thin">6종</span></h1>
+  <p class="lede">한국장·미국장·골드·경제이슈 아카이브·휴일 행사·실내 물놀이 숙소를 한곳에서. 각 페이지는 미니앱과 같은 데이터를 쓰고, 리포트가 갱신될 때마다 자동으로 다시 올라갑니다.</p>
   <div class="meta-line">
     <span id="syncState">동기화 시각 확인 중…</span>
     <span>자동 갱신 · 수동 갱신 모두 가능</span>
@@ -179,6 +183,19 @@
       </div>
     </a>
 
+    <a class="card c6" href="apps/economic-briefing/">
+      <div class="card-top">
+        <span class="badge">📰</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>주야 경제이슈 아카이브</h2>
+      <p>매일 07:05·19:00 경제·지정학 브리핑을 날짜·키워드로 다시 찾기. 이슈마다 무슨 일·쉽게 풀면·내 투자엔 3단.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="economic-briefing">—</b></span>
+        <span class="path">apps/economic-briefing/</span>
+      </div>
+    </a>
+
     <a class="card c5" href="apps/kids-pool-stay/">
       <div class="card-top">
         <span class="badge">🏊</span>
@@ -208,7 +225,8 @@
     "ict-tracker":"ICT 세션·매크로 통계",
     "us-dividends":"미장 배당주·리밸런싱",
     "holiday-events":"휴일에 뭐하지?",
-    "kids-pool-stay":"실내 물놀이 숙소 38곳"
+    "kids-pool-stay":"실내 물놀이 숙소 38곳",
+    "economic-briefing":"주야 경제이슈 아카이브"
   };
   function put(el, txt){ if (el) el.textContent = txt; }
 
