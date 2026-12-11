@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-12 07:03",
+  "generated_kst": "2026-12-12 07:06",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -42,7 +42,7 @@
       "title": "주야 경제이슈 아카이브",
       "desc": "매일 07:05·19:00 경제·지정학 브리핑 기록, 날짜·키워드 검색",
       "path": "apps/economic-briefing/",
-      "updated": "2026-12-12 03:19"
+      "updated": "2026-12-12 07:06"
     }
   ]
 }
