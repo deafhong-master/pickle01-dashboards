@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>🏊 미끄럼틀 있는 실내 물놀이 숙소</title>
+<style>
+:root{
+  --bg:#EEF8FA; --bg2:#E2F2F5; --card:#FFFFFF; --card2:#F7FCFD;
+  --ink:#0A2A33; --ink2:#33555F; --muted:#6B8890; --line:#CFE6EB; --line2:#E4F1F4;
+  --pool:#0C6584; --pool-d:#08465C; --aqua:#1FB6D4; --aqua-s:#D6F2F8;
+  --sun:#F5A623; --sun-s:#FDF0D4; --coral:#E8554F; --coral-s:#FCE3E2;
+  --mint:#12A47F; --mint-s:#D9F3EA;
+  --shadow:0 1px 0 rgba(10,42,51,.03), 0 16px 34px -26px rgba(10,42,51,.55);
+  --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --disp:'Jua', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#06181E; --bg2:#0A2229; --card:#0D2830; --card2:#103038;
+    --ink:#E9F6F9; --ink2:#B4CED4; --muted:#83A0A8; --line:#1D3D46; --line2:#16333B;
+    --pool:#4FC6E4; --pool-d:#7FD8EE; --aqua:#3FD0EC; --aqua-s:#0F3944;
+    --sun:#F7BC55; --sun-s:#3A2C10; --coral:#FF7E76; --coral-s:#3D1D1C;
+    --mint:#3FD3A6; --mint-s:#0D3A2E;
+    --shadow:0 1px 0 rgba(255,255,255,.03), 0 20px 40px -30px rgba(0,0,0,.95);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+.wrap{width:100%; max-width:780px; margin:0 auto; padding:0 14px}
+@media (min-width:860px){ .wrap{max-width:980px; padding:0 24px} }
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; margin:0 -14px 0; padding:22px 18px 30px;
+  background:
+    radial-gradient(680px 240px at 12% -30%, rgba(31,182,212,.32), transparent 70%),
+    radial-gradient(520px 220px at 96% 0%, rgba(245,166,35,.22), transparent 72%),
+    linear-gradient(180deg, var(--bg2), transparent);
+  overflow:hidden;
+}
+@media (min-width:860px){ .hero{margin:0 -24px 0; padding:30px 24px 36px; border-radius:0 0 28px 28px} }
+.hero:after{
+  content:""; position:absolute; inset:auto 0 0 0; height:16px;
+  background:
+    radial-gradient(circle at 10px -2px, transparent 10px, var(--bg) 10.5px) 0 0/20px 16px repeat-x;
+  opacity:.9;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:7px; font-family:var(--mono);
+  font-size:11px; letter-spacing:.04em; color:var(--pool);
+  background:color-mix(in oklab, var(--card) 78%, transparent);
+  border:1px solid var(--line); border-radius:999px; padding:5px 11px;
+}
+h1{
+  font-family:var(--disp); font-weight:400; margin:12px 0 6px;
+  font-size:clamp(27px,7.4vw,40px); line-height:1.18; letter-spacing:-.01em;
+}
+h1 em{font-style:normal; color:var(--pool); background:linear-gradient(transparent 62%, var(--aqua-s) 62%)}
+.lede{margin:0; color:var(--ink2); font-size:13.5px; max-width:52ch}
+.hero-stats{display:flex; gap:14px; margin-top:14px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; color:var(--muted)}
+.hero-stats b{display:block; font-size:16px; color:var(--ink); font-family:var(--disp); letter-spacing:0}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:14px;
+}
+section.origin{margin-top:16px; position:relative; z-index:2}
+.lbl{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.02em}
+.origin-now{display:flex; align-items:baseline; gap:8px; margin:6px 0 10px; flex-wrap:wrap}
+.origin-now b{font-family:var(--disp); font-weight:400; font-size:20px; color:var(--pool)}
+.origin-now span{font-family:var(--mono); font-size:11px; color:var(--muted)}
+.row{display:flex; gap:8px}
+input[type=text], input[type=search], select{
+  font:inherit; font-size:13.5px; color:var(--ink); background:var(--card2);
+  border:1px solid var(--line); border-radius:12px; padding:10px 12px; min-width:0; width:100%;
+  -webkit-appearance:none; appearance:none;
+}
+input:focus, select:focus, button:focus-visible{outline:2px solid var(--aqua); outline-offset:1px}
+button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
+.btn{
+  flex:0 0 auto; border:1px solid var(--pool); color:var(--pool); background:var(--card);
+  border-radius:12px; padding:10px 13px; font-size:13px; font-weight:700; white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--pool); color:#fff}
+@media (prefers-color-scheme: dark){ .btn.solid{color:#04222B} }
+.chips{display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--card2); color:var(--ink2);
+  border-radius:999px; padding:6px 12px; font-size:12.5px; white-space:nowrap;
+}
+.chip[aria-pressed=true]{background:var(--aqua-s); border-color:var(--aqua); color:var(--pool); font-weight:700}
+.msg{font-size:12px; color:var(--coral); margin-top:8px}
+.msg.ok{color:var(--mint)}
+
+/* ---------- controls ---------- */
+.controls{margin-top:14px; position:sticky; top:0; z-index:6; padding:8px 0 6px; background:linear-gradient(var(--bg) 72%, transparent)}
+.tabs{display:flex; gap:4px; background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:3px}
+.tabs button{
+  flex:1 1 0; min-width:0; padding:8px 4px; border-radius:11px; font-size:12.3px; color:var(--ink2); font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.tabs button[aria-selected=true]{background:var(--pool); color:#fff; box-shadow:0 3px 10px -6px rgba(12,101,132,.9)}
+@media (prefers-color-scheme: dark){ .tabs button[aria-selected=true]{color:#04222B} }
+.filters{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.filters select{flex:1 1 108px; width:auto; padding:8px 10px; font-size:12.5px}
+.filters input{flex:1 1 130px; width:auto; padding:8px 10px; font-size:12.5px}
+.toggle{
+  border:1px solid var(--line); background:var(--card); border-radius:11px; padding:8px 11px;
+  font-size:12.3px; color:var(--ink2); font-weight:600;
+}
+.toggle[aria-pressed=true]{background:var(--sun-s); border-color:var(--sun); color:#8A5A00}
+@media (prefers-color-scheme: dark){ .toggle[aria-pressed=true]{color:var(--sun)} }
+.count{margin:8px 2px 0; font-size:12px; color:var(--muted); font-family:var(--mono)}
+
+/* ---------- list ---------- */
+main{display:grid; gap:11px; margin-top:10px; grid-template-columns:1fr}
+@media (min-width:700px){ main{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.stay{
+  position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); padding:13px 13px 12px 17px; cursor:pointer; overflow:hidden;
+  transition:transform .12s ease, border-color .12s;
+}
+.stay:active{transform:scale(.994)}
+.stay .lane{position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--line)}
+.stay[data-slide=big] .lane{background:repeating-linear-gradient(180deg, var(--coral) 0 10px, transparent 10px 16px)}
+.stay[data-slide=kids] .lane{background:repeating-linear-gradient(180deg, var(--sun) 0 10px, transparent 10px 16px)}
+.stay[data-slide=none] .lane{background:var(--line)}
+.stay-top{display:flex; align-items:flex-start; gap:8px}
+.stay h2{margin:0; font-family:var(--disp); font-weight:400; font-size:17px; line-height:1.25; letter-spacing:-.01em}
+.stay .area{margin:3px 0 0; font-size:11.5px; color:var(--muted)}
+.fav{
+  flex:0 0 auto; width:34px; height:34px; border-radius:50%; border:1px solid var(--line);
+  background:var(--card2); font-size:15px; line-height:1; color:var(--muted);
+  display:grid; place-items:center;
+}
+.fav[aria-pressed=true]{background:var(--sun-s); border-color:var(--sun); color:#B47400}
+@media (prefers-color-scheme: dark){ .fav[aria-pressed=true]{color:var(--sun)} }
+.badges{display:flex; gap:5px; flex-wrap:wrap; margin:9px 0 0}
+.badge{
+  font-size:10.5px; font-weight:700; border-radius:7px; padding:3px 7px; letter-spacing:.01em;
+  background:var(--card2); border:1px solid var(--line2); color:var(--ink2); white-space:nowrap;
+}
+.badge.b-slide{background:var(--coral-s); color:var(--coral); border-color:transparent}
+.badge.b-kids{background:var(--sun-s); color:#8A5A00; border-color:transparent}
+@media (prefers-color-scheme: dark){ .badge.b-kids{color:var(--sun)} }
+.badge.b-free{background:var(--mint-s); color:var(--mint); border-color:transparent}
+.badge.b-paid{background:var(--aqua-s); color:var(--pool); border-color:transparent}
+.badge.b-budget{background:var(--pool); color:#fff; border-color:transparent}
+@media (prefers-color-scheme: dark){ .badge.b-budget{color:#04222B} }
+.figs{display:flex; align-items:flex-end; gap:14px; margin-top:11px; border-top:1px dashed var(--line2); padding-top:9px}
+.fig{display:flex; flex-direction:column; gap:1px}
+.fig b{font-family:var(--mono); font-size:14px; letter-spacing:-.03em; color:var(--ink)}
+.fig span{font-size:10px; color:var(--muted)}
+.fig.price{margin-left:auto; text-align:right}
+.fig.price b{font-size:16.5px; color:var(--pool)}
+.meter{display:flex; gap:3px; margin-top:9px; align-items:center}
+.meter i{height:5px; flex:1 1 0; border-radius:3px; background:var(--line2)}
+.meter i.on{background:var(--aqua)}
+.meter i.on.hot{background:var(--coral)}
+.meter span{font-size:10px; color:var(--muted); margin-left:5px; white-space:nowrap}
+.kidnote{
+  margin:8px 0 0; font-size:11.7px; color:var(--ink2); display:-webkit-box;
+  -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.empty{grid-column:1/-1; text-align:center; color:var(--muted); font-size:13px; padding:36px 10px; border:1px dashed var(--line); border-radius:var(--r)}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed; inset:0; z-index:40; display:none}
+.sheet[data-open=true]{display:block}
+.sheet .veil{position:absolute; inset:0; background:rgba(4,26,33,.5); backdrop-filter:blur(2px)}
+.sheet .panel{
+  position:absolute; left:0; right:0; bottom:0; max-height:92vh; overflow-y:auto;
+  background:var(--card); border-radius:22px 22px 0 0; padding:18px 16px calc(24px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line); box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);
+  animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(16px); opacity:.6} to{transform:none; opacity:1}}
+@media (min-width:860px){
+  .sheet .panel{left:50%; right:auto; width:720px; transform:translateX(-50%); border-radius:22px; bottom:4vh; max-height:88vh}
+  @keyframes up{from{transform:translate(-50%,16px); opacity:.6} to{transform:translate(-50%,0); opacity:1}}
+}
+.sheet .head{display:flex; align-items:flex-start; gap:10px; margin-bottom:2px}
+.sheet .head > div{flex:1 1 auto; min-width:0}
+.sheet .x{flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--card2); border:1px solid var(--line); font-size:15px; color:var(--ink2); display:grid; place-items:center}
+.sheet h2{margin:0 0 2px; font-family:var(--disp); font-weight:400; font-size:23px; line-height:1.2}
+.sheet .sub{color:var(--muted); font-size:12px; margin:0 0 12px}
+.block{border-top:1px solid var(--line2); padding-top:12px; margin-top:12px}
+.block h3{margin:0 0 7px; font-size:11.5px; letter-spacing:.08em; color:var(--pool); text-transform:uppercase; font-family:var(--mono)}
+.kv{display:grid; grid-template-columns:76px 1fr; gap:4px 10px; font-size:12.8px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0; color:var(--ink)}
+.receipt{
+  background:var(--card2); border:1px dashed var(--line); border-radius:12px; padding:11px 12px;
+  font-family:var(--mono); font-size:12.2px;
+}
+.receipt .r{display:flex; justify-content:space-between; gap:10px; padding:2px 0}
+.receipt .r span:first-child{color:var(--ink2)}
+.receipt .r.tot{border-top:1px solid var(--line); margin-top:7px; padding-top:7px; font-weight:700; color:var(--pool)}
+.note{font-size:12px; color:var(--ink2); margin:8px 0 0}
+.warn{background:var(--sun-s); border-radius:11px; padding:9px 11px; font-size:12px; color:var(--ink2); margin-top:9px}
+@media (prefers-color-scheme: dark){ .warn{color:var(--sun)} }
+.alist{display:grid; gap:8px; margin:0; padding:0; list-style:none}
+.alist li{display:flex; gap:9px; align-items:flex-start; background:var(--card2); border:1px solid var(--line2); border-radius:12px; padding:9px 10px}
+.alist .ic{flex:0 0 auto; width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:13px; background:var(--aqua-s)}
+.alist .body{min-width:0; flex:1}
+.alist .nm{font-size:13px; font-weight:700; color:var(--ink); display:flex; gap:5px; align-items:center; flex-wrap:wrap}
+.alist .nm i{font-style:normal; font-size:9.5px; padding:1px 5px; border-radius:5px; background:var(--mint-s); color:var(--mint); font-weight:700}
+.alist .nm i.out{background:var(--line2); color:var(--muted)}
+.alist .ds{display:block; font-size:11.4px; color:var(--muted); margin-top:2px}
+.alist .nt{display:block; font-size:11.6px; color:var(--ink2); margin-top:3px}
+.alist a{margin-left:auto; flex:0 0 auto; align-self:center; font-size:11px; color:var(--pool); text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:var(--card)}
+.links{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.links a{
+  flex:1 1 130px; text-align:center; text-decoration:none; font-size:12.8px; font-weight:700;
+  padding:11px; border-radius:12px; border:1px solid var(--pool); color:var(--pool);
+}
+.links a.p{background:var(--pool); color:#fff}
+@media (prefers-color-scheme: dark){ .links a.p{color:#04222B} }
+.foot{margin:26px 2px 0; font-size:11px; color:var(--muted); line-height:1.7}
+.foot b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">2027.1.3(일) → 1.4(월) · 1박 · 어른 2 + 8세 1</span>
+    <h1>미끄럼틀 있는<br><em>실내 물놀이 숙소</em> <span id="h1n">38</span>곳</h1>
+    <p class="lede">전국 호텔·리조트를 권역별로 훑어 실내 수영장·워터파크가 있는 곳만 모았어요. 출발지를 정하면 가까운 순서로, 마음에 드는 곳은 생일 후보로 찜해 두세요.</p>
+    <div class="hero-stats">
+      <div><b id=stat-total>38</b>곳 조사</div>
+      <div><b id=stat-slide>26</b>곳 미끄럼틀</div>
+      <div><b>1박 30~50만</b> 추천 기준</div>
+    </div>
+  </header>
+
+  <section class="card origin">
+    <span class="lbl">📍 출발지</span>
+    <div class="origin-now"><b id="originName">구미 산동읍</b><span id="originMeta">36.1599, 128.4328</span></div>
+    <div class="row">
+      <input id="q" type="search" placeholder="주소·지역명 (예: 대구 수성구, 부산)" autocomplete="off">
+      <button class="btn" id="btnSearch">찾기</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn solid" id="btnLoc" style="flex:1 1 auto">📍 내 위치로 거리 계산</button>
+    </div>
+    <div class="chips" id="presets"></div>
+    <div class="msg" id="msg" hidden></div>
+  </section>
+
+  <section class="controls">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-sort="dist" aria-selected="true">가까운 순</button>
+      <button role="tab" data-sort="cost" aria-selected="false">총비용 순</button>
+      <button role="tab" data-sort="rec" aria-selected="false">30~50만 추천</button>
+    </div>
+    <div class="filters">
+      <select id="region" aria-label="권역">
+        <option value="">전국</option>
+        <option>경상</option><option>강원</option><option>수도권</option>
+        <option>충청</option><option>전라</option><option>제주</option>
+      </select>
+      <input id="kw" type="search" placeholder="숙소·지역 검색" autocomplete="off">
+      <button class="toggle" data-f="slide" aria-pressed="false">🎢 미끄럼틀</button>
+      <button class="toggle" data-f="budget" aria-pressed="false">💰 30~50만</button>
+      <button class="toggle" data-f="free" aria-pressed="false">🎟 수영장 무료</button>
+      <button class="toggle" data-f="fav" aria-pressed="false">⭐ 찜만</button>
+    </div>
+    <p class="count" id="count"></p>
+  </section>
+
+  <main id="list"></main>
+
+  <p class="foot">
+    <b>거리·시간</b> 직선거리와 차량 소요시간(직선×1.35, 평균 55km/h) 추정치예요. 실제 도로·정체와 다릅니다.<br>
+    <b>비용</b> 2027-01-03(일) 1박 기준 <b>객실 + 수영장(어른2·소아1)</b> 합계이며, 객실 요금은 비수기·주말 시세로 잡은 <b>추정 범위</b>입니다. 예약 시점·패키지에 따라 달라져요.<br>
+    <b>출처</b> 각 숙소의 공식 안내·요금 페이지와 2026-12 기준 보도·후기를 확인해 정리했고, 확인되지 않은 값은 '추정'으로 표시했습니다. 방문 전 공식 홈페이지에서 1월 운영·휴장 공지를 한 번 더 확인하세요.
+  </p>
+</div>
+
+<div class="sheet" id="sheet" data-open="false" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="veil" data-close></div>
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+const DATA = {"stays":[{"id":"gyeongju-hanwha","name":"한화리조트 경주 (에톤)","region":"경상","area":"경북 경주","addr":"경북 경주시 보문로 182-27","lat":35.8606205,"lng":129.2702207,"pool":"뽀로로 아쿠아빌리지","poolKind":"워터파크","slide":"kids","slideNote":"지하 750m 온천수 실내 워터파크. 슬라이드·유수풀·유아풀·사우나 구성","kidNote":"미취학~초등 저학년에게 가장 무난한 규모. 슬라이드 높이가 낮아 8세가 혼자 타기 좋음","access":"paid","feeAdult":23000,"feeChild":19000,"feeNote":"대인 25,000원(현장)/23,000원(체크인 시 사전예약). 소인 8~13세 별도 요금 — 19,000원은 추정","roomLow":140000,"roomHigh":210000,"winter":"뽀로로 아쿠아빌리지 사계절 실내 운영(온천수). 1/3(일) 정상 운영 예상, 연휴 정기점검 공지 확인","url":"https://www.hanwharesort.co.kr/","src":"리조트 안내·요금 페이지(2026-12 확인)"},{"id":"gyeongju-hilton","name":"힐튼 경주","region":"경상","area":"경북 경주","addr":"경북 경주시 보문로 484-7","lat":35.839999,"lng":129.2859734,"pool":"유레카 실내·야외 수영장","poolKind":"수영장","slide":"big","slideNote":"실내 수영장 + 워터슬라이드, 어린이 풀·자쿠지. 1박당 1회 입장","kidNote":"슬라이드·키즈풀이 있어 8세 만족도 높음. 키 제한은 현장 확인 필요","access":"package","feeAdult":0,"feeChild":30000,"feeNote":"객실 패키지에 성인 2인 입장 포함이 일반적. 소인 추가는 50% 할인 적용 사례 30,000원(추정)","roomLow":260000,"roomHigh":400000,"winter":"유레카 실내풀 겨울 운영, 야외풀 미운영. 오전권/오후권 1회 선택제","url":null,"src":"호텔 수영장 안내·후기(2026 확인)"},{"id":"gyeongju-lahan","name":"라한셀렉트 경주","region":"경상","area":"경북 경주","addr":"경북 경주시 보문로 338","lat":35.8503809,"lng":129.2771519,"pool":"실내 수영장 (키즈풀·베이비풀)","poolKind":"수영장","slide":"none","slideNote":"지하 1층 실내 수영장, 키즈풀·베이비풀·에어버블·4레인풀. 미끄럼틀 없음","kidNote":"수심이 낮은 키즈풀 중심이라 안전하지만 슬라이드는 없음","access":"paid","feeAdult":15000,"feeChild":10000,"feeNote":"투숙객 50% 할인가(정가 추정 30,000/20,000)","roomLow":170000,"roomHigh":260000,"winter":"실내 수영장·키즈풀 사계절, 야외풀 겨울 미운영","url":null,"src":"호텔 부대시설 안내(2026 확인)"},{"id":"gyeongju-sonobel","name":"소노벨 경주","region":"경상","area":"경북 경주","addr":"경북 경주시 보문로 402-12","lat":35.8462387,"lng":129.2822235,"pool":"오션플레이 경주","poolKind":"워터파크","slide":"kids","slideNote":"실내 아쿠아존(파도풀·플레이존·바데풀), 키즈 놀이 위주 슬라이드","kidNote":"파도풀과 키즈존이 있어 8세가 즐기기 좋음. 대형 슬라이드는 없음","access":"paid","feeAdult":28000,"feeChild":23000,"feeNote":"정가 40,000/33,000원에서 투숙객 30% 할인 적용한 추정가","roomLow":130000,"roomHigh":200000,"winter":"오션플레이 실내 아쿠아존 겨울 운영 — 클린데이(휴장) 일정 확인","url":"https://www.sonohotelsresorts.com/","src":"소노호텔앤리조트 시설·요금 안내"},{"id":"gyeongju-thek","name":"더케이호텔 경주","region":"경상","area":"경북 경주","addr":"경북 경주시 엑스포로 45","lat":35.837472,"lng":129.291928,"pool":"실내 수영장 25m + 온천 사우나","poolKind":"수영장","slide":"none","slideNote":"25m 5레인 실내 수영장(수심 1.2m)과 온천 사우나. 슬라이드는 야외풀(여름)에만","kidNote":"수영 전용 풀이라 물놀이보다 수영 쪽. 8세 물놀이 목적엔 아쉬움","access":"paid","feeAdult":20000,"feeChild":18000,"feeNote":"실내수영장+온천 투숙객 20,000원/소인 18,000원","roomLow":120000,"roomHigh":180000,"winter":"매주 월요일 휴관 — 1/3(일) 이용 가능, 1/4(월)은 휴관","url":null,"src":"호텔 수영장 요금표(2026-07 기준)"},{"id":"daegu-interburgo","name":"호텔 인터불고 대구","region":"경상","area":"대구 수성","addr":"대구 수성구 팔현길 212","lat":35.8745962,"lng":128.6596154,"pool":"사계절 키즈풀 (인피니티풀·온천풀)","poolKind":"수영장","slide":"kids","slideNote":"광천온천수 인피니티풀+온천풀+키즈풀. 키즈풀에 작은 미끄럼틀류","kidNote":"키즈풀 수심이 낮고 온천수라 겨울에도 따뜻함. 대형 슬라이드는 없음","access":"paid","feeAdult":15000,"feeChild":10000,"feeNote":"투숙객 15,000원/소인 10,000원(정가 40,000/20,000)","roomLow":140000,"roomHigh":210000,"winter":"매월 첫째 주 월요일 휴관 — 1/4(월) 휴관 주의","url":"https://www.hotel-interburgo-daegu.com/","src":"호텔 시설 안내(공식)"},{"id":"geoje-sonocalm","name":"소노캄 거제","region":"경상","area":"경남 거제","addr":"경남 거제시 거제대로 2660","lat":34.8434203,"lng":128.7029253,"pool":"오션어드벤처 (실내 슬라이드존)","poolKind":"워터파크","slide":"big","slideNote":"실내 바디슬라이드 80m·트위스터 슬라이드 120m, 키드 슬라이드 12m(100~120cm 전용)","kidNote":"트위스터·바디슬라이드는 신장 120cm 이상 탑승 가능 — 8세(120~130cm)는 키 확인 필수. 120cm 미만이면 키드 슬라이드만","access":"paid","feeAdult":10000,"feeChild":10000,"feeNote":"1인 1만원 균일가 프로모(최대 4인) 적용 시. 정가 약 40,000/33,000원","roomLow":160000,"roomHigh":250000,"winter":"12/3부터 윈터시즌 클린데이 없이 운영. 실내 슬라이드존 겨울 운영","url":"https://www.sonohotelsresorts.com/","src":"소노캄 거제 오션어드벤처 시설 안내"},{"id":"busan-paradise","name":"파라다이스 호텔 부산","region":"경상","area":"부산 해운대","addr":"부산 해운대구 해운대해변로 296","lat":35.1601338,"lng":129.1646875,"pool":"실내 수영장 + 키즈풀","poolKind":"수영장","slide":"none","slideNote":"실내 수영장과 키즈풀. 슬라이드 없음","kidNote":"바다 전망·키즈풀 중심. 미끄럼틀 목적엔 부족","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료(사우나·피트니스 별도 정책 확인)","roomLow":280000,"roomHigh":420000,"winter":"실내 수영장 겨울 운영 — 시간·휴관은 예약 전 확인","url":null,"src":"호텔 부대시설 안내(2026 확인)"},{"id":"busan-grandjosun","name":"그랜드 조선 부산","region":"경상","area":"부산 해운대","addr":"부산 해운대구 해운대해변로 292","lat":35.1600161,"lng":129.1630504,"pool":"헤븐리 풀 (실내 수영장)","poolKind":"수영장","slide":"none","slideNote":"6층 헤븐리 풀 — 실내 수영장과 인피니티풀. 슬라이드 없음","kidNote":"키즈 플로어·키즈 서비스는 좋지만 물놀이 기구는 없음","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료","roomLow":320000,"roomHigh":500000,"winter":"실내 수영장 겨울 운영, 야외 인피니티풀 탄력 운영","url":"https://www.josunhotel.com/","src":"호텔 시설 안내(2026 확인)"},{"id":"gangwon-vivaldi","name":"소노벨 비발디파크","region":"강원","area":"강원 홍천","addr":"강원 홍천군 서면 한치골길 262","lat":37.6481426,"lng":127.684126,"pool":"오션월드 (실내 아쿠아존)","poolKind":"워터파크","slide":"big","slideNote":"국내 최대급 실내존 — 실내 슬라이드·파도풀·수영풀·키즈풀","kidNote":"슬라이드 종류가 많아 8세가 하루 종일 놀 수 있음. 일부 슬라이드는 키 제한","access":"paid","feeAdult":36000,"feeChild":36000,"feeNote":"윈터시즌 실내락커 주말 36,000원(정가 50,000~60,000원). 소인 요금 구분은 현장 확인","roomLow":165000,"roomHigh":260000,"winter":"오션월드 윈터시즌(12/5~3/1) 실내 아쿠아존 운영. 스키 시즌엔 클린데이 없음","url":"https://www.sonohotelsresorts.com/","src":"오션월드 시즌·요금 안내(2026-12 확인)"},{"id":"gangwon-phoenix","name":"휘닉스 평창","region":"강원","area":"강원 평창","addr":"강원 평창군 봉평면 태기로 174","lat":37.5828503,"lng":128.3237574,"pool":"블루캐니언","poolKind":"워터파크","slide":"kids","slideNote":"실내 파도풀·개구리풀 슬라이더·키즈풀 난파선 미끄럼틀. 비수기엔 실내 바디슬라이드 미운영","kidNote":"실내 키즈 미끄럼틀은 8세에게 다소 아쉬울 수 있음. 140m 업힐 슬라이드는 야외·시즌 한정","access":"paid","feeAdult":60000,"feeChild":51000,"feeNote":"2026-11-06 기준 일반 입장료 대인 60,000원/소인 51,000원","roomLow":170000,"roomHigh":260000,"winter":"블루캐니언 10:00~18:00, 매주 수요일 휴장. 겨울 실내 중심","url":"https://phoenixhnr.co.kr/","src":"블루캐니언 요금·운영 안내(2026-11 확인)"},{"id":"gangwon-alpensia","name":"알펜시아 리조트 평창","region":"강원","area":"강원 평창","addr":"강원 평창군 대관령면 솔봉로 325","lat":37.6569226,"lng":128.6738723,"pool":"오션700","poolKind":"워터파크","slide":"big","slideNote":"실내 아쿠아풀·슬라이드 3개(겨울 운영), 파도풀·36도 마사지풀, 130cm 이하 아이놀이풀","kidNote":"겨울에도 슬라이드를 운영해 8세 만족도 높음. 아이놀이풀은 130cm 이하 전용","access":"paid","feeAdult":35750,"feeChild":27950,"feeNote":"성수기 주말 55,000/43,000원 → 투숙객 35% 할인 적용 추정가","roomLow":180000,"roomHigh":280000,"winter":"오션700 성수기 12/19~3/7, 10:00~17:00. 화·수 휴장 — 1/3(일) 운영","url":"https://www.alpensia.com/","src":"오션700 요금·운영 안내(2026-12 확인)"},{"id":"gangwon-seorak","name":"한화리조트 설악 쏘라노","region":"강원","area":"강원 속초","addr":"강원 속초시 미시령로 2983번길 88","lat":38.2104182,"lng":128.5284657,"pool":"설악 워터피아","poolKind":"워터파크","slide":"big","slideNote":"천연온천수 실내 파도풀(샤크블루)·메일스트롬·월드앨리 등 슬라이드, 스파존","kidNote":"슬라이드 스릴이 있어 8세가 좋아함. 키·체중 제한은 슬라이드별 확인","access":"paid","feeAdult":42000,"feeChild":35000,"feeNote":"비수기 기준 추정가 — 시즌·온라인 예매에 따라 변동","roomLow":150000,"roomHigh":230000,"winter":"설악 워터피아 사계절 온천 워터파크, 겨울 실내·스파 중심","url":"https://www.hanwharesort.co.kr/","src":"워터피아 시설·요금 안내(2026 확인)"},{"id":"gangwon-delpino","name":"델피노 리조트 (소노벨 델피노)","region":"강원","area":"강원 고성","addr":"강원 고성군 토성면 미시령옛길 1153","lat":38.2112046,"lng":128.4951558,"pool":"오션플레이 델피노","poolKind":"워터파크","slide":"big","slideNote":"실내 온천풀·바데풀·워터슬라이드, 야외 파도풀(여름)","kidNote":"실내 슬라이드와 키즈풀이 있어 무난. 규모는 중형","access":"paid","feeAdult":35000,"feeChild":30000,"feeNote":"비수기 추정가 — 투숙객 할인 적용 시 변동","roomLow":130000,"roomHigh":200000,"winter":"오션플레이 실내 온천풀 겨울 운영, 야외 미운영","url":"https://www.sonohotelsresorts.com/","src":"오션플레이 안내(2026 확인)"},{"id":"gangwon-high1","name":"하이원리조트","region":"강원","area":"강원 정선","addr":"강원 정선군 고한읍 하이원길 265","lat":37.2113125,"lng":128.8165625,"pool":"워터월드 (실내 패밀리존)","poolKind":"워터파크","slide":"none","slideNote":"겨울에는 패밀리존·유로스파만 운영 — 바디·튜브 슬라이드, 아일랜드존, 포세이돈존은 닫힘","kidNote":"베베풀·아쿠아플레이·패밀리 웨이브는 열려 8세도 놀 수 있지만 '미끄럼틀'은 기대하기 어려움","access":"paid","feeAdult":54000,"feeChild":46000,"feeNote":"동계성수기 종일권 54,000/46,000원(야간권 42,000/36,000원)","roomLow":150000,"roomHigh":250000,"winter":"동계성수기(12/18~3/1) 실내 12:00~20:00, 실외 미운영. 슬라이드는 시설점검·동계 미운영","url":"https://www.high1.com/","src":"워터월드 시즌·시설별 운영현황(2026-12 확인)"},{"id":"gangwon-solbeach","name":"쏠비치 양양","region":"강원","area":"강원 양양","addr":"강원 양양군 손양면 선사유적로 678","lat":38.0870554,"lng":128.6655274,"pool":"오션플레이 양양","poolKind":"워터파크","slide":"none","slideNote":"윈터시즌 실내존만 운영 — 야외풀·슬라이드 미운영, 실내 키즈풀·유수풀·파도풀","kidNote":"실내 키즈풀 수심 30cm로 안전. 8세가 탈 미끄럼틀은 없음","access":"paid","feeAdult":30000,"feeChild":24000,"feeNote":"윈터시즌(12/5~3/1) 주중 30,000/24,000원 — 1/3은 주중 요금 적용일","roomLow":150000,"roomHigh":230000,"winter":"윈터시즌(10/12~3/1) 실내 10:00~18:00, 야외풀·슬라이드 미운영","url":"https://www.sonohotelsresorts.com/","src":"오션플레이 양양 이용안내(2026-12 확인)"},{"id":"metro-inspire","name":"인스파이어 엔터테인먼트 리조트","region":"수도권","area":"인천 영종도","addr":"인천 중구 공항문화로 127","lat":37.4657761,"lng":126.3892273,"pool":"스플래시 베이 (실내 워터파크)","poolKind":"워터파크","slide":"big","slideNote":"유리돔 실내 워터파크 — 아쿠아 레이서(2인), 스플래시 트위스터(신장 125cm 이상), 키즈 트위스터, 레이지리버","kidNote":"125cm 미만이면 키즈 트위스터·키즈 플레이존만 가능 — 8세 키 미리 확인. 유수풀·버블타임은 인기","access":"paid","feeAdult":65000,"feeChild":55000,"feeNote":"스플래시 베이 당일권/패키지 추정가(투숙객 전용 웰니스 실내풀은 1박 1회 무료)","roomLow":260000,"roomHigh":390000,"winter":"스플래시 베이 사계절 실내 운영. 웰니스클럽 실내풀은 예약제 1박 1회 무료","url":"https://www.inspireresorts.com/ko","src":"스플래시 베이 시설·요금 안내(2026 확인)"},{"id":"metro-paradisecity","name":"파라다이스시티","region":"수도권","area":"인천 영종도","addr":"인천 중구 영종해안남로321번길 186","lat":37.4373338,"lng":126.4558604,"pool":"씨메르 (실내외 스파 워터파크)","poolKind":"워터파크","slide":"big","slideNote":"4층 아쿠아루프·토네이도 슬라이드, 1층 워터플라자·동굴스파, 실내 인피니티풀","kidNote":"슬라이드·동굴스파·온수풀까지 있어 8세와 부모 모두 만족. 키 제한은 슬라이드별 확인","access":"paid","feeAdult":65000,"feeChild":50000,"feeNote":"씨메르 입장권 추정가(시즌·시간권 변동). 호텔 투숙객 수영장은 무료","roomLow":300000,"roomHigh":450000,"winter":"씨메르 실내·온천 중심 운영, 겨울 야외 인피니티풀 탄력 운영","url":"https://www.p-city.com/","src":"씨메르 시설 안내(2026-12 확인)"},{"id":"metro-grandhyatt","name":"그랜드 하얏트 인천","region":"수도권","area":"인천 영종도","addr":"인천 중구 영종해안남로321번길 208","lat":37.4404925,"lng":126.4574508,"pool":"실내 수영장 3개 (웨스트 키즈풀)","poolKind":"수영장","slide":"none","slideNote":"실내 수영장 3곳, 웨스트 타워에 어린이 전용 풀. 슬라이드 없음","kidNote":"인원 분산이 잘 되고 유아·어린이 풀이 따로 있어 안전. 미끄럼틀은 없음","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료","roomLow":210000,"roomHigh":330000,"winter":"실내 수영장 사계절 운영(타임제 여부 확인)","url":"https://www.hyatt.com/","src":"호텔 부대시설 안내(2026 확인)"},{"id":"metro-sheraton","name":"셰라톤 그랜드 인천","region":"수도권","area":"인천 송도","addr":"인천 연수구 컨벤시아대로 153","lat":37.3902477,"lng":126.6455026,"pool":"실내 수영장 25m","poolKind":"수영장","slide":"none","slideNote":"수영 전용 레인과 물놀이 공간이 나뉜 실내풀. 슬라이드·야외풀 없음","kidNote":"수영 중심. 물놀이 기구를 기대하면 아쉬움","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료","roomLow":190000,"roomHigh":290000,"winter":"실내 06:30~21:00, 사계절","url":"https://www.marriott.com/","src":"호텔 수영장 안내(2026 확인)"},{"id":"metro-rollinghills","name":"롤링힐스 호텔","region":"수도권","area":"경기 화성","addr":"경기 화성시 남양읍 시청로 290","lat":37.1901917,"lng":126.8387137,"pool":"실내 수영장 25m + 유아풀","poolKind":"수영장","slide":"none","slideNote":"25m 4레인 실내풀과 유아 레인, 자쿠지. 슬라이드 없음(키즈존 별도)","kidNote":"통창 정원뷰 온수풀 + 키즈존·놀이터가 무료. 물놀이 기구는 없음","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 무료·횟수 제한 없음","roomLow":180000,"roomHigh":280000,"winter":"실내 06:00~22:00(매월 마지막 월요일 휴관) — 1/3 이용 가능","url":"https://www.haevichi.com/rollinghills/ko/","src":"호텔 수영장 안내(공식)"},{"id":"metro-laviedor","name":"라비돌 호텔 앤 리조트","region":"수도권","area":"경기 화성","addr":"경기 화성시 정남면 세자로 286","lat":37.1904266,"lng":126.9833336,"pool":"실내 수영장 + 유아풀","poolKind":"수영장","slide":"none","slideNote":"층고 높은 실내 수영장, 유아풀 넓음. 슬라이드 없음","kidNote":"가성비 좋은 온수 실내풀. 미끄럼틀은 없음","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료(정책 확인)","roomLow":110000,"roomHigh":180000,"winter":"실내 06:30~21:00, 매주 월요일 휴관 — 1/4(월) 휴관 주의","url":"http://www.laviedor.com/","src":"리조트 부대시설 안내(2026 확인)"},{"id":"metro-sunvalley","name":"썬밸리호텔 (여주)","region":"수도권","area":"경기 여주","addr":"경기 여주시 강변유원지길 45","lat":37.2929245,"lng":127.6602678,"pool":"썬밸리 워터파크 (실내존)","poolKind":"워터파크","slide":"kids","slideNote":"실내 어드벤처에 키즈 슬라이드(만 13세 이하 전용), 실내 유수풀·주니어풀·베이비풀. 대형 슬라이드는 실외","kidNote":"겨울엔 실내만 — 키즈 슬라이드와 유수풀로 8세가 2~3시간 놀기 적당","access":"paid","feeAdult":38000,"feeChild":28000,"feeNote":"비수기 실내존 38,000/28,000원(소인 36개월~초등)","roomLow":130000,"roomHigh":200000,"winter":"비수기 실내존은 주말·공휴일 10:00~18:00 — 1/3(일) 운영, 1/4(월) 휴무","url":"https://www.sunvalley.co.kr/","src":"워터파크 이용요금·운영시간(공식)"},{"id":"chung-splas","name":"스플라스 리솜 (예산)","region":"충청","area":"충남 예산","addr":"충남 예산군 덕산면 온천단지3로 45-7","lat":36.693895,"lng":126.6560813,"pool":"스플라스 온천 워터파크","poolKind":"워터파크","slide":"big","slideNote":"실내 주니어 슬라이드(신장 110~140cm), 스피드 슬라이드(120cm 이상), 케이브존 워터슬라이드, 키즈플레이 I·II","kidNote":"8세(120~130cm)에게 딱 맞는 주니어 슬라이드가 있음. 스피드 슬라이드는 120cm 미만 불가","access":"paid","feeAdult":31800,"feeChild":23400,"feeNote":"주말 정가 53,000/39,000원 → 투숙객 40% 할인 적용가","roomLow":180000,"roomHigh":260000,"winter":"사계절 온천 워터파크(연중무휴). 1/3은 주말 요금 적용","url":"https://www.resom.co.kr/","src":"스플라스 리솜 워터파크 안내(2026 확인)"},{"id":"chung-buyeo","name":"롯데리조트 부여","region":"충청","area":"충남 부여","addr":"충남 부여군 규암면 백제문로 400","lat":36.3039366,"lng":126.9007339,"pool":"아쿠아가든 (실내 워터파크)","poolKind":"워터파크","slide":"kids","slideNote":"어린이풀 슬라이드(신장 85~130cm), 유수풀 75m, 유아풀·바데풀·물대포. 실외풀은 여름만","kidNote":"슬라이드 키 기준이 85~130cm라 8세가 딱 맞게 탈 수 있음. 초등 고학년엔 다소 시시할 수 있음","access":"paid","feeAdult":32200,"feeChild":25200,"feeNote":"비수기 46,000/36,000원 → 투숙객 30% 할인 적용가","roomLow":170000,"roomHigh":250000,"winter":"아쿠아가든 실내 10:00~18:00, 겨울 성수기 휴장 없음(월 1회 정기휴장 확인)","url":"https://www.lottesort.com/","src":"아쿠아가든 요금·운영 안내(2026-10 확인)"},{"id":"chung-danyang","name":"소노벨 단양","region":"충청","area":"충북 단양","addr":"충북 단양군 단양읍 삼봉로 187-17","lat":36.9777429,"lng":128.362408,"pool":"오션플레이 단양","poolKind":"워터파크","slide":"kids","slideNote":"실내 슬라이드·유수풀·키즈풀, 온천수. 야외는 노천탕","kidNote":"실내 슬라이드가 1~2기 수준이라 8세가 오래 놀기엔 아쉬움","access":"paid","feeAdult":28000,"feeChild":23100,"feeNote":"정가 40,000/33,000원 → 투숙객 30% 할인 추정가","roomLow":120000,"roomHigh":190000,"winter":"오션플레이 실내 온천수 겨울 운영 — 클린데이 확인","url":"https://www.sonohotelsresorts.com/","src":"오션플레이 시설 안내(2026 확인)"},{"id":"chung-cheonan-sono","name":"소노벨 천안","region":"충청","area":"충남 천안","addr":"충남 천안시 동남구 성남면 소노로","lat":36.7570364,"lng":127.2235369,"pool":"오션어드벤처 천안","poolKind":"워터파크","slide":"big","slideNote":"중부권 최대 규모 — 쓰나미 슬라이드·튜브 오토퍼스 레이서·국내 최장 371m 유수풀, 실내 온천풀","kidNote":"슬라이드 종류가 많아 8세 만족도 높음. 키 제한 슬라이드는 현장 확인","access":"paid","feeAdult":28000,"feeChild":23100,"feeNote":"정가 40,000/33,000원 → 투숙객 30% 할인 추정가(성수기 52,500원 사례)","roomLow":130000,"roomHigh":200000,"winter":"오션어드벤처 실내 온천수 겨울 운영 — 클린데이 확인","url":"https://www.sonohotelsresorts.com/","src":"오션어드벤처 시설 안내(2026 확인)"},{"id":"chung-asan-kumho","name":"금호리조트 아산 스파비스","region":"충청","area":"충남 아산","addr":"충남 아산시 음봉면 아산온천로157번길 67","lat":36.8556905,"lng":126.981379,"pool":"아산 스파비스","poolKind":"온천스파","slide":"kids","slideNote":"천연온천수 워터파크 — 파도풀·유수풀·키즈 슬라이드, 실내외 스파","kidNote":"온천수라 겨울에도 따뜻함. 슬라이드 규모는 크지 않음","access":"paid","feeAdult":35000,"feeChild":28000,"feeNote":"비수기 추정가 — 투숙객 할인 적용 시 변동","roomLow":150000,"roomHigh":230000,"winter":"실내 온천풀 중심 겨울 운영, 야외풀 탄력","url":"https://www.kumhoresort.co.kr/","src":"스파비스 안내(2026 확인)"},{"id":"chung-sangnok","name":"천안 상록리조트 (아쿠아피아)","region":"충청","area":"충남 천안","addr":"충남 천안시 동남구 수신면 수신로 576","lat":36.740454,"lng":127.2888528,"pool":"아쿠아피아","poolKind":"워터파크","slide":"kids","slideNote":"실내 슬라이드·키즈풀·파도풀, 온천탕","kidNote":"가성비 좋은 실내 물놀이. 시설은 다소 노후","access":"paid","feeAdult":30000,"feeChild":25000,"feeNote":"비수기 추정가(성수기 주말 28,900원 사례)","roomLow":90000,"roomHigh":150000,"winter":"실내 위주 운영 — 겨울 주말 운영 여부 예약 전 확인","url":null,"src":"아쿠아피아 안내(2026 확인)"},{"id":"jeonla-dioccean","name":"디오션리조트 여수","region":"전라","area":"전남 여수","addr":"전남 여수시 소호로 295","lat":34.7319929,"lng":127.6441219,"pool":"디오션 워터파크 (실내존)","poolKind":"워터파크","slide":"big","slideNote":"실내 파도풀·유수풀·슬라이드·액션풀·바데풀. 야외엔 로켓·더블토네이도 슬라이드","kidNote":"실내 슬라이드·파도풀이 있어 8세가 즐기기 좋음. 실외 어트랙션은 여름만","access":"paid","feeAdult":35000,"feeChild":28000,"feeNote":"성수기 47,600원 사례 — 겨울 비수기 추정가","roomLow":130000,"roomHigh":200000,"winter":"실내존 겨울 운영(시즌 공지 확인). 바다 전망 인피니티풀은 시즌제","url":"https://www.theoceanresort.co.kr/","src":"워터파크 시설 안내(2026 확인)"},{"id":"jeonla-hwasun","name":"금호리조트 화순 (아쿠아나)","region":"전라","area":"전남 화순","addr":"전남 화순군 백아면 옥리길 14-21","lat":35.1636936,"lng":127.0840542,"pool":"화순 아쿠아나","poolKind":"워터파크","slide":"big","slideNote":"실내 10m 높이 슬라이드·150m 튜브슬라이드·아쿠아플레이·유수풀, 천연온천수","kidNote":"슬라이드가 큰 편이라 8세가 좋아함. 키 제한 현장 확인","access":"paid","feeAdult":35000,"feeChild":30000,"feeNote":"비수기 주말 35,000/30,000원","roomLow":130000,"roomHigh":200000,"winter":"아쿠아나 사계절 온천 워터파크 운영","url":"https://www.kumhoresort.co.kr/","src":"아쿠아나 요금·시설 안내(2026 확인)"},{"id":"jeonla-byeonsan","name":"소노벨 변산","region":"전라","area":"전북 부안","addr":"전북 부안군 변산면 소노로 10","lat":35.6323322,"lng":126.4704507,"pool":"오션플레이 변산","poolKind":"워터파크","slide":"big","slideNote":"실내 튜브·바디 슬라이드 2대, 아쿠아풀·유수풀·아쿠아플레이, 노천탕·사우나","kidNote":"슬라이드 2대와 유수풀로 8세가 충분히 놀 수 있음. 파크 규모는 아담","access":"paid","feeAdult":35000,"feeChild":29000,"feeNote":"비수기 추정가(성수기 34,900원 사례)","roomLow":120000,"roomHigh":190000,"winter":"오션플레이 실내존 상시, 겨울 실내 중심","url":"https://www.sonohotelsresorts.com/","src":"오션플레이 변산 시설 안내(2026 확인)"},{"id":"jeonla-jhgold","name":"중흥골드스파 앤 리조트 (나주)","region":"전라","area":"전남 나주","addr":"전남 나주시 다도면 나주호로 558-314","lat":34.9478969,"lng":126.8710936,"pool":"워터락 (실내 아쿠아존)","poolKind":"워터파크","slide":"kids","slideNote":"실내 아쿠아플레이어·바디 슬라이드·키즈풀, 야외 토네이도·아마존리버(여름)","kidNote":"실내 슬라이드는 소형. 야외 대형 어트랙션은 여름 한정","access":"paid","feeAdult":40000,"feeChild":33000,"feeNote":"성수기 60,000원 사례 — 겨울 추정가","roomLow":140000,"roomHigh":220000,"winter":"워터락 실내존 겨울 운영 여부 예약 전 확인","url":"http://www.jhgoldresort.co.kr/","src":"워터락 안내(2026 확인)"},{"id":"jeonla-jaeundo","name":"라마다프라자 씨원리조트 (신안 자은도)","region":"전라","area":"전남 신안","addr":"전남 신안군 자은면 자은서부1길 163-101","lat":34.8495959,"lng":126.0410928,"pool":"라풀 어드벤처 (실내 워터파크)","poolKind":"워터파크","slide":"big","slideNote":"실내 워터파크 슬라이드·유수풀·스파, 야외 오션뷰 풀","kidNote":"실내 슬라이드·유수풀로 8세 무난. 섬이라 이동 시간이 길다","access":"paid","feeAdult":40000,"feeChild":32000,"feeNote":"비수기 추정가 — 운영일(금~일) 확인","roomLow":130000,"roomHigh":200000,"winter":"라풀 어드벤처 겨울 운영일 확인(춘계 금~일 운영 사례)","url":"https://www.class-one.co.kr/","src":"라풀 어드벤처 안내(2026 확인)"},{"id":"jeju-shinhwa","name":"제주신화월드 신화관","region":"제주","area":"제주 서귀포","addr":"제주 서귀포시 안덕면 신화역사로304번길 38","lat":33.3075638,"lng":126.3176387,"pool":"신화워터파크 실내 + 스카이풀","poolKind":"워터파크","slide":"big","slideNote":"실내 빅컵(2~4인)·익스트림파이프(신장 125cm 이상), 버블팝(130cm 미만), 유수풀·릴렉싱스파. 스카이풀은 39도 온수 인피니티풀","kidNote":"125cm 미만이면 빅컵·익스트림파이프 불가, 버블팝은 130cm 미만만 — 8세 키에 따라 갈림","access":"free","feeAdult":0,"feeChild":0,"feeNote":"신화관 투숙 시 스카이풀·워터파크 1일 1회 포함(구명조끼·수건 유료)","roomLow":170000,"roomHigh":270000,"winter":"워터파크 실내 11:00~19:00, 스카이풀 09:00~22:00(11~13시 브레이크). 실외 미운영","url":"https://www.shinhwaworld.com/","src":"리조트 수영장·워터파크 운영 안내(2026-12 확인)"},{"id":"jeju-marriott","name":"제주신화월드 메리어트관","region":"제주","area":"제주 서귀포","addr":"제주 서귀포시 안덕면 신화역사로304번길 38","lat":33.3075638,"lng":126.3176387,"pool":"모실 실내 수영장","poolKind":"수영장","slide":"kids","slideNote":"30도 온수 실내 수영장(수심 1.2m)·유아풀, 유아용 슬라이드. 워터파크는 별도","kidNote":"물이 따뜻하고 유아 슬라이드가 있어 안전. 대형 슬라이드는 워터파크(별도 요금)","access":"free","feeAdult":0,"feeChild":0,"feeNote":"모실 수영장 무료(1일 1회), 워터파크는 별도 약 45,000/35,000원 추정","roomLow":210000,"roomHigh":320000,"winter":"모실 실내 09:00~21:00, 겨울 실외 미운영","url":"https://www.shinhwaworld.com/","src":"메리어트관 수영장 안내(2026-01 확인)"},{"id":"jeju-haevichi","name":"해비치호텔 제주","region":"제주","area":"제주 서귀포","addr":"제주 서귀포시 표선면 민속해안로 537","lat":33.323125,"lng":126.8447251,"pool":"실내 수영장","poolKind":"수영장","slide":"none","slideNote":"실내 수영장과 야외 수영장(시즌제). 슬라이드 없음","kidNote":"조용한 리조트형. 아이 물놀이 기구는 없음","access":"free","feeAdult":0,"feeChild":0,"feeNote":"투숙객 수영장 무료","roomLow":260000,"roomHigh":420000,"winter":"실내 수영장 사계절, 야외풀 시즌제 — 1월 운영시간 확인","url":"https://www.haevichi.com/","src":"호텔 부대시설 안내(2026 확인)"},{"id":"jeju-ramada","name":"라마다프라자 제주호텔","region":"제주","area":"제주 제주시","addr":"제주 제주시 탑동로 66","lat":33.518851,"lng":126.5180058,"pool":"실내 수영장 + 유아풀","poolKind":"수영장","slide":"none","slideNote":"5층 스포츠센터 실내 수영장(수심 1.2m 레인 + 얕은 풀), 유아풀 0.6m 온수. 슬라이드 없음","kidNote":"유아풀이 따뜻하고 공항·시내 접근성 좋음. 미끄럼틀은 없음","access":"paid","feeAdult":11000,"feeChild":8250,"feeNote":"성인 22,000/소인 16,500원 → 투숙객 50% 할인 적용가","roomLow":150000,"roomHigh":240000,"winter":"실내 06:00~21:00, 매월 첫째 주 수요일 휴관","url":"http://www.ramadajeju.co.kr/","src":"스포츠센터 요금·운영 안내(2026 확인)"}],"attrs":[{"name":"제주항공우주박물관","lat":33.3043901,"lng":126.2997019,"indoor":true,"cat":"박물관","note":"실내 항공·우주 체험관, 신화월드 5분"},{"name":"제주 테디베어박물관","lat":33.2503549,"lng":126.4121736,"indoor":true,"cat":"박물관","note":"곰인형 전시, 중문단지"},{"name":"단양 다누리센터","lat":36.9853143,"lng":128.3706448,"indoor":true,"cat":"전시관","note":"무료, 단양 관광 전시·체험"},{"name":"거제 포로수용소유적공원","lat":34.8758202,"lng":128.6242828,"indoor":true,"cat":"박물관","note":"실내 전시+야외 유적, 역사 교육"},{"name":"황룡사역사문화관","lat":35.8383232,"lng":129.2310422,"indoor":true,"cat":"박물관","note":"무료, 황룡사 9층 목탑 모형과 유물"},{"name":"경주 동궁원","lat":35.8498729,"lng":129.2628699,"indoor":true,"cat":"식물원","note":"온실 식물원+동물원, 보문단지 안"},{"name":"홍천박물관","lat":37.6812038,"lng":127.8713514,"indoor":true,"cat":"박물관","note":"무료, 홍천 역사·민속 전시"},{"name":"정선아리랑학교 추억의박물관","lat":37.2334962,"lng":128.70334,"indoor":true,"cat":"박물관","note":"옛 교실·추억 물건 체험, 아이가 좋아함"},{"name":"부안청자박물관","lat":35.6117086,"lng":126.6514341,"indoor":true,"cat":"박물관","note":"무료, 청자 만들기 체험(유료)"},{"name":"나주 한국천연염색박물관","lat":34.9941709,"lng":126.6628667,"indoor":true,"cat":"박물관","note":"무료, 쪽염색 손수건 체험"},{"name":"여수세계박람회기념관","lat":34.7487077,"lng":127.7467187,"indoor":true,"cat":"박물관","note":"무료, 박람회 기념 전시·체험"},{"name":"자은도 분재정원","lat":34.8852314,"lng":126.046462,"indoor":true,"cat":"식물원","note":"섬 분재 정원, 실내 온실"},{"name":"화순 고인돌유적","lat":35.0604404,"lng":126.9882884,"indoor":false,"cat":"유적","note":"고인돌 산책로, 무료"},{"name":"국립경주박물관","lat":35.8293965,"lng":129.2279056,"indoor":true,"cat":"박물관","note":"천마총 금관·성덕대왕신종 실물. 어린이박물관 별관 무료"},{"name":"경주 솔거미술관","lat":35.8287376,"lng":129.2891194,"indoor":true,"cat":"미술관","note":"보문호수 옆 미술관, 짧게 둘러보기 좋음"},{"name":"경주월드","lat":35.836378,"lng":129.2821121,"indoor":false,"cat":"테마파크","note":"겨울엔 눈썰매·실내 어트랙션 위주 운영"},{"name":"동궁과 월지","lat":35.8348173,"lng":129.2265645,"indoor":false,"cat":"유적","note":"야경이 좋아 저녁 산책 코스"},{"name":"불국사","lat":35.7898804,"lng":129.3318909,"indoor":false,"cat":"사찰","note":"계단 많아 짧게. 눈 오면 풍경 좋음"},{"name":"경주 교촌한옥마을","lat":35.8447433,"lng":129.206998,"indoor":false,"cat":"한옥마을","note":"한복 체험·길거리 간식"},{"name":"씨라이프 부산 아쿠아리움","lat":35.1592713,"lng":129.1610038,"indoor":true,"cat":"아쿠아리움","note":"해운대 해변 바로 앞 대형 수족관, 2~3시간 코스"},{"name":"부산 영화의전당","lat":35.1711671,"lng":129.1271917,"indoor":true,"cat":"문화시설","note":"건축 구경+영화 한 편. 비 오는 날 좋음"},{"name":"부산시립미술관","lat":35.1667329,"lng":129.1370714,"indoor":true,"cat":"미술관","note":"어린이 미술 체험 프로그램 운영"},{"name":"국립해양박물관","lat":35.0783256,"lng":129.0798565,"indoor":true,"cat":"박물관","note":"무료, 배·항해 체험 전시. 영도 바다뷰"},{"name":"국립부산과학관","lat":35.2046875,"lng":129.212689,"indoor":true,"cat":"과학관","note":"체험형 과학관, 8세에게 인기. 기장"},{"name":"해동용궁사","lat":35.1884543,"lng":129.2231109,"indoor":false,"cat":"사찰","note":"바다 위 사찰, 산책 30분"},{"name":"거제씨월드","lat":34.8359084,"lng":128.7015703,"indoor":true,"cat":"아쿠아리움","note":"소노캄 거제 도보권 수족관+해양레저"},{"name":"거제조선해양문화관","lat":34.8336511,"lng":128.701841,"indoor":true,"cat":"박물관","note":"배·조선 체험 전시, 아이 눈높이"},{"name":"바람의 언덕","lat":34.7446779,"lng":128.6631429,"indoor":false,"cat":"전망대","note":"남부면 드라이브 코스, 사진 명소"},{"name":"대구 어린이회관","lat":35.8466356,"lng":128.6277986,"indoor":true,"cat":"체험관","note":"실내 놀이·체험 위주, 겨울에 최적"},{"name":"국립대구과학관","lat":35.686998,"lng":128.465466,"indoor":true,"cat":"과학관","note":"체험형 과학관, 반나절 코스"},{"name":"이월드 대구","lat":35.8545641,"lng":128.5611654,"indoor":false,"cat":"테마파크","note":"겨울 일루미네이션·눈썰매"},{"name":"수성못","lat":35.827639,"lng":128.6177205,"indoor":false,"cat":"호수공원","note":"산책·오리배, 호텔 인터불고 인접"},{"name":"대구미술관","lat":35.8272277,"lng":128.674459,"indoor":true,"cat":"미술관","note":"어린이 워크숍, 넓은 실내"},{"name":"비발디파크 스노우월드","lat":37.6481426,"lng":127.684126,"indoor":false,"cat":"스키장","note":"리조트 안 눈썰매·스키, 물놀이와 세트"},{"name":"팔봉산","lat":37.702778,"lng":127.753889,"indoor":false,"cat":"등산","note":"가벼운 둘레길, 겨울 설경"},{"name":"휘닉스 스노우파크","lat":37.5828503,"lng":128.3237574,"indoor":false,"cat":"스키장","note":"리조트 내 스키·눈썰매"},{"name":"대관령 양떼목장","lat":37.688488,"lng":128.7527571,"indoor":false,"cat":"목장","note":"눈밭 양떼·썰매, 겨울 인기"},{"name":"봉평 이효석문화마을","lat":37.612259,"lng":128.3467109,"indoor":false,"cat":"문학마을","note":"메밀국수·생가 산책"},{"name":"하이원 스키장","lat":37.2074566,"lng":128.8253198,"indoor":false,"cat":"스키장","note":"리조트 내 스키·곤돌라"},{"name":"삼탄아트마인","lat":37.1854042,"lng":128.8819671,"indoor":true,"cat":"체험관","note":"폐광을 바꾼 실내 미술관·체험, 겨울 추천"},{"name":"하이원 추추파크","lat":37.182344,"lng":129.039263,"indoor":false,"cat":"테마파크","note":"증기기관차·레일바이크(삼척, 차 30분)"},{"name":"국립산악박물관","lat":38.2026772,"lng":128.5406623,"indoor":true,"cat":"박물관","note":"무료, 등산 체험 전시. 설악 입구"},{"name":"속초 엑스포타워","lat":38.1915813,"lng":128.5831046,"indoor":true,"cat":"전망대","note":"실내 전망대+속초 시내"},{"name":"화진포 해양박물관","lat":38.4813688,"lng":128.4361826,"indoor":true,"cat":"박물관","note":"세계 조개·어류 표본, 화진포호"},{"name":"오산리선사유적박물관","lat":38.0861088,"lng":128.6603825,"indoor":true,"cat":"박물관","note":"무료, 선사시대 움집 체험"},{"name":"낙산사","lat":38.1229727,"lng":128.628524,"indoor":false,"cat":"사찰","note":"바다 절벽 사찰, 산책"},{"name":"파라다이스시티 원더박스","lat":37.4365572,"lng":126.4573631,"indoor":true,"cat":"실내오락","note":"리조트 내 아트테인먼트·VR·키즈존"},{"name":"인스파이어 오로라 스트리트","lat":37.4657761,"lng":126.3892273,"indoor":true,"cat":"미디어아트","note":"150m LED 거리·미디어아트, 무료 구경"},{"name":"인천공항 전망대","lat":37.4488624,"lng":126.4244199,"indoor":true,"cat":"전망대","note":"비행기 이착륙 구경, 실내"},{"name":"인천어린이과학관","lat":37.5516519,"lng":126.7398994,"indoor":true,"cat":"과학관","note":"체험형 어린이 과학관, 저렴"},{"name":"국립세계문자박물관","lat":37.3948119,"lng":126.6376699,"indoor":true,"cat":"박물관","note":"무료, 문자·인쇄 체험. 송도"},{"name":"송도 센트럴파크","lat":37.3922621,"lng":126.6396891,"indoor":false,"cat":"공원","note":"보트·산책, 호텔과 인접"},{"name":"트리플스트리트","lat":37.3786464,"lng":126.6627468,"indoor":true,"cat":"쇼핑몰","note":"실내 키즈카페·식당가 밀집"},{"name":"수원화성","lat":37.2871202,"lng":127.0119379,"indoor":false,"cat":"유적","note":"성곽 산책+화성행궁"},{"name":"융건릉","lat":37.2119224,"lng":126.9906149,"indoor":false,"cat":"유적","note":"숲길 산책, 무료"},{"name":"제부도","lat":37.1707991,"lng":126.6241539,"indoor":false,"cat":"바다","note":"바닷길·해수욕장, 겨울 바다"},{"name":"여주 프리미엄아울렛","lat":37.2420387,"lng":127.6127809,"indoor":true,"cat":"쇼핑몰","note":"실내 쇼핑+키즈 놀이터"},{"name":"신륵사","lat":37.2974985,"lng":127.6615769,"indoor":false,"cat":"사찰","note":"남한강 절, 호텔 바로 옆"},{"name":"여주박물관","lat":37.2996577,"lng":127.6534145,"indoor":true,"cat":"박물관","note":"무료, 여주 역사·도자기"},{"name":"수덕사","lat":36.6630169,"lng":126.6225493,"indoor":false,"cat":"사찰","note":"덕산온천 인근 고찰"},{"name":"추사고택","lat":36.746906,"lng":126.800057,"indoor":false,"cat":"유적","note":"조용한 고택 산책"},{"name":"백제문화단지","lat":36.3069007,"lng":126.9054892,"indoor":false,"cat":"테마단지","note":"백제 건축 재현, 넓어서 반나절"},{"name":"국립부여박물관","lat":36.2763865,"lng":126.9189991,"indoor":true,"cat":"박물관","note":"무료, 백제 금동대향로 실물"},{"name":"궁남지","lat":36.2696047,"lng":126.912228,"indoor":false,"cat":"연못","note":"여름 연꽃 유명, 겨울 산책"},{"name":"부소산성","lat":36.2884692,"lng":126.9125734,"indoor":false,"cat":"유적","note":"낙화암·구드래나루터"},{"name":"고수동굴","lat":36.9884887,"lng":128.3815923,"indoor":true,"cat":"동굴","note":"천연 석회동굴, 연중 15도"},{"name":"도담삼봉","lat":37.0000443,"lng":128.3439702,"indoor":false,"cat":"명소","note":"단양 대표 사진 명소"},{"name":"만천하스카이워크","lat":36.9804576,"lng":128.3395306,"indoor":false,"cat":"전망대","note":"유리 전망대·짚와이어"},{"name":"독립기념관","lat":36.7837137,"lng":127.223338,"indoor":true,"cat":"박물관","note":"실내 전시 규모 큼, 무료"},{"name":"외암민속마을","lat":36.7300196,"lng":127.0164729,"indoor":false,"cat":"한옥마을","note":"전통 마을 산책"},{"name":"현충사","lat":36.8112882,"lng":127.0323177,"indoor":false,"cat":"유적","note":"이순신 기념, 무료"},{"name":"파라다이스 스파 도고","lat":36.7661227,"lng":126.8861853,"indoor":true,"cat":"온천","note":"온천+슬라이드, 겨울 실내"},{"name":"아쿠아플라넷 여수","lat":34.7465059,"lng":127.7483324,"indoor":true,"cat":"아쿠아리움","note":"여수 대표 실내 수족관, 2시간 코스"},{"name":"오동도","lat":34.7446658,"lng":127.7664977,"indoor":false,"cat":"섬","note":"동백섬 산책, 유람선"},{"name":"진남관","lat":34.7419222,"lng":127.7366095,"indoor":false,"cat":"유적","note":"국보 목조 건물, 여수 시내"},{"name":"여수 해양공원","lat":34.738406,"lng":127.7449101,"indoor":false,"cat":"공원","note":"케이블카·바다 전망"},{"name":"국립나주박물관","lat":34.9148881,"lng":126.6591426,"indoor":true,"cat":"박물관","note":"무료, 영산강 고대 문화"},{"name":"운주사","lat":34.9254769,"lng":126.8800382,"indoor":false,"cat":"사찰","note":"천불천탑, 화순 산길"},{"name":"화순적벽","lat":35.1130385,"lng":127.123148,"indoor":false,"cat":"명소","note":"물 위 절벽(배 투어 시즌제)"},{"name":"채석강","lat":35.628646,"lng":126.4715379,"indoor":false,"cat":"명소","note":"부안 격포 절벽, 리조트 도보권"},{"name":"내소사","lat":35.610829,"lng":126.588416,"indoor":false,"cat":"사찰","note":"전나무 숲길 산책"},{"name":"아쿠아플라넷 제주","lat":33.4327833,"lng":126.9278223,"indoor":true,"cat":"아쿠아리움","note":"제주 최대 수족관, 해녀 물쇼"},{"name":"신화테마파크","lat":33.3051791,"lng":126.3152053,"indoor":false,"cat":"테마파크","note":"리조트 내 테마파크, BIG3 이용권"},{"name":"여미지식물원","lat":33.2525901,"lng":126.4143294,"indoor":true,"cat":"식물원","note":"실내 온실 정원, 겨울에도 따뜻"},{"name":"쇠소깍","lat":33.2523471,"lng":126.6238624,"indoor":false,"cat":"명소","note":"카약·잠수함(시즌), 산책"},{"name":"오설록 티뮤지엄","lat":33.3059385,"lng":126.2894355,"indoor":true,"cat":"박물관","note":"무료, 차 시음·디저트"},{"name":"국립제주박물관","lat":33.5134213,"lng":126.5487245,"indoor":true,"cat":"박물관","note":"무료, 제주 역사 한눈에"},{"name":"넥슨컴퓨터박물관","lat":33.4718397,"lng":126.4849459,"indoor":true,"cat":"박물관","note":"게임·컴퓨터 체험, 아이가 좋아함"},{"name":"동문시장","lat":33.5122122,"lng":126.5282021,"indoor":true,"cat":"시장","note":"실내 시장 먹거리 투어"},{"name":"제주 목관아","lat":33.513623,"lng":126.5220324,"indoor":false,"cat":"유적","note":"제주 관아 복원, 시내 산책"},{"name":"삼양검은모래해변","lat":33.5260115,"lng":126.5863872,"indoor":false,"cat":"바다","note":"검은 모래 찜질 체험"}],"origins":[{"name":"구미 산동읍","lat":36.1599,"lng":128.4328},{"name":"구미","lat":36.1195,"lng":128.3446},{"name":"대구","lat":35.8714,"lng":128.6014},{"name":"대전","lat":36.3504,"lng":127.3845},{"name":"서울","lat":37.5665,"lng":126.978},{"name":"부산","lat":35.1796,"lng":129.0756},{"name":"광주","lat":35.1595,"lng":126.8526},{"name":"울산","lat":35.5384,"lng":129.3114},{"name":"창원","lat":35.2281,"lng":128.6811}],"cities":[{"name":"서울","lat":37.5665,"lng":126.978},{"name":"부산","lat":35.1796,"lng":129.0756},{"name":"대구","lat":35.8714,"lng":128.6014},{"name":"인천","lat":37.4563,"lng":126.7052},{"name":"광주","lat":35.1595,"lng":126.8526},{"name":"대전","lat":36.3504,"lng":127.3845},{"name":"울산","lat":35.5384,"lng":129.3114},{"name":"세종","lat":36.48,"lng":127.289},{"name":"수원","lat":37.2636,"lng":127.0286},{"name":"성남","lat":37.42,"lng":127.1265},{"name":"고양","lat":37.6584,"lng":126.832},{"name":"용인","lat":37.2411,"lng":127.1776},{"name":"화성","lat":37.1995,"lng":126.8312},{"name":"여주","lat":37.2982,"lng":127.6371},{"name":"김포","lat":37.6153,"lng":126.7159},{"name":"의정부","lat":37.7381,"lng":127.0337},{"name":"춘천","lat":37.8813,"lng":127.7298},{"name":"원주","lat":37.3422,"lng":127.9202},{"name":"강릉","lat":37.7519,"lng":128.8761},{"name":"속초","lat":38.207,"lng":128.5918},{"name":"평창","lat":37.3705,"lng":128.3902},{"name":"홍천","lat":37.697,"lng":127.8888},{"name":"정선","lat":37.3806,"lng":128.6608},{"name":"횡성","lat":37.4917,"lng":127.985},{"name":"양양","lat":38.0755,"lng":128.6192},{"name":"고성(강원)","lat":38.38,"lng":128.4678},{"name":"청주","lat":36.6424,"lng":127.489},{"name":"충주","lat":36.991,"lng":127.9259},{"name":"제천","lat":37.1326,"lng":128.1911},{"name":"단양","lat":36.9845,"lng":128.3656},{"name":"천안","lat":36.8151,"lng":127.1139},{"name":"아산","lat":36.7898,"lng":127.0019},{"name":"예산","lat":36.6826,"lng":126.845},{"name":"부여","lat":36.2757,"lng":126.9098},{"name":"보령","lat":36.3334,"lng":126.6128},{"name":"서산","lat":36.7848,"lng":126.4503},{"name":"논산","lat":36.187,"lng":127.0987},{"name":"당진","lat":36.8898,"lng":126.6459},{"name":"전주","lat":35.8242,"lng":127.148},{"name":"군산","lat":35.9676,"lng":126.7369},{"name":"익산","lat":35.9483,"lng":126.9576},{"name":"부안","lat":35.7316,"lng":126.7331},{"name":"남원","lat":35.4164,"lng":127.3905},{"name":"무주","lat":36.0069,"lng":127.6608},{"name":"목포","lat":34.8118,"lng":126.3922},{"name":"여수","lat":34.7604,"lng":127.6622},{"name":"순천","lat":34.9506,"lng":127.4872},{"name":"나주","lat":35.0159,"lng":126.7108},{"name":"화순","lat":35.0645,"lng":126.9864},{"name":"신안","lat":34.8335,"lng":126.3514},{"name":"장흥","lat":34.6816,"lng":126.9069},{"name":"보성","lat":34.7713,"lng":127.08},{"name":"완도","lat":34.311,"lng":126.755},{"name":"경주","lat":35.8562,"lng":129.2247},{"name":"포항","lat":36.019,"lng":129.3435},{"name":"구미","lat":36.1195,"lng":128.3446},{"name":"김천","lat":36.1398,"lng":128.1136},{"name":"안동","lat":36.5684,"lng":128.7294},{"name":"영주","lat":36.8057,"lng":128.624},{"name":"상주","lat":36.4109,"lng":128.1591},{"name":"문경","lat":36.5865,"lng":128.1868},{"name":"울진","lat":36.993,"lng":129.4004},{"name":"김해","lat":35.2342,"lng":128.8894},{"name":"창원","lat":35.2281,"lng":128.6811},{"name":"진주","lat":35.18,"lng":128.1076},{"name":"거제","lat":34.8806,"lng":128.6211},{"name":"통영","lat":34.8544,"lng":128.4331},{"name":"사천","lat":35.0037,"lng":128.0642},{"name":"남해","lat":34.8375,"lng":127.8924},{"name":"밀양","lat":35.5038,"lng":128.7466},{"name":"양산","lat":35.335,"lng":129.0373},{"name":"제주","lat":33.4996,"lng":126.5312},{"name":"서귀포","lat":33.2541,"lng":126.56},{"name":"제주공항","lat":33.5104,"lng":126.4914}]};
+const CIRC = 6371;
+const r1 = n => Math.round(n * 10) / 10;
+const hav = (a,b,c,d) => {
+  const t = x => x * Math.PI / 180;
+  const dLat = t(c-a), dLng = t(d-b);
+  const s = Math.sin(dLat/2)**2 + Math.cos(t(a))*Math.cos(t(c))*Math.sin(dLng/2)**2;
+  return 2 * CIRC * Math.asin(Math.sqrt(s));
+};
+const driveMin = km => Math.max(4, Math.round(km * 1.35 / 55 * 60 / 5) * 5);
+const won = n => (n>=10000 ? (n/10000) : n).toLocaleString('ko-KR').replace('.0','');
+const man = n => {
+  const v = n / 10000;
+  return (Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v.toFixed(1)) + '만';
+};
+const SLIDE_LABEL = {big:'슬라이드 있음', kids:'키즈 슬라이드', none:'슬라이드 없음'};
+
+const K_ORIGIN = 'kidspool.v1.origin';
+const kFav = id => 'kidspool.v1.fav.' + id;
+
+let origin = {name:'구미 산동읍', lat:36.1599, lng:128.4328};
+let sort = 'dist';
+const filters = {slide:false, budget:false, free:false, fav:false};
+let kw = '', region = '';
+
+function readStored(){
+  try{
+    const o = localStorage.getItem(K_ORIGIN);
+    if (o){ const p = JSON.parse(o); if (p && isFinite(p.lat)) origin = p; }
+  }catch(e){}
+}
+const isFav = id => { try{ return localStorage.getItem(kFav(id)) === '1'; }catch(e){ return false; } };
+const setFav = (id, on) => { try{ localStorage.setItem(kFav(id), on ? '1' : '0'); }catch(e){} };
+
+/* 총비용 */
+function costOf(s){
+  const fee = s.access === 'free' ? 0 : (s.feeAdult * 2 + s.feeChild);
+  return {fee, low: s.roomLow + fee, high: s.roomHigh + fee};
+}
+const inBudget = s => { const c = costOf(s); return c.high >= 300000 && c.low <= 520000; };
+const budgetGap = s => {
+  const c = costOf(s);
+  if (c.low >= 300000 && c.high <= 500000) return 0;
+  if (c.high < 300000) return 300000 - c.high;
+  return c.low - 500000;
+};
+
+function distOf(s){ return hav(origin.lat, origin.lng, s.lat, s.lng); }
+
+function sortedList(){
+  let arr = DATA.stays.map(s => ({s, km: distOf(s)}));
+  if (region) arr = arr.filter(x => x.s.region === region);
+  if (filters.slide) arr = arr.filter(x => x.s.slide !== 'none');
+  if (filters.budget) arr = arr.filter(x => inBudget(x.s));
+  if (filters.free) arr = arr.filter(x => x.s.access === 'free');
+  if (filters.fav) arr = arr.filter(x => isFav(x.s.id));
+  if (kw){
+    const k = kw.toLowerCase();
+    arr = arr.filter(x => (x.s.name + ' ' + x.s.area + ' ' + x.s.addr + ' ' + x.s.pool + ' ' + x.s.region).toLowerCase().includes(k));
+  }
+  arr.sort((a,b) => {
+    if (sort === 'dist') return a.km - b.km;
+    if (sort === 'cost') return costOf(a.s).low - costOf(b.s).low;
+    const g = budgetGap(a.s) - budgetGap(b.s);
+    return g !== 0 ? g : a.km - b.km;
+  });
+  return arr;
+}
+
+function meterHtml(s){
+  const n = s.slide === 'big' ? 3 : s.slide === 'kids' ? 2 : 1;
+  let out = '<div class="meter">';
+  for (let i=1; i<=3; i++){
+    const on = i <= n;
+    out += '<i class="' + (on ? 'on' : '') + (s.slide === 'big' && on ? ' hot' : '') + '"></i>';
+  }
+  out += '<span>' + (s.slide === 'big' ? '대형 슬라이드' : s.slide === 'kids' ? '키즈 슬라이드' : '미끄럼틀 없음') + '</span></div>';
+  return out;
+}
+
+function cardHtml(s, km){
+  const c = costOf(s);
+  const fav = isFav(s.id);
+  const badges = [];
+  badges.push('<span class="badge ' + (s.slide === 'big' ? 'b-slide' : s.slide === 'kids' ? 'b-kids' : '') + '">' +
+    (s.slide === 'big' ? '🎢 슬라이드' : s.slide === 'kids' ? '🛝 키즈 슬라이드' : '— 슬라이드 없음') + '</span>');
+  badges.push('<span class="badge ' + (s.access === 'free' ? 'b-free' : 'b-paid') + '">' +
+    (s.access === 'free' ? '수영장 무료' : s.access === 'package' ? '패키지 포함' : '수영장 유료') + '</span>');
+  if (inBudget(s)) badges.push('<span class="badge b-budget">30~50만 적합</span>');
+  badges.push('<span class="badge">' + s.region + '</span>');
+  return '<article class="stay" data-id="' + s.id + '" data-slide="' + s.slide + '" tabindex="0" role="button" aria-label="' + s.name + ' 상세 보기">' +
+    '<div class="lane"></div>' +
+    '<div class="stay-top"><div style="min-width:0"><h2>' + s.name + '</h2>' +
+      '<p class="area">' + s.area + ' · ' + s.pool + '</p></div>' +
+      '<button class="fav" data-fav="' + s.id + '" aria-pressed="' + fav + '" aria-label="생일 후보로 찜">' + (fav ? '★' : '☆') + '</button></div>' +
+    '<div class="badges">' + badges.join('') + '</div>' +
+    '<div class="figs">' +
+      '<div class="fig"><b>' + (km < 1 ? Math.round(km*1000)+'m' : r1(km)+'km') + '</b><span>직선거리</span></div>' +
+      '<div class="fig"><b>약 ' + driveMin(km) + '분</b><span>차량(추정)</span></div>' +
+      '<div class="fig price"><b>' + man(c.low) + '~' + man(c.high) + '</b><span>1박 총비용(추정)</span></div>' +
+    '</div>' + meterHtml(s) +
+    '<p class="kidnote">' + s.kidNote + '</p>' +
+  '</article>';
+}
+
+function render(){
+  const arr = sortedList();
+  const list = document.getElementById('list');
+  document.getElementById('count').textContent =
+    arr.length + '곳 · 출발 ' + origin.name + ' · ' + (sort === 'dist' ? '가까운 순' : sort === 'cost' ? '총비용 순' : '30~50만 추천순');
+  if (!arr.length){
+    list.innerHTML = '<div class="empty">조건에 맞는 숙소가 없어요. 필터를 하나씩 풀어 보세요.</div>';
+    return;
+  }
+  list.innerHTML = arr.map(x => cardHtml(x.s, x.km)).join('');
+}
+
+function originLabel(){
+  const d = Math.hypot(origin.lat-36.1599, origin.lng-128.4328) < 0.02;
+  document.getElementById('originName').textContent = origin.name;
+  document.getElementById('originMeta').textContent = origin.lat.toFixed(4) + ', ' + origin.lng.toFixed(4);
+  document.querySelectorAll('#presets .chip').forEach(b => {
+    const on = b.dataset.name === origin.name;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function saveOrigin(o){
+  origin = o;
+  try{ localStorage.setItem(K_ORIGIN, JSON.stringify(o)); }catch(e){}
+  originLabel();
+  render();
+}
+
+function msg(t, ok){
+  const m = document.getElementById('msg');
+  m.textContent = t; m.hidden = false; m.className = 'msg' + (ok ? ' ok' : '');
+  clearTimeout(msg._t); msg._t = setTimeout(() => { m.hidden = true; }, 4200);
+}
+
+/* ---------- 출발지 UI ---------- */
+function buildPresets(){
+  document.getElementById('presets').innerHTML = DATA.origins.map(o =>
+    '<button class="chip" data-name="' + o.name + '" aria-pressed="false">' + o.name + '</button>').join('');
+  document.querySelectorAll('#presets .chip').forEach(b => {
+    b.addEventListener('click', () => {
+      const o = DATA.origins.find(x => x.name === b.dataset.name);
+      if (o) saveOrigin({name:o.name, lat:o.lat, lng:o.lng});
+    });
+  });
+}
+
+function findPlace(text){
+  const q = text.replace(/\s+/g, ' ').trim().toLowerCase();
+  if (!q) return null;
+  const all = DATA.origins.concat(DATA.cities);
+  let hit = all.find(x => x.name.toLowerCase() === q);
+  if (hit) return hit;
+  hit = all.find(x => x.name.toLowerCase().includes(q) || q.includes(x.name.toLowerCase()));
+  if (hit) return hit;
+  /* 시군구 + 동/읍 이름 일부 매칭 (예: '대구 수성구') */
+  const parts = q.split(' ');
+  for (const p of parts){
+    if (p.length < 2) continue;
+    hit = all.find(x => x.name.toLowerCase().includes(p));
+    if (hit) return hit;
+  }
+  return null;
+}
+
+document.getElementById('btnSearch').addEventListener('click', () => {
+  const v = document.getElementById('q').value;
+  const hit = findPlace(v);
+  if (hit){
+    saveOrigin({name:hit.name, lat:hit.lat, lng:hit.lng});
+    msg('출발지를 ' + hit.name + '으로 바꿨어요.', true);
+    document.getElementById('q').value = '';
+  } else {
+    msg('목록에 없는 지역이에요. 가까운 시·군 이름(예: 대구, 경주, 부산)으로 다시 찾아보세요.');
+  }
+});
+document.getElementById('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ e.preventDefault(); document.getElementById('btnSearch').click(); }
+});
+
+document.getElementById('btnLoc').addEventListener('click', () => {
+  if (!navigator.geolocation){ msg('이 화면에서는 위치를 쓸 수 없어요.'); return; }
+  msg('현재 위치를 확인하는 중…', true);
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      saveOrigin({name:'내 위치', lat:p.coords.latitude, lng:p.coords.longitude});
+      msg('내 위치 기준으로 정렬했어요.', true);
+    },
+    () => msg('위치를 받지 못했어요. 시·군 이름으로 찾아 주세요.'),
+    {enableHighAccuracy:false, timeout:9000, maximumAge:600000}
+  );
+});
+
+/* ---------- 필터 ---------- */
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-sort]'); if (!b) return;
+  sort = b.dataset.sort;
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+  render();
+});
+document.querySelectorAll('.toggle').forEach(b => {
+  b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    filters[f] = !filters[f];
+    b.setAttribute('aria-pressed', filters[f] ? 'true' : 'false');
+    render();
+  });
+});
+document.getElementById('region').addEventListener('change', e => { region = e.target.value; render(); });
+document.getElementById('kw').addEventListener('input', e => { kw = e.target.value.trim(); render(); });
+
+/* ---------- 목록 이벤트 ---------- */
+document.getElementById('list').addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]');
+  if (f){
+    e.stopPropagation();
+    const id = f.dataset.fav;
+    const on = !isFav(id);
+    setFav(id, on);
+    f.setAttribute('aria-pressed', on ? 'true' : 'false');
+    f.textContent = on ? '★' : '☆';
+    if (filters.fav) render();
+    return;
+  }
+  const card = e.target.closest('.stay');
+  if (card) openSheet(card.dataset.id);
+});
+document.getElementById('list').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.stay');
+  if (card){ e.preventDefault(); openSheet(card.dataset.id); }
+});
+
+/* ---------- 상세 ---------- */
+const ICONS = {'박물관':'🏛','미술관':'🖼','아쿠아리움':'🐠','과학관':'🔬','체험관':'🧪','테마파크':'🎡',
+  '유적':'🏯','사찰':'🛕','한옥마을':'🏘','전망대':'🔭','공원':'🌳','호수공원':'🌳','쇼핑몰':'🛍',
+  '온천':'♨️','동굴':'🕳','명소':'📸','섬':'🏝','바다':'🌊','시장':'🧺','식물원':'🌿','스키장':'🎿',
+  '목장':'🐑','문학마을':'📖','등산':'🥾','실내오락':'🎮','미디어아트':'✨','문화시설':'🎬','테마단지':'🏺','연못':'🪷'};
+
+function nearestAttrs(s, k){
+  const withD = DATA.attrs.map(a => ({a, km: hav(s.lat, s.lng, a.lat, a.lng)}))
+    .sort((p,q) => p.km - q.km);
+  const pick = maxKm => withD
+    .filter(x => x.km <= maxKm)
+    .map(x => ({a: x.a, km: x.km, score: x.km * (x.a.indoor ? 0.78 : 1)}))
+    .sort((p,q) => p.score - q.score).slice(0, 5)
+    .sort((p,q) => p.km - q.km);
+  let r = pick(28);
+  if (r.length < 3) r = pick(50);
+  if (r.length < 3) r = pick(80);
+  return r;
+}
+
+function openSheet(id){
+  const s = DATA.stays.find(x => x.id === id); if (!s) return;
+  const c = costOf(s);
+  const km = distOf(s);
+  const attrs = nearestAttrs(s, 4);
+  const fav = isFav(id);
+  const mapQ = encodeURIComponent(s.name + ' ' + s.area);
+  const searchQ = encodeURIComponent(s.name + ' 수영장');
+  const attrHtml = attrs.map(x => {
+    const a = x.a;
+    const q = encodeURIComponent(a.name + ' ' + s.area);
+    return '<li><span class="ic">' + (ICONS[a.cat] || '📍') + '</span><span class="body">' +
+      '<span class="nm">' + a.name + ' <i class="' + (a.indoor ? '' : 'out') + '">' + (a.indoor ? '실내' : '실외') + '</i></span>' +
+      '<span class="ds">' + a.cat + ' · ' + r1(x.km) + 'km · 차량 약 ' + driveMin(x.km) + '분</span>' +
+      '<span class="nt">' + a.note + '</span></span>' +
+      '<a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">지도</a></li>';
+  }).join('');
+
+  const feeRow = s.access === 'free'
+    ? '<div class="r"><span>수영장 (어른2·소아1)</span><span>무료</span></div>'
+    : '<div class="r"><span>수영장 어른 ' + s.feeAdult.toLocaleString('ko-KR') + '원 × 2</span><span>' + (s.feeAdult*2).toLocaleString('ko-KR') + '원</span></div>' +
+      '<div class="r"><span>수영장 소아 × 1</span><span>' + s.feeChild.toLocaleString('ko-KR') + '원</span></div>';
+
+  document.getElementById('panel').innerHTML =
+    '<div class="head"><div><h2 id="sheetTitle">' + s.name + '</h2>' +
+      '<p class="sub">' + s.region + ' · ' + s.area + ' · ' + s.addr + '</p></div>' +
+      '<button class="x" data-close aria-label="닫기">✕</button></div>' +
+    '<div class="badges">' +
+      '<span class="badge ' + (s.slide === 'big' ? 'b-slide' : s.slide === 'kids' ? 'b-kids' : '') + '">' + SLIDE_LABEL[s.slide] + '</span>' +
+      '<span class="badge ' + (s.access === 'free' ? 'b-free' : 'b-paid') + '">' + (s.access === 'free' ? '수영장 무료' : s.access === 'package' ? '패키지 포함' : '수영장 유료') + '</span>' +
+      (inBudget(s) ? '<span class="badge b-budget">30~50만 적합</span>' : '') +
+      '<span class="badge">출발지에서 ' + r1(km) + 'km · 약 ' + driveMin(km) + '분</span>' +
+    '</div>' +
+    '<div class="block"><h3>수영장</h3><dl class="kv">' +
+      '<dt>시설</dt><dd>' + s.pool + ' (' + s.poolKind + ')</dd>' +
+      '<dt>슬라이드</dt><dd>' + s.slideNote + '</dd>' +
+      '<dt>8세 적합</dt><dd>' + s.kidNote + '</dd>' +
+    '</dl></div>' +
+    '<div class="block"><h3>1박 총비용 (추정)</h3><div class="receipt">' +
+      '<div class="r"><span>객실 1박</span><span>' + man(s.roomLow) + '~' + man(s.roomHigh) + '원</span></div>' +
+      feeRow +
+      '<div class="r tot"><span>합계</span><span>' + man(c.low) + '~' + man(c.high) + '원</span></div>' +
+    '</div><p class="note">' + s.feeNote + '</p></div>' +
+    '<div class="warn">❄️ 1월 운영 체크 — ' + s.winter + '</div>' +
+    '<div class="block"><h3>주변 실내·체험 관광 (' + attrs.length + '곳)</h3><ul class="alist">' + attrHtml + '</ul>' +
+      '<p class="note">숙소 좌표에서 가까운 순으로 골랐어요. 겨울 한파 대비 실내 위주로 배치했습니다.' +
+        (attrs.length && attrs[attrs.length-1].km > 45 ? ' 이 지역은 주변이 바다·산이라 관광지가 멀어요 — 차로 40분~1시간 30분까지 포함했습니다.' : '') + '</p></div>' +
+    '<div class="links">' +
+      '<a href="https://map.naver.com/p/search/' + mapQ + '" target="_blank" rel="noopener">🗺 지도에서 위치</a>' +
+      (s.url ? '<a class="p" href="' + s.url + '" target="_blank" rel="noopener">공식 홈페이지</a>'
+             : '<a class="p" href="https://search.naver.com/search.naver?query=' + searchQ + '" target="_blank" rel="noopener">네이버에서 보기</a>') +
+      '<a href="#" data-fav2="' + id + '">' + (fav ? '★ 찜 해제' : '☆ 생일 후보로 찜') + '</a>' +
+    '</div>' +
+    '<p class="note" style="margin-top:10px;color:var(--muted)">자료: ' + s.src + '</p>';
+
+  const sheet = document.getElementById('sheet');
+  sheet.dataset.open = 'true';
+  document.body.style.overflow = 'hidden';
+  sheet.querySelector('.panel').scrollTop = 0;
+  document.getElementById('panel').querySelector('[data-fav2]').addEventListener('click', e => {
+    e.preventDefault();
+    const on = !isFav(id);
+    setFav(id, on);
+    e.target.textContent = on ? '★ 찜 해제' : '☆ 생일 후보로 찜';
+    render();
+  });
+}
+
+function closeSheet(){
+  document.getElementById('sheet').dataset.open = 'false';
+  document.body.style.overflow = '';
+}
+document.getElementById('sheet').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* ---------- 시작 ---------- */
+readStored();
+buildPresets();
+originLabel();
+document.getElementById('stat-total').textContent = DATA.stays.length;
+ document.getElementById('h1n').textContent = DATA.stays.length;
+document.getElementById('stat-slide').textContent = DATA.stays.filter(s => s.slide !== 'none').length;
+render();
+</script>
+</body>
+</html>

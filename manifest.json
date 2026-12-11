@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-11 16:32",
+  "generated_kst": "2026-12-11 17:46",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -29,6 +29,13 @@
       "desc": "전국 행사·축제를 날짜·지역·무료 여부로 골라 보기",
       "path": "apps/holiday-events/",
       "updated": "2026-12-08"
+    },
+    {
+      "dir": "kids-pool-stay",
+      "title": "실내 물놀이 숙소 38곳",
+      "desc": "미끄럼틀 있는 전국 호텔·리조트, 출발지 거리순·주변 관광",
+      "path": "apps/kids-pool-stay/",
+      "updated": "2026-12-11 17:55"
     }
   ]
 }

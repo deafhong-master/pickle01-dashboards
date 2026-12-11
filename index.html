@@ -24,6 +24,7 @@
     --c2:#9C6E14; --c2s:#F2E6C6;
     --c3:#1B6A49; --c3s:#E1EBDE;
     --c4:#C8781A; --c4s:#F7E3C4;
+    --c5:#0E6E8C; --c5s:#D9EFF5;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -104,6 +105,7 @@
   .c2{--accent:var(--c2); --accent-soft:var(--c2s)}
   .c3{--accent:var(--c3); --accent-soft:var(--c3s)}
   .c4{--accent:var(--c4); --accent-soft:var(--c4s)}
+  .c5{--accent:var(--c5); --accent-soft:var(--c5s)}
   footer{
     width:100%; max-width:960px; margin:0 auto; padding:28px clamp(18px,4vw,32px) 34px;
     display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; justify-content:space-between;
@@ -117,8 +119,8 @@
 <body>
 <main>
   <span class="eyebrow"><span class="dot"></span>GitHub Pages · static</span>
-  <h1>내 대시보드 <span class="thin">4종</span></h1>
-  <p class="lede">한국장·미국장·골드·휴일 행사를 한곳에서. 각 페이지는 미니앱과 같은 데이터를 쓰고, 리포트가 갱신될 때마다 자동으로 다시 올라갑니다.</p>
+  <h1>내 대시보드 <span class="thin">5종</span></h1>
+  <p class="lede">한국장·미국장·골드·휴일 행사·실내 물놀이 숙소를 한곳에서. 각 페이지는 미니앱과 같은 데이터를 쓰고, 리포트가 갱신될 때마다 자동으로 다시 올라갑니다.</p>
   <div class="meta-line">
     <span id="syncState">동기화 시각 확인 중…</span>
     <span>자동 갱신 · 수동 갱신 모두 가능</span>
@@ -176,6 +178,19 @@
         <span class="path">apps/holiday-events/</span>
       </div>
     </a>
+
+    <a class="card c5" href="apps/kids-pool-stay/">
+      <div class="card-top">
+        <span class="badge">🏊</span>
+        <span class="go">열기 →</span>
+      </div>
+      <h2>실내 물놀이 숙소 38곳</h2>
+      <p>미끄럼틀 있는 전국 호텔·리조트를 출발지 거리순으로. 1박 예상 비용과 주변 실내 관광까지.</p>
+      <div class="card-foot">
+        <span class="stamp">갱신 <b data-updated="kids-pool-stay">—</b></span>
+        <span class="path">apps/kids-pool-stay/</span>
+      </div>
+    </a>
   </div>
 
   <p class="note">정보 제공용 페이지입니다. 투자 판단과 매매는 본인 몫이며, 시세·행사 정보는 각 페이지에 적힌 기준 시각의 값입니다.</p>
@@ -192,7 +207,8 @@
     "krx-watchlist":"한국장 관심종목",
     "ict-tracker":"ICT 세션·매크로 통계",
     "us-dividends":"미장 배당주·리밸런싱",
-    "holiday-events":"휴일에 뭐하지?"
+    "holiday-events":"휴일에 뭐하지?",
+    "kids-pool-stay":"실내 물놀이 숙소 38곳"
   };
   function put(el, txt){ if (el) el.textContent = txt; }
 
