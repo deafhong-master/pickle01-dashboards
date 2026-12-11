@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-11 07:04",
+  "generated_kst": "2026-12-11 16:32",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -7,7 +7,7 @@
       "title": "한국장 관심종목",
       "desc": "거래량 급증 스크리닝·추적 종목 일별 흐름·주도주 분석",
       "path": "apps/krx-watchlist/",
-      "updated": "2026-12-10 16:18"
+      "updated": "2026-12-11 16:26"
     },
     {
       "dir": "ict-tracker",
