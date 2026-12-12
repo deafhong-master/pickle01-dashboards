@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-12 07:06",
+  "generated_kst": "2026-12-12 09:03",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -21,7 +21,7 @@
       "title": "미장 배당주·리밸런싱",
       "desc": "미국 배당주 72 + 배당 ETF 8종목 점검과 리밸런싱 가이드",
       "path": "apps/us-dividends/",
-      "updated": "2026-12-07 23:33"
+      "updated": "2026-12-12 09:02"
     },
     {
       "dir": "holiday-events",
