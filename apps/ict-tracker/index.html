@@ -2024,7 +2024,7 @@
       lines += '<div class="li">' + pk('같은 요일 흐름이던 과거 ' + pt.n + '주 중 <b>' + num(pt.same_pct, 1) + '%</b>가 같은 방향(' + sameWord + ')으로 마감',
         '동일 패턴 n=' + pt.n + ' · 같은 방향 ' + num(pt.same_pct, 1) + '%') + '</div>';
       if(pt.remaining && pt.remaining.length){
-        lines += '<div class="li">' + pk('남은 요일이 지금보다 위에서 끝난 주 ' + num(pt.rest_up_pct, 1) + '% · 남은 기간 평균 ' + pct(pt.avg_rest_pct),
+        lines += '<div class="li">' + pk('그 요일 종가보다 위에서 주를 마감한 주 ' + num(pt.rest_up_pct, 1) + '% · 남은 기간 평균 ' + pct(pt.avg_rest_pct),
           'rest-up ' + num(pt.rest_up_pct, 1) + '% · avg ' + pct(pt.avg_rest_pct)) + '</div>';
       }
     } else {
