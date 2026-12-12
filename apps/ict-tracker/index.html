@@ -213,6 +213,7 @@
   .bar i{display:block;height:100%}
   .bar .rev{background:var(--sweep)}
   .bar .con{background:var(--bull);opacity:.75}
+  .bar .mat{background:var(--gold);opacity:.85}
   .bar .mix{background:var(--line)}
   .bar-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:3px}
   .rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft)}
@@ -220,6 +221,63 @@
   .rate .k{font-size:10.5px;color:var(--muted)}
   .rate .v{font-family:var(--mono);font-size:17px;margin-top:1px}
   .rate .v small{font-size:10px;color:var(--muted)}
+
+  /* ── 주간 흐름 ─────────────────────────────── */
+  .wk-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:760px){.wk-grid{grid-template-columns:1fr 1fr}}
+  .wk-sum{padding:10px 13px 9px;border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .wk-sum .big{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+  .wk-sum .k{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .wk-state{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .wk-state.up{color:var(--bull);border-color:var(--bull)}
+  .wk-state.down{color:var(--bear);border-color:var(--bear)}
+  .wk-state.live{color:var(--gold);border-color:var(--gold)}
+  .wk-pad{padding:9px 13px 8px}
+  .wk-track{position:relative;height:12px;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:2px;margin:6px 0 4px}
+  .wk-track .op{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.75}
+  .wk-track .cl{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--gold);border:2px solid var(--panel)}
+  .card.nas .wk-track .cl{background:var(--nas)}
+  .wk-lbl{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .wk-lbl b{color:var(--ink-2);font-weight:600}
+  .wk-days{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line-soft);border-top:1px solid var(--line-soft)}
+  .wk-day{background:var(--panel);padding:6px 2px 7px;text-align:center;min-width:0}
+  .wk-day .d{font-family:var(--cond);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+  .wk-day .c{font-family:var(--mono);font-size:10px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wk-day .p{font-family:var(--mono);font-size:9px;margin-top:1px}
+  .wk-day .s{font-family:var(--mono);font-size:8px;color:var(--muted);margin-top:1px;line-height:1.25}
+  .wk-day.off{opacity:.38}
+  .wk-day.now{background:var(--panel-2)}
+  .wk-flow{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap;align-items:center}
+  .wk-flow .cap{font-family:var(--cond);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .wk-flow span.u,.wk-flow span.d,.wk-flow span.f{font-family:var(--mono);font-size:9.5px;padding:1px 5px;border-radius:2px;border:1px solid var(--line);color:var(--muted)}
+  .wk-flow span.u{color:var(--bull);border-color:var(--bull)}
+  .wk-flow span.d{color:var(--bear);border-color:var(--bear)}
+  .wk-mrow{padding:9px 13px;border-bottom:1px solid var(--line-soft)}
+  .wk-mrow:last-child{border-bottom:0}
+  .wk-mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .wk-mtop .nm{font-size:12.5px;font-weight:700}
+  .wk-mtop .pc{font-family:var(--mono);font-size:16px}
+  .wk-mtop .n{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .wk-ext{padding:9px 13px 10px;border-bottom:1px solid var(--line-soft)}
+  .wk-ext:last-child{border-bottom:0}
+  .wk-ext-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:700}
+  .wk-ext-h em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:400}
+  .wk-ext-row{display:flex;gap:4px;margin-top:5px;align-items:stretch}
+  .wk-ext-row .lbl{flex:0 0 26px;font-family:var(--cond);font-size:9.5px;letter-spacing:.08em;color:var(--muted);align-self:center}
+  .wk-chip{flex:1 1 0;min-width:0;text-align:center;font-family:var(--mono);font-size:8.5px;padding:3px 1px 2px;border:1px solid var(--line);border-radius:2px;color:var(--muted);white-space:nowrap}
+  .wk-chip b{display:block;font-size:10px;color:var(--ink-2);font-weight:600}
+  .wk-chip.hi{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .wk-chip.hi b{color:var(--gold)}
+  .wk-dayrows{padding:4px 13px 10px}
+  .wk-dr{display:grid;grid-template-columns:24px 1fr 1fr 1fr;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--line-soft)}
+  .wk-dr:last-child{border-bottom:0}
+  .wk-dr .d{font-family:var(--cond);font-size:11px;letter-spacing:.08em;color:var(--ink-2)}
+  .wk-dr .v{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);text-align:right}
+  .wk-dr.hd .v{font-size:9px;color:var(--muted)}
+  .wk-note{padding:8px 13px 10px;font-size:10.5px;color:var(--ink-2);line-height:1.5;background:var(--panel-2);border-top:1px solid var(--line-soft)}
+  .wk-watch{padding:9px 13px 11px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line-soft)}
+  .wk-watch .li{font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+  .wk-watch .li:before{content:'· ';color:var(--muted)}
 
   /* ── 일별 기록 ─────────────────────────────── */
   .day{border-bottom:1px solid var(--line-soft);padding:9px 12px}
@@ -435,6 +493,7 @@
     <div class="tabs-row">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="session" aria-selected="true">세션 분석</button>
+        <button class="tab" role="tab" data-tab="weekly" aria-selected="false">주간 흐름</button>
         <button class="tab" role="tab" data-tab="stats" aria-selected="false">패턴 통계</button>
         <button class="tab" role="tab" data-tab="log" aria-selected="false">일별 기록</button>
       </div>
@@ -450,6 +509,13 @@
   <section id="tab-session">
     <div id="issue-slot"></div>
     <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="tab-weekly" hidden>
+    <div class="sec-head"><h2>📅 주간 흐름</h2><span class="hint" id="weekly-hint"></span></div>
+    <div class="wk-grid" id="weekly-cards"></div>
+    <div class="symtoggle" id="wktoggle"></div>
+    <div id="weekly-body"></div>
   </section>
 
   <section id="tab-stats" hidden>
@@ -1893,6 +1959,210 @@
   }
   try{ renderStats(); }catch(e){ document.getElementById('stats-body').innerHTML = '<p style="padding:14px;color:#B3322A">통계를 그리지 못했습니다: '+esc(e.message)+'</p>'; }
 
+  /* ── 주간 흐름(Weekly Profile) ──────────────── */
+  var wkIdx = 0;
+  function wkPosCls(pos){ return pos === 'U' ? 'bull' : pos === 'D' ? 'bear' : 'flat'; }
+  function wkArrow(pos2){ return pos2 === 'U' ? '▲' : pos2 === 'D' ? '▼' : '◆'; }
+  function wkStateOf(cur){
+    if(!cur) return { t: '–', c: '' };
+    if(!cur.complete) return { t: pk('진행 중 ' + cur.days_done + '/5일', '진행 ' + cur.days_done + '/5'), c: 'live' };
+    if(cur.state === 'U') return { t: pk('상승 주간', '상승 주간'), c: 'up' };
+    if(cur.state === 'D') return { t: pk('하락 주간', '하락 주간'), c: 'down' };
+    return { t: pk('보합 주간', '보합'), c: '' };
+  }
+  function wkRange(cur, dec){
+    if(!cur || cur.high == null || cur.low == null) return '';
+    var span = cur.high - cur.low;
+    function at(v){ return span > 0 ? Math.max(0, Math.min(100, (v - cur.low) / span * 100)) : 50; }
+    return '<div class="wk-pad">' +
+      '<div class="wk-lbl"><span>' + pk('주간 저점 ', '저점 ') + '<b>' + num(cur.low, dec) + '</b> · ' + cur.low_name + '</span>' +
+        '<span>' + cur.high_name + ' · <b>' + num(cur.high, dec) + '</b> ' + pk('주간 고점', '고점') + '</span></div>' +
+      '<div class="wk-track"><span class="op" style="left:' + at(cur.open) + '%"></span>' +
+        '<span class="cl" style="left:' + at(cur.close) + '%"></span></div>' +
+      '<div class="wk-lbl"><span>' + pk('● 지금 ', '● now ') + '<b>' + num(cur.close, dec) + '</b></span>' +
+        '<span>| ' + cur.open_name + ' ' + pk('시가 ', 'open ') + num(cur.open, dec) + '</span></div>' +
+    '</div>';
+  }
+  function wkDayStrip(cur, dec){
+    var by = {};
+    (cur.days || []).forEach(function(d){ by[d.wd] = d; });
+    var today = kstToday(), out = '';
+    for(var i = 0; i < 5; i++){
+      var d = by[i], nm = WD[i + 1];
+      if(!d){
+        out += '<div class="wk-day off"><div class="d">' + nm + '</div><div class="c">–</div><div class="p">–</div><div class="s">' +
+          pk('아직', '—') + '</div></div>';
+        continue;
+      }
+      var pc = (d.pct == null) ? 'flat' : (d.pct > 0 ? 'bull' : d.pct < 0 ? 'bear' : 'flat');
+      var posTxt = d.pos === 'U' ? pk('시가 위', '▲ 시가') : d.pos === 'D' ? pk('시가 아래', '▼ 시가') : pk('시가 근처', '≈ 시가');
+      out += '<div class="wk-day' + (d.date === today ? ' now' : '') + '">' +
+        '<div class="d">' + nm + '</div>' +
+        '<div class="c">' + num(d.close, dec) + '</div>' +
+        '<div class="p ' + pc + '">' + (d.pct == null ? '–'
+          : (d.pct > 0 ? '+' : d.pct < 0 ? '−' : '') + num(Math.abs(d.pct), 2) + '%') + '</div>' +
+        '<div class="s ' + wkPosCls(d.pos) + '">' + (d.complete ? posTxt : pk('진행 중', '진행')) + '</div>' +
+      '</div>';
+    }
+    return '<div class="wk-days">' + out + '</div>';
+  }
+  function wkPatternBlock(pt){
+    if(!pt || !pt.code) return '';
+    var chips = pt.code.split('').map(function(ch, i){
+      return '<span class="' + (ch === 'U' ? 'u' : ch === 'D' ? 'd' : 'f') + '">' + WD[i + 1] + ' ' + wkArrow(ch) + '</span>';
+    }).join('');
+    var head = '<div class="wk-flow"><span class="cap">' + pk('월~' + WD[pt.elapsed] + ' 흐름', '패턴 ' + pt.code) + '</span>' + chips;
+    if(pt.remaining && pt.remaining.length){
+      head += '<span class="cap">' + pk('남은 요일 ' + pt.remaining.join('·'), '남은 ' + pt.remaining.join('·')) + '</span>';
+    } else {
+      head += '<span class="cap">' + pk('이번 주 마감', '이번 주 마감') + '</span>';
+    }
+    head += '</div>';
+    var lines = '';
+    if(pt.n >= 3){
+      var sameWord = pt.state === 'up' ? pk('상승', '상승') : pt.state === 'down' ? pk('하락', '하락') : pk('보합', '보합');
+      lines += '<div class="li">' + pk('같은 요일 흐름이던 과거 ' + pt.n + '주 중 <b>' + num(pt.same_pct, 1) + '%</b>가 같은 방향(' + sameWord + ')으로 마감',
+        '동일 패턴 n=' + pt.n + ' · 같은 방향 ' + num(pt.same_pct, 1) + '%') + '</div>';
+      if(pt.remaining && pt.remaining.length){
+        lines += '<div class="li">' + pk('남은 요일이 지금보다 위에서 끝난 주 ' + num(pt.rest_up_pct, 1) + '% · 남은 기간 평균 ' + pct(pt.avg_rest_pct),
+          'rest-up ' + num(pt.rest_up_pct, 1) + '% · avg ' + pct(pt.avg_rest_pct)) + '</div>';
+      }
+    } else {
+      lines += '<div class="li">' + pk('같은 흐름의 과거 주가 적어서(' + pt.n + '주) 방향 통계로 보면'
+        + (pt.wider ? ' 상승 마감 ' + num(pt.wider.up_pct, 1) + '% · 하락 ' + num(pt.wider.down_pct, 1) + '% (' + pt.wider.n + '주)' : ''),
+        '동일 패턴 n=' + pt.n + (pt.wider ? ' · 전체 n=' + pt.wider.n + ' up ' + num(pt.wider.up_pct, 1) + '%' : '')) + '</div>';
+    }
+    return head + lines;
+  }
+  function wkWatchLines(p){
+    var w = (p.brief && p.brief.watch) || [];
+    return w.map(function(t){ return '<div class="li">' + esc(t) + '</div>'; }).join('');
+  }
+  function wkCard(p){
+    var cur = p.current, dec = p.decimals || 2, st = wkStateOf(cur);
+    var isNas = (p.short === 'NAS100');
+    if(!cur){
+      return '<article class="card panel' + (isNas ? ' nas' : '') + '">' +
+        '<div class="card-head"><div><div class="sym-name"><span class="tag">' + esc(p.short || '') + '</span>' +
+          '<span class="kr">' + esc(p.label || '') + '</span></div></div></div>' +
+        '<div class="sweeps"><div class="sw-line"><span class="lab">' + pk('이번 주 기록이 아직 없어요', '이번 주 기록 없음') + '</span></div></div></article>';
+    }
+    var pc = cur.direction === 'up' ? 'bull' : cur.direction === 'down' ? 'bear' : 'flat';
+    return '<article class="card panel' + (isNas ? ' nas' : '') + '">' +
+      '<div class="card-head"><div><div class="sym-name"><span class="tag">' + esc(p.short || '') + '</span>' +
+        '<span class="kr">' + esc(p.label || '') + '</span></div>' +
+        '<div class="proxy">' + pk('이번 주 ', '이번 주 ') + esc(cur.label) + ' · ' + pk('월요일 시가부터', '주간') + '</div></div>' +
+        '<div class="price-box"><div class="price ' + pc + '">' + pct(cur.pct) + '</div>' +
+        '<div class="chg">' + cur.open_name + ' ' + num(cur.open, dec) + ' → ' + cur.close_name + ' ' + num(cur.close, dec) + '</div></div></div>' +
+      '<div class="wk-sum"><div><span class="wk-state ' + st.c + '">' + st.t + '</span>' +
+        '<div class="k">' + pk('주간 고점 ' + cur.high_name + ' ' + num(cur.high, dec) + ' · 저점 ' + cur.low_name + ' ' + num(cur.low, dec),
+          'H ' + cur.high_name + ' ' + num(cur.high, dec) + ' · L ' + cur.low_name + ' ' + num(cur.low, dec)) + '</div></div>' +
+        '<div class="k">' + pk('주간 범위 ', 'range ') + '<b>' + num(cur.range, dec) + '</b>' +
+          (cur.range_pos_pct != null ? ' · ' + pk('범위 안 ', 'pos ') + num(cur.range_pos_pct, 0) + '%' : '') + '</div></div>' +
+      wkRange(cur, dec) +
+      wkDayStrip(cur, dec) +
+      '<div class="wk-watch">' + wkPatternBlock(p.pattern) + wkWatchLines(p) + '</div>' +
+    '</article>';
+  }
+  function wkMatchRow(m){
+    var above = m.above || {}, below = m.below || {};
+    var mp = (m.match_pct == null) ? 0 : m.match_pct;
+    return '<div class="wk-mrow">' +
+      '<div class="wk-mtop"><span class="nm">' + m.name + pk('요일 종가 vs 월요일 시가', ' 종가 ↔ 월 시가') + '</span>' +
+        '<span class="n">' + pk('N번 중 ', 'n=') + m.n + '</span></div>' +
+      '<div class="wk-mtop"><span class="pc">' + num(m.match_pct, 1) + '%</span>' +
+        '<span class="n">' + pk('같은 방향으로 마감', 'same direction') + '</span></div>' +
+      '<div class="bar"><i class="mat" style="width:' + mp + '%"></i><i class="mix" style="width:' + (100 - mp) + '%"></i></div>' +
+      '<div class="bar-lbl"><span style="color:var(--gold)">' + pk('같은 방향', 'match') + ' ' + num(mp, 1) + '%</span>' +
+        '<span>' + pk('엇갈림', 'opposite') + ' ' + num(100 - mp, 1) + '%</span></div>' +
+      '<div class="mini" style="margin-top:4px">' +
+        pk('시가 위로 마감한 ' + (above.n || 0) + '주 중 상승 마감 ' + num(above.up_pct, 1) + '% · 시가 아래 ' +
+          (below.n || 0) + '주 중 하락 마감 ' + num(below.down_pct, 1) + '%',
+          'above n=' + (above.n || 0) + ' up ' + num(above.up_pct, 1) + '% · below n=' + (below.n || 0) + ' down ' + num(below.down_pct, 1) + '%') +
+      '</div></div>';
+  }
+  function wkExtBlock(st, key, title){
+    var e = (st.extreme || {})[key];
+    if(!e || !e.n) return '';
+    var maxLo = Math.max.apply(null, e.low.map(function(x){ return x.pct || 0; }));
+    var maxHi = Math.max.apply(null, e.high.map(function(x){ return x.pct || 0; }));
+    function row(label, arr, maxv){
+      return '<div class="wk-ext-row"><span class="lbl">' + label + '</span>' + arr.map(function(x){
+        var hi = (x.pct || 0) >= maxv && maxv > 0;
+        return '<span class="wk-chip' + (hi ? ' hi' : '') + '"><b>' + x.name + '</b>' + num(x.pct, 0) + '%</span>';
+      }).join('') + '</div>';
+    }
+    return '<div class="wk-ext"><div class="wk-ext-h">' + title + '<em>' + e.n + pk('주', '주') + '</em></div>' +
+      row(pk('저점', '저점'), e.low, maxLo) + row(pk('고점', '고점'), e.high, maxHi) + '</div>';
+  }
+  function wkWeekdayTable(st){
+    var head = '<div class="wk-dr hd"><span class="d"></span><span class="v">' + pk('양봉 비율', 'bull %') +
+      '</span><span class="v">' + pk('평균 등락', 'avg') + '</span><span class="v">' + pk('평균 변동폭', 'range') + '</span></div>';
+    var rows = (st.weekday || []).map(function(w){
+      var pc = (w.avg_pct == null) ? 'flat' : (w.avg_pct > 0 ? 'bull' : w.avg_pct < 0 ? 'bear' : 'flat');
+      return '<div class="wk-dr"><span class="d">' + w.name + '</span>' +
+        '<span class="v">' + num(w.bull_pct, 1) + '%</span>' +
+        '<span class="v ' + pc + '">' + pct(w.avg_pct) + '</span>' +
+        '<span class="v">' + num(w.avg_range_pct, 2) + '%</span></div>';
+    }).join('');
+    return head + rows;
+  }
+  function renderWeekly(){
+    var cards = document.getElementById('weekly-cards');
+    var body = document.getElementById('weekly-body');
+    var tog = document.getElementById('wktoggle');
+    var hint = document.getElementById('weekly-hint');
+    if(!cards || !body) return;
+    var W = D.weekly || null;
+    var list = [];
+    D.symbols.forEach(function(s){ if(W && W.symbols && W.symbols[s.symbol]) list.push(W.symbols[s.symbol]); });
+    if(!list.length){
+      cards.innerHTML = '';
+      if(tog) tog.innerHTML = '';
+      if(hint) hint.textContent = '';
+      body.innerHTML = '<div class="panel"><div class="sweeps"><div class="mini">' +
+        pk('주간 흐름 자료가 아직 없어요. 다음 갱신 때 채워집니다.', 'weekly 데이터 없음 — publish.py 재실행 필요') + '</div></div></div>';
+      return;
+    }
+    if(hint) hint.textContent = W.weeks ? W.weeks + pk('주 기준', '주') : '';
+    cards.innerHTML = list.map(wkCard).join('');
+    var idx = Math.max(0, Math.min(wkIdx, list.length - 1));
+    var p = list[idx];
+    var st = p.stats || {};
+    if(tog) tog.innerHTML = list.map(function(x, i){
+      return '<button type="button" data-wk="' + i + '" aria-pressed="' + (i === idx) + '">' + esc(x.short || x.symbol) + '</button>';
+    }).join('');
+    var matches = (st.match || []).map(wkMatchRow).join('');
+    var eb = (st.extreme || {}).bull || {}, ea = (st.extreme || {}).bear || {};
+    function f1(v){ return v == null ? '–' : num(v, 1); }
+    body.innerHTML =
+      '<div class="panel stat-card">' +
+        '<div class="stat-head"><h3>' + pk('그 요일 종가가 월요일 시가 위/아래였을 때, 그 주도 같은 쪽?', '화·수·목 종가 → 주간 방향 일치율') + '</h3>' +
+          '<span class="sub">' + esc(p.short || '') + ' · ' + pk('완료 ' + (st.weeks || 0) + '주', '완료 ' + (st.weeks || 0) + '주') + '</span></div>' +
+        '<div class="wk-match">' + (matches || '<div class="wk-mrow mini">' + pk('아직 기록이 적어요', '표본 부족') + '</div>') + '</div>' +
+        '<div class="wk-note">' + pk('수·목으로 갈수록 방향이 더 좁혀져요. 화요일은 방향을 정하는 날, 목요일은 거의 확정되는 날입니다.',
+          '기준 = 월요일 시가(월 휴장 주 제외) · 일치율 = 그 요일 종가 위치와 주간 방향이 같은 주의 비율') + '</div>' +
+      '</div>' +
+      '<div class="panel stat-card">' +
+        '<div class="stat-head"><h3>' + pk('주간 고점·저점이 찍힌 요일', '주간 고점·저점 요일 분포') + '</h3>' +
+          '<span class="sub">' + pk('상승 주 / 하락 주', 'bull / bear weeks') + '</span></div>' +
+        wkExtBlock(st, 'bull', pk('상승 주간', '상승 주간')) +
+        wkExtBlock(st, 'bear', pk('하락 주간', '하락 주간')) +
+        '<div class="wk-note">' + pk('상승 주간이면 저점은 월·화 ' + f1(eb.low_mt_pct) + '%·목·금 ' + f1(eb.high_tf_pct) + '%에 고점, 하락 주간이면 고점 월·화 ' + f1(ea.high_mt_pct) + '%·저점 목·금 ' + f1(ea.low_tf_pct) + '%.',
+          'bull: low Mon/Tue ' + f1(eb.low_mt_pct) + '% · high Thu/Fri ' + f1(eb.high_tf_pct) + '% / bear: high Mon/Tue ' + f1(ea.high_mt_pct) + '% · low Thu/Fri ' + f1(ea.low_tf_pct) + '%') + '</div>' +
+      '</div>' +
+      '<div class="panel stat-card">' +
+        '<div class="stat-head"><h3>' + pk('요일별 성격', '요일별 기본 성적') + '</h3><span class="sub">' + esc(p.short || '') + '</span></div>' +
+        '<div class="wk-dayrows">' + wkWeekdayTable(st) + '</div>' +
+        '<div class="wk-note">' + pk('평균 주간 등락 ' + pct(st.avg_week_pct) + ' · 평균 주간 변동폭 ' + num(st.avg_week_range_pct, 2) + '% · 상승 주 ' + (st.weeks_up || 0) + ' / 하락 주 ' + (st.weeks_down || 0),
+          'avg week ' + pct(st.avg_week_pct) + ' · range ' + num(st.avg_week_range_pct, 2) + '% · up ' + (st.weeks_up || 0) + ' / down ' + (st.weeks_down || 0)) + '</div>' +
+      '</div>';
+    Array.prototype.forEach.call(tog ? tog.querySelectorAll('button') : [], function(b){
+      b.addEventListener('click', function(){ wkIdx = Number(b.getAttribute('data-wk')); renderWeekly(); });
+    });
+  }
+  try{ renderWeekly(); }catch(e){ document.getElementById('weekly-body').innerHTML = '<p style="padding:14px;color:#B3322A">주간 흐름을 그리지 못했습니다: ' + esc(e.message) + '</p>'; }
+
   /* ── 일별 기록 ───────────────────────────── */
   var LOG_PAGE = 60, logLimit = LOG_PAGE;
   function dayRow(tag, isNas, r, dec){
@@ -1963,7 +2233,7 @@
   /* ── 설명 ─────────────────────────────────── */
   var dk = D.definitions || {};
   var names = {timeframe:'시간대', day_window:'거래일', chart:'세션 차트', killzones:'킬존', liquidity:'유동성 띠', macro_chart:'차트 매크로 띠',
-    candles:'과거 캔들 저장소',
+    candles:'과거 캔들 저장소', weekly:'주간 흐름',
     asia:'아시아 킬존', london:'런던 킬존', london_tail:'런던 후반·대기', sweep:'스윕 판정',
     dir:'방향 판정', ny_vs_london:'반전/지속', pdh_pdl:'PDH/PDL', structure:'BOS/MSS', fvg:'FVG',
     ob:'주문 블록', macro:'매크로 확장', macro_sweep:'매크로 스윕', displacement:'변위', mss:'미세 MSS', premium:'프리미엄/디스카운트'};
@@ -1989,6 +2259,7 @@
     macro_sweep:['그 구간에서 찍은 것','그 구간에 위·아래 물량을 털었는지 봐요.'],
     displacement:['방향 확 튐(변위)','한 방향으로 힘 있게 밀어붙인 움직임이에요.'],
     mss:['짧은 추세 바뀜','짧은 구간에서 추세가 바뀐 신호예요.'],
+    weekly:['주간 흐름(월~금)','월요일 시가부터 금요일 종가까지를 한 주로 봅니다. 주간 방향 = 첫 거래일(보통 월) 시가 대비 마지막 거래일(보통 금) 종가예요. 요일별 일치율은 그 요일 종가가 월요일 시가 위/아래인 쪽과 주간 방향이 같았던 주의 비율이고, 저점·고점 요일은 그 주 최저·최고가 찍힌 요일이에요. 반장·휴장 주를 뺀 4거래일 이상 완료 주만 셉니다.'],
     premium:['비싼 구간 / 싼 구간','최근 큰 폭의 위쪽 절반이면 비싼 구간(프리미엄), 아래쪽 절반이면 싼 구간(디스카운트)이에요.']
   };
   function renderLegend(){
@@ -2010,6 +2281,7 @@
     });
     renderCards();
     try{ renderIssues(); }catch(e){}
+    try{ renderWeekly(); }catch(e){}
     try{ renderStats(); }catch(e){}
     try{ renderLog(); }catch(e){}
     renderLegend();
@@ -2027,7 +2299,8 @@
 
   /* ── 탭 ───────────────────────────────────── */
   var tabs = document.querySelectorAll('.tab');
-  var panels = {session:document.getElementById('tab-session'), stats:document.getElementById('tab-stats'), log:document.getElementById('tab-log')};
+  var panels = {session:document.getElementById('tab-session'), weekly:document.getElementById('tab-weekly'),
+    stats:document.getElementById('tab-stats'), log:document.getElementById('tab-log')};
   function select(name){
     Array.prototype.forEach.call(tabs, function(t){ t.setAttribute('aria-selected', t.dataset.tab===name ? 'true':'false'); });
     Object.keys(panels).forEach(function(k){ panels[k].hidden = (k!==name); });
