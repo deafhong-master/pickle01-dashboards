@@ -744,7 +744,7 @@
       </div>
       <div class="gsec">
         <h4><span class="gk">Auto-track</span>자동 추적 · 추적 취소</h4>
-        <p>스크리닝(<b>거래량 3배+</b>·<b>전조·돌파</b>)에 걸린 종목은 모두 자동으로 추적 목록에 들어가고, 다음 거래일부터 매일 종가·등락률·회전율·수급이 기록됩니다. <b>담은 기준가</b>는 편입일 다음 거래일 <b>시초가</b>이고, 편입일 종가는 참고용으로 나란히 보여 줍니다. 시초가가 나오기 전(편입 당일·장 시작 전)에는 `익일 시초가 대기`로 표시되고 수익률은 비어 있습니다.</p>
+        <p>스크리닝(<b>거래량 3배+</b>·<b>전조·돌파</b>)에 걸린 종목 중 <b>자동 편입 게이트</b>를 넘은 종목만 추적 목록에 들어가고, 다음 거래일부터 매일 종가·등락률·회전율·수급이 기록됩니다. 게이트는 <b>회전율 1.5% 이상 또는 당일 거래대금 50억 원 이상</b>이면서 <b>외국인·기관 중 1곳 이상 순매수</b>이고, 수급은 편입 시점 값(당일 집계 전이면 직전 거래일 값·날짜 표기)을 씁니다. 게이트를 못 넘은 종목은 <b>오늘의 스크리닝</b>에는 그대로 남지만 추적되지는 않습니다. 이 게이트는 <b>2026-12-15부터 새로 편입되는 종목</b>에 적용되고, 이미 추적 중인 종목은 그대로 유지됩니다(2026-12-14 1주차 중간점검 반영). <b>담은 기준가</b>는 편입일 다음 거래일 <b>시초가</b>이고, 편입일 종가는 참고용으로 나란히 보여 줍니다. 시초가가 나오기 전(편입 당일·장 시작 전)에는 `익일 시초가 대기`로 표시되고 수익률은 비어 있습니다.</p>
         <ul class="glist">
           <li><span class="src manual">직접</span><span>직접 등록한 종목 — 계속 추적</span></li>
           <li><span class="src screen3x">3배+</span><span>1차 거래량 3배+ 자동 편입</span></li>
@@ -840,6 +840,20 @@
     return t;
   }
   function turnLbl() { return pick("자금 유입강도", "회전율"); }
+  function gateDef() {                                 // 자동 편입 기준(데이터에 없으면 기본값)
+    var g = (DATA && DATA.enrollGate) || {};
+    return {
+      tr: (g.minTurnoverRatio != null) ? g.minTurnoverRatio : 1.5,
+      tv: (g.minTradingValue != null) ? g.minTradingValue : 5e9,
+      supply: g.requireSupplyBuy !== false
+    };
+  }
+  function gateShort() {                               // 한 줄 요약
+    var d = gateDef();
+    return pick("회전율 " + d.tr + "% 이상 또는 거래대금 " + money(d.tv) + " 이상",
+      "회전율 " + d.tr + "%↑ 또는 거래대금 " + money(d.tv) + "↑") +
+      (d.supply ? pick(" · 외국인·기관이 1곳 이상 산 종목", " · 외인·기관 중 1곳 이상 순매수") : "");
+  }
   /* 담은 기준가 = 편입일 다음 거래일 시초가 */
   function basisLbl() { return pick("기준 가격(다음날 시초가)", "담은 기준(익일 시초가)"); }
   function pickedCloseLbl() { return pick("뽑힌 날 종가", "편입일 종가"); }
@@ -1077,7 +1091,7 @@
         "~+" + (pcrit.changeMax != null ? pcrit.changeMax : 5).toFixed(1) + "%) 거래량이 " +
         (pcrit.volUpDays || 3) + "일 연속 늘고, 20일 평균선을 막 넘어선 종목" +
         "<br>회사 크기 — 큰 회사 1조원↑ / 중간 3,000억원↑ / 작은 1,000억원↑ / 아주 작은 1,000억원 미만" +
-        "<br>자동 추적 — 조건에 걸리면 자동으로 관심 목록에 담기고 매일 기록 · 그만 보려면 채팅으로 “○○ 추적 취소”" +
+        "<br>자동 추적 — 스크리닝에 걸린 종목 중 " + gateShort() + "만 관심 목록에 담기고 매일 기록 · 그만 보려면 채팅으로 “○○ 추적 취소”" +
         "<br>담은 기준 = 종목이 뽀힌 다음 날 시초가 · 뽀힌 날 종가는 참고용으로 나란히 보여 줍니다" +
         "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것";
       return;
@@ -1093,7 +1107,7 @@
       (pcrit.maAboveMax != null ? pcrit.maAboveMax : 10).toFixed(0) + "% · 거래대금 " +
       money(pcrit.minTradingValue || 1e9) + "↑" +
       "<br>시총 — 대형 1조↑ / 중형 3,000억↑ / 소형 1,000억↑ / 초소형 1,000억 미만" +
-      "<br>자동 추적 — 스크리닝(3배+·전조·돌파) 통과 종목은 모두 추적 대상 · 추적 취소는 채팅으로 “○○ 추적 취소”" +
+      "<br>자동 추적 — 스크리닝 통과 후 자동 편입 게이트(" + gateShort() + ")를 넘은 종목만 추적 · 추적 취소는 채팅으로 “○○ 추적 취소”" +
       "<br>담은 기준 = 편입일 다음 거래일 시초가(장 시작 전이면 익일 시초가 대기) · 편입일 종가는 별도 보관" +
       "<br>회전율 = 당일 거래대금 ÷ 시가총액 · 수급 = 외국인·기관 순매수(주, 금액은 종가 환산)" +
       "<br>주도주 분석 — 거래대금 상위(당일 상승 종목) · 상승률 상위(거래대금 " +
@@ -1635,7 +1649,7 @@
         '<div class="k">Watchlist · Empty</div>' +
         "<h2>" + pick("아직 지켜보는 종목이 없어요", "아직 추적 중인 종목이 없습니다") + "</h2>" +
         "<p>" + pick("평일 장 마감 후 조건(평소 3배 넘게 거래됐거나 급등 전 매집 신호)에 걸린 종목이 자동으로 여기에 담깁니다. 담은 다음 날 시초가를 기준 가격으로 삼아 그 뒤 수익률을 매일 기록해요. 뽑힌 날 종가도 같이 보여 줍니다.",
-          "평일 장 마감 후 스크리닝이 돌면 거래량 3배+·전조·돌파에 걸린 종목이 모두 자동으로 이곳에 편입됩니다. 편입일 다음 거래일 시초가를 담은 기준가로 확정하고, 편입일 종가와 나란히 보여 줍니다. 누적 수익률은 그 기준가 대비입니다.") + "</p>" +
+          "평일 장 마감 후 스크리닝이 돌면 거래량 3배+·전조·돌파에 걸린 종목 중 자동 편입 게이트(" + gateShort() + ")를 넘은 종목이 이곳에 편입됩니다. 편입일 다음 거래일 시초가를 담은 기준가로 확정하고, 편입일 종가와 나란히 보여 줍니다. 누적 수익률은 그 기준가 대비입니다.") + "</p>" +
         '<button class="btn" id="goScreen">' + pick("오늘 뽑힌 종목 보기 →", "오늘의 스크리닝 보기 →") + "</button>" +
         "</div>";
       var go = document.getElementById("goScreen");
@@ -1729,8 +1743,8 @@
     document.getElementById("trackNote").textContent = state.track === "pre"
       ? pick("아직 크게 오르지 않았는데 거래량이 2~3일 연속 늘고 20일 평균선을 막 넘어선 종목 · 외국인·기관이 사고 있는 종목을 위로",
         "급등 전 매집 징후 — 거래량 점증 + MA20 근접 돌파 · 수급 매수 종목 우선")
-      : pick("평소(20일 평균)보다 3배 넘게 거래된 종목 · 오늘 +3% 넘게 오른 종목은 제외(급등 추격 방지)",
-        "20일 평균 거래량 3배 이상 · 당일 등락 +3% 미만(하락 포함) · 거래대금 무제한");
+      : pick("평소(20일 평균)보다 3배 넘게 거래된 종목 · 오늘 +3% 넘게 오른 종목은 제외(급등 추격 방지) · 관심 목록엔 " + gateShort() + "만 담음",
+        "20일 평균 거래량 3배 이상 · 당일 등락 +3% 미만(하락 포함) · 자동 편입은 " + gateShort());
     renderSortLabels();
   }
 
@@ -1859,6 +1873,7 @@
         kv("외국인 순매수", netTxt(item.foreignNet, item.foreignNetValue)) +
         kv("기관 순매수", netTxt(item.institutionNet, item.institutionNetValue)) +
         kv("추적 상태", trackTxt(item.tracked)) +
+        kv("자동 편입", gateVerdict(item)) +
         "</div>" +
         '<div class="review-box" style="border-left-color:var(--line)"><b>' + pick("급등 전 매집 신호", "전조 신호") + "</b>" +
         pick(
@@ -1901,6 +1916,7 @@
         kv("외국인 순매수", netTxt(item.foreignNet, item.foreignNetValue)) +
         kv("기관 순매수", netTxt(item.institutionNet, item.institutionNetValue)) +
         kv("추적 상태", trackTxt(item.tracked)) +
+        kv("자동 편입", gateVerdict(item)) +
         "</div>" +
         '<div class="review-box" style="border-left-color:var(--line)"><b>' + pick("이 종목, 이렇게 봐요", "주도주 해석") + "</b>" +
         pick(
@@ -1928,6 +1944,7 @@
         kv("외국인 순매수", netTxt(item.foreignNet, item.foreignNetValue)) +
         kv("기관 순매수", netTxt(item.institutionNet, item.institutionNetValue)) +
         kv("추적 상태", trackTxt(item.tracked)) +
+        kv("자동 편입", gateVerdict(item)) +
         "</div>" +
         (rev.note ? '<div class="review-box"><b>2차 검토</b>' + esc(rev.note) + "</div>" : "") +
         '<div class="review-box" style="border-left-color:var(--line)"><b>검토 상태</b>' +
@@ -2012,17 +2029,34 @@
     "연속 증가": ["며칠째 늘었나", "거래량이 늘어난 날 수"],
     "거래량(20일 대비)": ["평소보다 몇 배", "오늘 거래량 ÷ 20일 평균"],
     "업종": ["무슨 일 하는 회사", "네이버 금융 업종 분류"],
-    "추적 상태": ["지금도 지켜보는 중인지", "관심 목록에 남아 있는지"]
+    "추적 상태": ["지금도 지켜보는 중인지", "관심 목록에 남아 있는지"],
+    "자동 편입": ["자동으로 담길 기준을 넘었나", "회전율 1.5%↑ 또는 거래대금 50억↑ + 외인·기관 1곳 이상 순매수"]
   };
   function trackTxt(on) { return on ? pick("지켜보는 중", "추적 중") : pick("지켜보지 않음", "미추적"); }
+  function gateVerdict(item) {                        // 스크리닝 행 → 자동 편입 게이트 판정
+    var d = gateDef();
+    var tr = item.turnoverRatio, tv = item.tradingValue;
+    var liq = (tr != null && tr >= d.tr) || (tv || 0) >= d.tv;
+    var f = item.foreignNet, i = item.institutionNet;
+    var known = f != null || i != null;
+    var buy = (f != null && f > 0) || (i != null && i > 0);
+    var supplyOk = d.supply ? buy : true;
+    if (liq && supplyOk) return pick("기준 넘음", "통과") + (item.tracked ? " · " + pick("지켜보는 중", "추적 중") : "");
+    var why = [];
+    if (!liq) why.push(pick("회전율 " + turnTxt(tr) + "·거래대금 " + money(tv) + "원으로 기준보다 적어요",
+      "유동성 미달(회전율 " + turnTxt(tr) + " · " + money(tv) + "원)"));
+    if (!supplyOk) why.push(known ? pick("외국인·기관이 아직 사고 있지 않아요", "순매수 없음")
+      : pick("수급 자료가 없어요", "수급 미확인"));
+    return why.join(" · ") + (item.tracked ? pick(" (기준 정하기 전에 담김)", " (기준 적용 전 편입분)") : "");
+  }
   function easyWhy(t) {                              // 자동 담김 사유 → 일상어
     var s = String(t == null ? "" : t);
     if (!easy() || !s) return s;
-    var m = /^1차 거래량 3배\+ 자동 포착 — 20일 평균 대비 거래량 ([\d.]+)배, 당일 ([-+]?[\d.]+)%$/.exec(s);
+    var m = /^1차 거래량 3배\+ 자동 포착 — 20일 평균 대비 거래량 ([\d.]+)배, 당일 ([-+]?[\d.]+)%/.exec(s);
     if (m) return "평소보다 거래량이 " + m[1] + "배로 늘어서 자동으로 담았어요 · 오늘 " + m[2] + "%";
-    m = /^전조·돌파 (?:자동 )?포착 — 5일 평균 대비 거래량 ([\d.]+)배, 당일 ([-+]?[\d.]+)%$/.exec(s);
+    m = /^전조·돌파 (?:자동 )?포착 — 5일 평균 대비 거래량 ([\d.]+)배, 당일 ([-+]?[\d.]+)%/.exec(s);
     if (m) return "급등 전 매집 신호로 담았어요 · 거래량이 평소(5일)의 " + m[1] + "배, 오늘 " + m[2] + "%";
-    m = /^전조·돌파 (?:자동 )?포착 — 거래량 (\d+)일 연속 증가, MA20 대비 ([-+]?[\d.]+)%$/.exec(s);
+    m = /^전조·돌파 (?:자동 )?포착 — 거래량 (\d+)일 연속 증가, MA20 대비 ([-+]?[\d.]+)%/.exec(s);
     if (m) return "거래량이 " + m[1] + "일 연속 늘고 20일 평균선을 막 넘어서 담았어요(" + m[2] + "%)";
     return s.replace(/1차 거래량 3배\+/g, "평소 3배 거래").replace(/MA20/g, "20일 평균선").replace(/20일 평균 대비 거래량/g, "평소보다 거래량");
   }

@@ -12,6 +12,13 @@
   "minDays": 5,
   "universe": "KOSPI+KOSDAQ 보통주(ETF·ETN·스팩·거래정지·우선주 제외)"
  },
+ "enrollGate": {
+  "since": "2026-12-14",
+  "minTurnoverRatio": 1.5,
+  "minTradingValue": 5000000000,
+  "requireSupplyBuy": true,
+  "summary": "회전율 1.5%↑ 또는 거래대금 50억↑ · 외인·기관 중 1곳 이상 순매수"
+ },
  "universeCount": 2487,
  "count": 36,
  "countsBySize": {
