@@ -362,6 +362,8 @@
   .card-price{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
   .card-price small{font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
   .ret{font-family:var(--mono);font-size:12px;margin-top:4px;letter-spacing:-.01em}
+  .ret .rl{font-family:var(--sans);font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;margin-right:4px}
+  .ret b .rl{font-weight:700}
   /* 담은 기준가(익일 시초가) · 편입일 종가 나란히 */
   .basis-grid{
     display:grid;grid-template-columns:1fr 1fr;gap:6px;
@@ -430,10 +432,17 @@
   .sheet-title{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
   .sheet-sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:4px}
   .x{font-size:18px;color:var(--muted);padding:2px 6px;line-height:1}
-  .big{display:flex;align-items:baseline;gap:10px;padding:14px 0 4px}
-  .big .p{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em}
+  .big{display:flex;align-items:flex-end;gap:6px 14px;padding:14px 0 4px;flex-wrap:wrap}
+  .big .p{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
   .big .p small{font-size:12px;color:var(--muted);font-weight:400;margin-left:3px}
   .big .c{font-family:var(--mono);font-size:14px}
+  /* 이름표 붙은 수치 — 당일 등락률 / 누적 수익률 */
+  .big .stats{display:flex;align-items:flex-start;gap:16px;margin-left:auto;padding-bottom:2px}
+  .big .stats>div{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0}
+  .big .stats .sl{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.01em;color:var(--muted);line-height:1.15;white-space:nowrap}
+  .big .stats .sv{font-family:var(--mono);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+  .big .stats .sb{font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.02em;line-height:1.1;white-space:nowrap}
+  .big .sz{font-family:var(--sans);font-size:11px;color:var(--muted);line-height:1.2;padding-bottom:4px;white-space:nowrap}
   .kv{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:12px}
   .kv div{padding:8px 0;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;gap:8px}
   .kv div:nth-child(odd){padding-right:12px}
@@ -447,6 +456,8 @@
   .hist-row:first-child{border-top:1px solid var(--line)}
   .hist-row .d{color:var(--muted)}
   .hist-row .r{text-align:right}
+  .hist-row.hh{border-bottom:1px solid var(--line);color:var(--muted);font-size:8.5px;letter-spacing:.02em;padding-bottom:4px}
+  .hist-row.hh .r,.hist-row.hh .num{font-size:8.5px}
   .review-box{margin-top:14px;padding:10px 12px;background:var(--surface-2);border-left:2px solid var(--accent);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
   .review-box b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
   .note-wrap{margin-top:16px}
@@ -856,6 +867,27 @@
   }
   /* 담은 기준가 = 편입일 다음 거래일 시초가 */
   function basisLbl() { return pick("기준 가격(다음날 시초가)", "담은 기준(익일 시초가)"); }
+  /* 이름표 — 당일 등락과 담은 뒤 누적이 헷갈리지 않게 늘 이 두 이름으로 부름 */
+  function dayLbl() { return pick("오늘 등락률", "당일 등락률"); }
+  function dayLblShort() { return "등락률"; }
+  function cumLbl() { return "누적 수익률"; }
+  function cumLblShort() { return "누적률"; }
+  function cumBasisLbl() { return pick("담은 기준가 대비", "익일 시초가 대비"); }
+  function dayBasisLbl() { return pick("어제 종가 대비", "전일 종가 대비"); }
+  function statCell(label, value, sub) {
+    return "<div><span class=\"sl\">" + label + "</span>" +
+      '<b class="sv ' + dirCls(value) + '">' + pct(value) + "</b>" +
+      (sub ? '<span class="sb">' + sub + "</span>" : "") + "</div>";
+  }
+  /* 시트 상단 — 현재가 옆에 <b>등락률</b>, 관심종목이면 <b>누적 수익률</b>까지 이름표를 붙입니다. */
+  function bigRow(item, dayVal, opts) {
+    opts = opts || {};
+    var h = '<div class="big"><div class="p">' + won(item.closePrice) + "<small>원</small></div>" +
+      '<div class="stats">' + statCell(dayLbl(), dayVal, dayBasisLbl()) +
+      (opts.cum ? statCell(cumLbl(), item.returnSinceAdded, opts.cumSub) : "") + "</div>";
+    if (opts.size) h += '<div class="sz">' + esc(sizeLabel(item.sizeTag || "")) + "</div>";
+    return h + "</div>";
+  }
   function pickedCloseLbl() { return pick("뽑힌 날 종가", "편입일 종가"); }
   function pendingLbl() { return pick("내일 시초가 대기", "익일 시초가 대기"); }
   function basisVal(it) {
@@ -1152,7 +1184,7 @@
 
   function leaderSection(title, tag, note, rows, kind) {
     var maxVal = rows.reduce(function (m, r) { return Math.max(m, r.tradingValue || 0); }, 1);
-    var head = '<div class="list-head"><span>종목</span><span>등락</span><span>거래대금</span></div>';
+    var head = '<div class="list-head"><span>종목</span><span>등락률</span><span>거래대금</span></div>';
     var list = rows.length
       ? rows.map(function (r) { return leaderRow(r, maxVal, kind); }).join("")
       : '<div class="empty" style="border-style:dashed"><h2>표시할 종목이 없습니다</h2></div>';
@@ -1678,10 +1710,10 @@
         esc(it.code) + '">★</span></div></div>' +
         '<div class="card-mid"><div>' +
         '<div class="card-price">' + won(it.closePrice) + "<small>원</small></div>" +
-        '<div class="ret ' + dirCls(it.fluctuationsRatio) + '">오늘 ' + pct(it.fluctuationsRatio) + "</div>" +
+        '<div class="ret"><span class="rl">' + dayLbl() + '</span><span class="' + dirCls(it.fluctuationsRatio) + '">' + pct(it.fluctuationsRatio) + "</span></div>" +
         "</div>" + sparkSVG(closes, 96, 38) + "</div>" +
         basisGrid(it) +
-        '<div class="ret" style="margin-top:6px">' + pick("담은 뒤 ", "편입 후 ") + '<b class="' + dirCls(ret) + '">' + pct(ret) +
+        '<div class="ret" style="margin-top:6px"><span class="rl">' + cumLbl() + '</span><b class="' + dirCls(ret) + '">' + pct(ret) +
         '</b> <span style="color:var(--muted)">· ' + md(it.addedDate) + pick("에 담음", " 편입") + "</span></div>" +
         '<div class="card-sig"><span class="to">' + turnLbl() + ' <b>' + turnTxt(it.turnoverRatio) + "</b></span>" +
         supChip(it.supplySummary, it.supplyDate, false) + "</div>" +
@@ -1765,7 +1797,7 @@
     var list = document.getElementById("screenList");
     var isPre = state.track === "pre";
     var maxRatio = rows.reduce(function (m, r) { return Math.max(m, ratioOf(r)); }, 1);
-    var head = '<div class="list-head"><span>종목</span><span>등락</span><span>' +
+    var head = '<div class="list-head"><span>종목</span><span>등락률</span><span>' +
       (isPre ? pick("평소(5일) 대비", "5일 배수") : pick("평소보다", "거래량 배수")) + "</span></div>";
 
     if (!DATA || !trackRows(state.track).length) {
@@ -1834,15 +1866,15 @@
         "관심종목 · " + srcLabel(item) + " · 편입 " + md(item.addedDate) + " · 담은 기준 " + (item.nextOpenPrice != null ? won(item.nextOpenPrice) + "원" : pendingLbl()));
       html =
         head(item, headSub) +
-        '<div class="big"><div class="p">' + won(item.closePrice) + "<small>원</small></div>" +
-        '<div class="c ' + dirCls(item.fluctuationsRatio) + '">' + pct(item.fluctuationsRatio) + "</div>" +
-        '<div class="c ' + dirCls(item.returnSinceAdded) + '" style="margin-left:auto">' + pick("담은 뒤 ", "편입 후 ") + "<b>" +
-        pct(item.returnSinceAdded) + "</b></div></div>" +
+        bigRow(item, item.fluctuationsRatio, {
+          cum: true,
+          cumSub: item.nextOpenPrice != null ? cumBasisLbl() : pendingLbl()
+        }) +
         '<div class="kv">' +
         kv(basisLbl(), basisTxt) + kv(pickedCloseLbl(), item.addedClosePrice != null ? won(item.addedClosePrice) + "원" : "—") +
         kv(pick("뽑힌 날", "편입일"), item.addedDate || "—") + kv("추적 출처", srcLabel(item)) +
         kv("시총 분류", sizeLabel(item.sizeTag || "—")) +
-        kv("현재가", won(item.closePrice) + "원") + kv("당일 거래량", volTxt(item.volume)) + kv("담은 뒤 수익률", pct(item.returnSinceAdded)) +
+        kv("현재가", won(item.closePrice) + "원") + kv("당일 거래량", volTxt(item.volume)) + kv("누적 수익률", pct(item.returnSinceAdded)) +
         kv("회전율", turnTxt(item.turnoverRatio)) + kv("수급", supChip(item.supplySummary, item.supplyDate, false)) +
         kv("외국인 순매수", netTxt(item.foreignNet, item.foreignNetValue)) +
         kv("기관 순매수", netTxt(item.institutionNet, item.institutionNetValue)) +
@@ -1850,7 +1882,10 @@
         (item.reviewMemo || item.reason
           ? '<div class="review-box"><b>' + pick("왜 담았나", "편입 사유") + "</b>" + esc(easyWhy(item.reviewMemo || item.reason)) + "</div>" : "") +
         (hist.length
-          ? '<div class="hist"><h3>' + pick("날짜별 기록", "일별 기록") + "</h3>" + hist.map(function (h) {
+          ? '<div class="hist"><h3>' + pick("날짜별 기록", "일별 기록") + "</h3>" +
+            '<div class="hist-row hh"><span class="d">날짜</span><span class="num">종가</span>' +
+            '<span class="r">' + dayLblShort() + '</span><span class="r">' + cumLblShort() + "</span></div>" +
+            hist.map(function (h) {
               return '<div class="hist-row"><span class="d">' + esc(h.date) + "</span>" +
                 '<span class="num">' + won(h.close) + "원" + "</span>" +
                 '<span class="r ' + dirCls(h.change) + '">' + pct(h.change) + "</span>" +
@@ -1859,9 +1894,7 @@
     } else if (kind === "pre") {
       html =
         head(item, item.market + " · " + item.code + " · " + pick("급등 전 매집 신호", "전조·돌파") + " · " + (DATA.trading_date || "")) +
-        '<div class="big"><div class="p">' + won(item.closePrice) + "<small>원</small></div>" +
-        '<div class="c ' + dirCls(item.fluctuationsRatio) + '">' + pct(item.fluctuationsRatio) + "</div>" +
-        '<div class="c" style="margin-left:auto;color:var(--muted)">' + esc(sizeLabel(item.sizeTag || "")) + "</div></div>" +
+        bigRow(item, item.fluctuationsRatio, { size: true }) +
         '<div class="kv">' +
         kv("5일 평균 배수", ratioTxt(item.volumeVs5d) + "배") + kv("20일 평균 배수", ratioTxt(item.volumeRatio) + "배") +
         kv("당일 거래량", volTxt(item.volume)) + kv("5일 평균", volTxt(item.avg5dVolume)) +
@@ -1901,9 +1934,7 @@
         head(item, item.market + " · " + item.code + " · " +
           (where ? pick("돈이 가장 많이 몰린 종목", "거래대금 상위 주도주") : pick("가장 많이 오른 종목", "상승률 상위 급등주")) +
           " · " + (LL.trading_date || "")) +
-        '<div class="big"><div class="p">' + won(item.closePrice) + "<small>원</small></div>" +
-        '<div class="c ' + dirCls(item.changeRate) + '">' + pct(item.changeRate) + "</div>" +
-        '<div class="c" style="margin-left:auto;color:var(--muted)">' + esc(sizeLabel(item.sizeTag || "")) + "</div></div>" +
+        bigRow(item, item.changeRate, { size: true }) +
         '<div class="kv">' +
         kv("거래대금", money(item.tradingValue) + "원") + kv("시가총액", money(item.marketCap) + "원") +
         kv("회전율", turnTxt(item.turnoverRatio)) + kv("거래량(20일 대비)", ratioTxt(item.volumeRatio20) + "배") +
@@ -1931,9 +1962,7 @@
     } else {
       html =
         head(item, item.market + " · " + item.code + " · " + (DATA.trading_date || "")) +
-        '<div class="big"><div class="p">' + won(item.closePrice) + "<small>원</small></div>" +
-        '<div class="c ' + dirCls(item.fluctuationsRatio) + '">' + pct(item.fluctuationsRatio) + "</div>" +
-        '<div class="c" style="margin-left:auto;color:var(--muted)">' + esc(sizeLabel(item.sizeTag || "")) + "</div></div>" +
+        bigRow(item, item.fluctuationsRatio, { size: true }) +
         '<div class="kv">' +
         kv("당일 거래량", volTxt(item.volume)) + kv("20일 평균", volTxt(item.avg20dVolume)) +
         kv("거래량 배수", ratioTxt(item.volumeRatio) + "배") + kv("당일 등락률", pct(item.fluctuationsRatio)) +
@@ -2018,7 +2047,7 @@
     "뽑힌 날": ["뽑힌 날", "종목이 목록에 담긴 날"],
     "담은 뒤 수익률": ["담은 뒤 수익률", "기준 가격(다음날 시초가) 대비 지금"],
     "추적 출처": ["어떻게 담겼나", "직접 담았는지 자동으로 걸렸는지"],
-    "누적 수익률": ["담은 뒤 얼마나 올랐나", "기준 가격(다음날 시초가) 대비 지금"],
+    "누적 수익률": ["누적 수익률", "담은 기준가(다음날 시초가) 대비 지금 — 오늘 등락률과 다른 값"],
     "현재가": ["오늘 종가", "오늘 장이 끝난 가격"],
     "거래대금": ["오간 돈", "오늘 사고판 금액(주가×거래량)"],
     "MA20": ["20일 평균선", "최근 20일 종가 평균"],
