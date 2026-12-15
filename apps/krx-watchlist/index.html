@@ -1710,10 +1710,10 @@
         esc(it.code) + '">★</span></div></div>' +
         '<div class="card-mid"><div>' +
         '<div class="card-price">' + won(it.closePrice) + "<small>원</small></div>" +
-        '<div class="ret"><span class="rl">' + dayLbl() + '</span><span class="' + dirCls(it.fluctuationsRatio) + '">' + pct(it.fluctuationsRatio) + "</span></div>" +
+        '<div class="ret"><span class="rl">' + dayLbl() + '</span> <span class="' + dirCls(it.fluctuationsRatio) + '">' + pct(it.fluctuationsRatio) + "</span></div>" +
         "</div>" + sparkSVG(closes, 96, 38) + "</div>" +
         basisGrid(it) +
-        '<div class="ret" style="margin-top:6px"><span class="rl">' + cumLbl() + '</span><b class="' + dirCls(ret) + '">' + pct(ret) +
+        '<div class="ret" style="margin-top:6px"><span class="rl">' + cumLbl() + '</span> <b class="' + dirCls(ret) + '">' + pct(ret) +
         '</b> <span style="color:var(--muted)">· ' + md(it.addedDate) + pick("에 담음", " 편입") + "</span></div>" +
         '<div class="card-sig"><span class="to">' + turnLbl() + ' <b>' + turnTxt(it.turnoverRatio) + "</b></span>" +
         supChip(it.supplySummary, it.supplyDate, false) + "</div>" +
