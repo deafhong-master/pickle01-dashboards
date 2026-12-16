@@ -1011,26 +1011,60 @@
   /* 날짜 칩 → 그 달 파일이 있으면 바로, 없으면 받은 뒤 적용 */
   function cxArchPick(s, st, d, i){
     if(!d) return;
-    st.archMiss = null;
-    st.archJump = d;
-    st.archMonth = String(d).slice(0, 7);
-    if(baseDaySet()[d] && !cxArchRaw(s, d)){      // 최근 세션은 페이지에 이미 실려 있다
-      st.archDate = null; st.archWant = null; st.date = d; st.mac = null; st.fix = 0;
-      setIssuesDate(d);
-      renderDateNotice(null);
-      try{ renderCards(); }catch(e){}
-      return;
-    }
-    if(cxArchRaw(s, d)){
-      cxArchApply(s, st, d);
-      setIssuesDate(d);
-      renderDateNotice(null);
-      try{ renderCards(); }catch(e){}
-      return;
-    }
-    st.archWant = d;
-    cxArchEnsureMonth(st.archMonth, function(){ try{ renderCards(); }catch(e){} });
+    if(!cxOpenDay(s, st, d)){ st.archMiss = d; st.archJump = d; }
+    else { setIssuesDate(d); renderDateNotice(null); }
     try{ renderCards(); }catch(e){}
+  }
+  /* 한 카드에 그 날 세션을 연다 — 그 날짜의 요약(타일·스윕·레인지)까지 함께 바뀌게
+     ① 지금 기준 세션이면 페이지의 실시간 요약 그대로
+     ② 아카이브에 있으면 그 날 데이터로(과거 날짜 요약 포함)
+     ③ 페이지에 실린 최근 세션만 있으면 그것으로 */
+  function cxOpenDay(s, st, d){
+    if(!d) return false;
+    var month = String(d).slice(0, 7), base = baseDaySet();
+    var isLive = !!(s.focus && s.focus.date === d) && !!base[d];
+    st.archMiss = null; st.archJump = d; st.mac = null; st.fix = 0;
+    if(isLive){
+      st.archMonth = month; st.archDate = null; st.archWant = null; st.date = d;
+      return true;
+    }
+    if(!archDaySet() && !CX_ARCH.err){             // 과거 목록이 아직 없으면 받은 뒤 이 날짜로 다시 연다
+      st.archMonth = month; st.archWant = d;
+      if(base[d]){ st.archDate = null; st.date = d; }
+      cxArchEnsureSoon(function(){
+        (D.symbols || []).forEach(function(sym, k){
+          var stt = cxSt(k);
+          if(stt.archWant !== d) return;
+          if(!cxOpenDay(sym, stt, d)) stt.archWant = null;
+        });
+        try{ renderCards(); }catch(e){}
+      });
+      return true;
+    }
+    if(cxArchRaw(s, d) && cxArchApply(s, st, d)) return true;
+    var set = archDaySet();
+    if(set && set[d]){
+      st.archMonth = month; st.archDate = d; st.date = d; st.archWant = d;
+      if(!CX_ARCH.months[month]) cxArchEnsureMonth(month, function(){ try{ renderCards(); }catch(e){} });
+      return true;
+    }
+    if(base[d]){
+      st.archMonth = month; st.archDate = null; st.archWant = null; st.date = d;
+      return true;
+    }
+    return false;
+  }
+  /* 아카이브 목록을 기다렸다가 cb (이미 다른 요청이 떠 있어도 한 번은 부른다) */
+  function cxArchEnsureSoon(cb){
+    var tries = 0, done = false;
+    function fire(ok){ if(done) return; done = true; cb(ok); }
+    function step(){
+      if(archDaySet() || CX_ARCH.err || tries > 40){ fire(!!archDaySet()); return; }
+      tries++;
+      cxArchEnsure(function(){ fire(!!archDaySet()); });
+      setTimeout(function(){ if(!done) step(); }, 150);
+    }
+    step();
   }
 
   /* ── 날짜 → 세션 분석 연결 (일별 기록 · 달력 선택기 공통) ───────────────
@@ -1107,14 +1141,10 @@
     var month = String(d).slice(0, 7);
     (D.symbols || []).forEach(function(s, i){
       var st = cxSt(i);
-      st.mac = null; st.fix = 0; st.archWant = null; st.archMiss = null; st.archJump = d;
-      if(base[d]){ st.archDate = null; st.archMonth = month; st.date = d; return; }
       if(!have) return;                            // 기록 없음 → 보던 세션 그대로
-      st.archMonth = month;
-      if(cxArchRaw(s, d) && cxArchApply(s, st, d)) return;
-      st.archDate = d; st.date = d; st.archWant = d;
+      cxOpenDay(s, st, d);
     });
-    if(have && !base[d] && !CX_ARCH.months[month]){
+    if(have && !CX_ARCH.months[month]){
       cxArchEnsureMonth(month, function(){ try{ renderCards(); }catch(e){} });
     }
     try{ renderCards(); }catch(e){}
@@ -1912,11 +1942,10 @@
             if(attr === 'data-cxtf'){ if(!v || v === st.tf) return; st.tf = v; st.mac = null; st.fix = 0; }
             else if(attr === 'data-cxsess'){
               if(!v) return;
-              st.date = v; st.mac = null; st.fix = 0;
-              // 아카이브에만 있는 날짜를 누르면 과거 보기를 유지한다
-              var inBase = false;
-              cxList(s, st.tf).forEach(function(x){ if(x.date === v) inBase = true; });
-              st.archDate = inBase ? null : (cxArchRaw(s, v) ? v : null);
+              // 세션 칩도 그 날짜의 요약·이슈까지 함께 바꾼다 (카드 전체를 다시 그린다)
+              if(!cxOpenDay(s, st, v)){ st.date = v; st.mac = null; st.fix = 0; }
+              else { setIssuesDate(v); renderDateNotice(null); }
+              try{ renderCards(); return; }catch(e){}
             }
             else { st.mac = (v && st.mac !== v) ? v : null; }
             cxRepaint(i, s);
