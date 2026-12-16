@@ -467,6 +467,49 @@
   .daymore button{font-size:11px;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--ink-2)}
   .daymore small{display:block;font-family:var(--mono);font-size:8.5px;color:var(--muted);margin-top:2px;font-weight:400}
 
+  /* ── 일별 기록: 정렬 · 다가오는 일정 · 세션 열기 ── */
+  .log-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+  .log-tools .lbl{font-family:var(--cond);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .log-tools .rg{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+  .lseg{display:inline-flex;align-items:center;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2)}
+  .lseg button{padding:5px 12px 4px;border-radius:999px;font-family:var(--sans);font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .lseg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+  .up-head{margin:12px 0 6px}
+  .up-panel{border-left:3px solid var(--gold)}
+  .up-panel .day{padding:8px 11px}
+  .day-go{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);
+    background:none;border:0;border-bottom:1px dotted var(--line);padding:3px 1px 2px;text-align:left;cursor:pointer;min-height:24px}
+  .day-go small{font-weight:400;color:var(--muted);font-size:10px}
+  .day-go .goic{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--gold);opacity:.9;margin-left:1px}
+  .day-go:hover,.day-go:focus-visible{color:var(--gold);border-bottom-color:var(--gold)}
+  .day-act{padding:9px 0 3px}
+  .day-open{font-family:var(--sans);font-size:11.5px;font-weight:800;padding:7px 12px 6px;border-radius:3px;border:1px solid var(--ink);
+    background:var(--panel);color:var(--ink);line-height:1.2}
+  .day-open:hover,.day-open:focus-visible{background:var(--ink);color:var(--panel)}
+  .notice-miss{position:relative;margin:12px 0 0;padding:11px 34px 11px 13px;border-left:3px solid var(--gold)}
+  .notice-miss .np-head{font-size:13px;font-weight:800;line-height:1.4;word-break:keep-all}
+  .notice-miss .np-head b{font-family:var(--mono)}
+  .notice-miss .np-sub{margin-top:4px;font-size:11.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+  .notice-miss .np-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .notice-miss .np-go{font-family:var(--mono);font-size:10.5px;font-weight:600;padding:7px 10px 6px;border:1px solid var(--ink);
+    border-radius:3px;background:var(--panel);color:var(--ink);line-height:1.2}
+  .notice-miss .np-go:hover,.notice-miss .np-go:focus-visible{background:var(--ink);color:var(--panel)}
+  .notice-miss .np-x{position:absolute;right:4px;top:4px;font-size:12px;color:var(--muted);padding:5px 7px;background:none;border:0;line-height:1}
+  .cx-arch-jump{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .cx-arch-jump label{display:inline-flex;align-items:center;gap:4px;font-size:9px;color:var(--muted);font-family:var(--sans)}
+  .cx-arch-jump input{font-family:var(--mono);font-size:10px;padding:2px 4px;border:1px solid var(--line);border-radius:2px;
+    background:var(--panel);color:var(--ink);min-width:0;max-width:130px}
+  .cx-arch-jump button{font-family:var(--sans);font-size:9.5px;font-weight:800;padding:4px 9px 3px;border:1px solid var(--ink);
+    border-radius:2px;background:var(--panel);color:var(--ink)}
+  .cx-arch-jump button:hover,.cx-arch-jump button:focus-visible{background:var(--ink);color:var(--panel)}
+  .cx-arch-miss{margin-top:6px;padding:6px 7px;border:1px solid var(--gold);border-radius:3px;background:var(--gold-soft);
+    font-size:9.5px;line-height:1.45;color:var(--ink-2)}
+  .cx-arch-miss b{font-family:var(--mono);color:var(--ink)}
+  .cx-arch-miss .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .cx-arch-miss .btns button{font-family:var(--mono);font-size:9px;padding:4px 6px 3px;border:1px solid var(--ink);
+    border-radius:2px;background:var(--panel);color:var(--ink)}
+  .cx-arch-miss .btns button:hover,.cx-arch-miss .btns button:focus-visible{background:var(--ink);color:var(--panel)}
+
   @media (min-width:760px){
     .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
     .card{margin-top:12px}
@@ -507,6 +550,7 @@
 
 <main class="wrap">
   <section id="tab-session">
+    <div id="date-notice"></div>
     <div id="issue-slot"></div>
     <div class="cards" id="cards"></div>
   </section>
@@ -525,6 +569,15 @@
 
   <section id="tab-log" hidden>
     <div class="sec-head"><h2>일별 기록</h2><span class="hint" id="log-hint"></span></div>
+    <div id="log-upcoming"></div>
+    <div class="log-tools">
+      <span class="lbl">정렬</span>
+      <div class="lseg" id="logSortSeg" role="group" aria-label="일별 기록 정렬">
+        <button type="button" data-logsort="desc" aria-pressed="true">최신순</button>
+        <button type="button" data-logsort="asc" aria-pressed="false">과거순</button>
+      </div>
+      <span class="rg" id="log-range"></span>
+    </div>
     <div class="panel" id="log-body"></div>
   </section>
 
@@ -734,7 +787,7 @@
   function renderIssues(){
     var slot = document.getElementById('issue-slot');
     if(!slot) return;
-    var date = focusDate;
+    var date = issuesDate || focusDate;            // 세션 분석에서 골라 본 날짜가 있으면 그 날
     if(!date){ slot.innerHTML = ''; return; }
     var list = eventsOf(date);
     slot.innerHTML = '<div class="panel issues">' +
@@ -746,6 +799,9 @@
 
   /* ── 일별 기록: 이슈 태그 · 메모 ─────────── */
   var openDay = null;
+  var LOG_SORT_PRE = 'logsort';
+  var logSort = 'desc';
+  try{ if(localStorage.getItem(PRE + LOG_SORT_PRE) === 'asc') logSort = 'asc'; }catch(e){ logSort = 'desc'; }
   function dayTags(date, max){
     var list = eventsOf(date);
     if(!list.length) return '';
@@ -756,8 +812,12 @@
   function dayHead(date, opt){
     opt = opt || {};
     return '<div class="day-head" data-day="' + date + '">' +
-      '<span class="day-date">' + mdOf(date) + '<small>(' + wdOf(date) + ')</small>' +
-        (opt.upcoming ? ' <span class="evtag">' + relDay(date) + '</span>' : '') + '</span>' +
+      '<button type="button" class="day-go" data-goto="' + date + '" title="' +
+        esc(pk('이 날 세션 분석을 열어요', '이 날 세션 분석 열기')) + '" aria-label="' +
+        esc(date + ' ' + pk('세션 분석 열기', '세션 분석')) + '">' +
+        mdOf(date) + '<small>(' + wdOf(date) + ')</small>' +
+        (opt.upcoming ? ' <span class="evtag">' + relDay(date) + '</span>' : '') +
+        '<i class="goic" aria-hidden="true">›</i></button>' +
       '<span class="mini" style="display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;justify-content:flex-end">' +
         dayTags(date) +
         '<span id="mid-' + date + '" class="mid">' + (noteHas(date) ? '📝' : '') + '</span>' +
@@ -765,7 +825,10 @@
         '<span class="chev">▶</span></span></div>';
   }
   function dayDetail(date){
-    return '<div class="day-body">' + evRows(eventsOf(date)) + memoBox(date, 'log') + '</div>';
+    return '<div class="day-body">' + evRows(eventsOf(date)) + memoBox(date, 'log') +
+      '<div class="day-act"><button type="button" class="day-open" data-goto="' + date + '">📈 ' +
+        pk('이 날 세션 분석 열기', '이 날 세션 분석 열기') + ' <span aria-hidden="true">→</span></button></div>' +
+      '</div>';
   }
 
   /* ── 레인지 맵 ───────────────────────────── */
@@ -866,6 +929,7 @@
         if(st.archWant && String(st.archWant).slice(0,7) === String(st.archMonth || '')){
           if(cxArchApply(s, st, st.archWant)) st.archWant = null;
         }
+        if(st.archDate && st.archDate !== issuesDate) setIssuesDate(st.archDate);
         if(st.archOpen || st.archDate) any = true;
       }catch(e){}
     });
@@ -947,15 +1011,158 @@
   /* 날짜 칩 → 그 달 파일이 있으면 바로, 없으면 받은 뒤 적용 */
   function cxArchPick(s, st, d, i){
     if(!d) return;
+    st.archMiss = null;
+    st.archJump = d;
     st.archMonth = String(d).slice(0, 7);
+    if(baseDaySet()[d] && !cxArchRaw(s, d)){      // 최근 세션은 페이지에 이미 실려 있다
+      st.archDate = null; st.archWant = null; st.date = d; st.mac = null; st.fix = 0;
+      setIssuesDate(d);
+      renderDateNotice(null);
+      try{ renderCards(); }catch(e){}
+      return;
+    }
     if(cxArchRaw(s, d)){
       cxArchApply(s, st, d);
+      setIssuesDate(d);
+      renderDateNotice(null);
       try{ renderCards(); }catch(e){}
       return;
     }
     st.archWant = d;
     cxArchEnsureMonth(st.archMonth, function(){ try{ renderCards(); }catch(e){} });
     try{ renderCards(); }catch(e){}
+  }
+
+  /* ── 날짜 → 세션 분석 연결 (일별 기록 · 달력 선택기 공통) ───────────────
+     기록이 있는 날은 그 날 세션 분석을 열고, 없는 날(주말·휴장·미래·미수집)은
+     안내와 함께 가장 가까운 직전/직후 거래일 버튼을 준다. */
+  var BASE_DAYS = null, ARCH_DAYS = null, issuesDate = null;
+  function baseDaySet(){                          // 페이지에 실린 최근 세션 날짜
+    if(BASE_DAYS) return BASE_DAYS;
+    var m = {};
+    (D.symbols || []).forEach(function(s){
+      ['15m', '5m', '1h'].forEach(function(tf){
+        cxList(s, tf).forEach(function(x){ if(x && x.date) m[x.date] = 1; });
+      });
+    });
+    BASE_DAYS = m;
+    return m;
+  }
+  function archDaySet(){                           // 아카이브 인덱스에 있는 모든 날짜
+    if(ARCH_DAYS) return ARCH_DAYS;
+    var idx = CX_ARCH.idx;
+    if(!idx || !(idx.months || []).length) return null;
+    var m = {};
+    (idx.months || []).forEach(function(x){
+      (x.days || []).forEach(function(y){ if(y && y.d) m[y.d] = y.r || '5m'; });
+    });
+    ARCH_DAYS = m;
+    return m;
+  }
+  function archRange(){
+    var set = archDaySet();
+    if(!set) return { min: null, max: null };
+    var ks = Object.keys(set).sort();
+    return { min: ks[0] || null, max: ks[ks.length - 1] || null };
+  }
+  function hasSessionDay(d){
+    if(!d) return false;
+    if(baseDaySet()[d]) return true;
+    var set = archDaySet();
+    return !!(set && set[d]);
+  }
+  function nearestDays(d){                         // 기록이 있는 가장 가까운 거래일
+    var all = {}, out = { prev: null, next: null }, k;
+    var base = baseDaySet(), set = archDaySet();
+    for(k in base) all[k] = 1;
+    if(set) for(k in set) all[k] = 1;
+    Object.keys(all).sort().forEach(function(x){
+      if(x < d) out.prev = x;
+      else if(x > d && !out.next) out.next = x;
+    });
+    return out;
+  }
+  function missText(d){                            // 왜 기록이 없나
+    var n = diffDays(d, kstToday());
+    if(n > 0) return pk('아직 오지 않은 날짜예요', '미래 날짜');
+    var w = new Date(d + 'T00:00:00').getDay();
+    if(w === 0 || w === 6) return pk('주말이라 시장이 쉬었어요', '주말 · 휴장');
+    if(n === 0) return pk('오늘 세션이 아직 기록으로 저장되지 않았어요', '오늘 세션 미저장');
+    return pk('휴장일이거나 그날 기록이 저장되지 않았어요', '휴장/미수집');
+  }
+  function closestAttr(el, attr){
+    while(el && el !== document){
+      if(el.getAttribute && el.getAttribute(attr) != null) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function setIssuesDate(d){                       // 이슈·메모 패널도 고른 날짜로
+    issuesDate = d || null;
+    try{ renderIssues(); }catch(e){}
+  }
+  function applyGotoDate(d){
+    var base = baseDaySet(), set = archDaySet();
+    var have = !!base[d] || !!(set && set[d]);
+    var month = String(d).slice(0, 7);
+    (D.symbols || []).forEach(function(s, i){
+      var st = cxSt(i);
+      st.mac = null; st.fix = 0; st.archWant = null; st.archMiss = null; st.archJump = d;
+      if(base[d]){ st.archDate = null; st.archMonth = month; st.date = d; return; }
+      if(!have) return;                            // 기록 없음 → 보던 세션 그대로
+      st.archMonth = month;
+      if(cxArchRaw(s, d) && cxArchApply(s, st, d)) return;
+      st.archDate = d; st.date = d; st.archWant = d;
+    });
+    if(have && !base[d] && !CX_ARCH.months[month]){
+      cxArchEnsureMonth(month, function(){ try{ renderCards(); }catch(e){} });
+    }
+    try{ renderCards(); }catch(e){}
+    try{ select('session'); }catch(e){}
+    renderDateNotice(have ? null : d);
+    if(have) setIssuesDate(d);            // 기록 없는 날은 보던 날짜의 이슈·메모를 그대로 둔다
+    try{
+      var c = have ? document.getElementById('cards') : null;
+      if(c){
+        var y = c.getBoundingClientRect().top + (window.pageYOffset || 0) - 8;
+        window.scrollTo(0, Math.max(0, y));
+      } else {
+        window.scrollTo(0, 0);           // 기록 없는 날은 맨 위 안내부터 보이게
+      }
+    }catch(e){}
+  }
+  /* 기록 유무를 판정하려면 아카이브 인덱스가 필요하다 — 없으면 받은 뒤 연다 */
+  function gotoSessionDate(d){
+    if(!d) return;
+    var done = false, guard = 0;
+    function finish(){ if(done) return; done = true; applyGotoDate(d); }
+    function step(){
+      if(archDaySet() || CX_ARCH.err || guard > 40){ finish(); return; }
+      guard++;
+      cxArchEnsure(function(){ finish(); });
+      setTimeout(function(){ if(!done) step(); }, 140);
+    }
+    step();
+  }
+  /* 기록 없는 날 안내 — 세션 분석 탭 맨 위 */
+  function renderDateNotice(d){
+    var slot = document.getElementById('date-notice');
+    if(!slot) return;
+    if(!d){ slot.innerHTML = ''; return; }
+    var nb = nearestDays(d), btns = '';
+    if(nb.prev) btns += '<button type="button" class="np-go" data-goto="' + nb.prev + '">← ' +
+      pk('직전 거래일 ', '') + mdOf(nb.prev) + '(' + wdOf(nb.prev) + ')' + pk(' 세션 분석', '') + '</button>';
+    if(nb.next) btns += '<button type="button" class="np-go" data-goto="' + nb.next + '">' +
+      pk('다음 거래일 ', '') + mdOf(nb.next) + '(' + wdOf(nb.next) + ')' + pk(' 세션 분석', '') + ' →</button>';
+    slot.innerHTML = '<div class="panel notice-miss">' +
+      '<div class="np-head">📅 <b>' + esc(d) + '</b>(' + wdOf(d) + pk(')은 세션 기록이 없어요', ') 세션 기록 없음') + '</div>' +
+      '<div class="np-sub">' + esc(missText(d)) +
+        pk('. 아래 카드는 보던 세션을 그대로 보여주고 있어요. 가까운 거래일로 바로 넘어가 볼 수 있어요.',
+           '. 아래 카드는 보던 세션 그대로입니다.') + '</div>' +
+      (btns ? '<div class="np-btns">' + btns + '</div>'
+            : '<div class="np-sub">' + pk('가까운 거래일 기록도 찾지 못했어요.', '이웃 거래일 기록 없음') + '</div>') +
+      '<button type="button" class="np-x" data-noticeclose aria-label="' + esc(pk('안내 닫기', '닫기')) + '">✕</button>' +
+      '</div>';
   }
   var CX_EASY = {
     asia:'다음 방향을 준비하는 박스권이에요(유동성 축적)',
@@ -1611,10 +1818,37 @@
       : (loaded ? pk('5분봉→15분봉→1시간봉 순서로 보여줘요. 1h 는 2026-09 이전처럼 분봉이 없는 날이에요.',
                      'res 우선순위 5m > 15m > 1h')
                 : pk('이 달 기록을 불러오는 중…', 'loading…'));
+    /* 달력으로 아무 날짜나 골라 오기 — 기록이 없는 날도 여기서 안내한다 */
+    var rng = archRange();
+    var jump = '<div class="cx-arch-jump"><label>📆 ' + pk('날짜로 찾기', '날짜로 찾기') +
+      ' <input type="date" data-cxarchinput value="' + esc(st.archJump || st.archDate || '') + '"' +
+      (rng.min ? ' min="' + rng.min + '"' : '') + ' max="' + kstToday() + '"></label>' +
+      '<button type="button" data-cxarchgo>' + pk('열기', '열기') + '</button></div>';
+    var miss = '';
+    if(st.archMiss){
+      var nb = nearestDays(st.archMiss), mb = '';
+      if(nb.prev) mb += '<button type="button" data-cxarchjump="' + nb.prev + '">← ' +
+        mdOf(nb.prev) + '(' + wdOf(nb.prev) + ')</button>';
+      if(nb.next) mb += '<button type="button" data-cxarchjump="' + nb.next + '">' +
+        mdOf(nb.next) + '(' + wdOf(nb.next) + ') →</button>';
+      miss = '<div class="cx-arch-miss"><div>📅 <b>' + esc(st.archMiss) + '</b>(' + wdOf(st.archMiss) + ') · ' +
+        esc(missText(st.archMiss)) + pk('. 가까운 거래일로 바로 볼 수 있어요.', '.') + '</div>' +
+        (mb ? '<div class="btns">' + mb + '</div>'
+            : '<div class="btns">' + pk('저장된 이웃 거래일이 없어요.', '이웃 거래일 없음') + '</div>') + '</div>';
+    }
     return '<div class="cx-arch-body">' +
       '<label class="cx-arch-m">' + pk('달', '월') + ' <select data-cxarchmonth>' + mopts + '</select></label>' +
       '<div class="cx-arch-days" role="group" aria-label="과거 날짜">' + chips + '</div>' +
+      jump + miss +
       '<div class="cx-arch-foot">' + esc(foot) + '</div></div>';
+  }
+  /* 카드 안 달력 선택 → 기록이 있으면 열고, 없으면 그 자리에서 안내 */
+  function cxArchJump(s, st, i, d){
+    if(!d) return;
+    st.archJump = d;
+    if(hasSessionDay(d)){ cxArchPick(s, st, d, i); return; }
+    st.archMiss = d;
+    try{ cxRepaint(i, s); }catch(e){ try{ renderCards(); }catch(e2){} }
   }
 
   function cxBody(s, i){
@@ -1706,6 +1940,9 @@
       var cb = root.querySelector('[data-cxarchclear]');
       if(cb) cb.addEventListener('click', function(){
         st.archDate = null; st.archWant = null; st.date = null; st.mac = null; st.fix = 0;
+        st.archMiss = null; st.archJump = null;
+        setIssuesDate(null);
+        renderDateNotice(null);
         try{ renderCards(); }catch(e){}
       });
       var ds = root.querySelectorAll('[data-cxarchdate]');
@@ -1716,10 +1953,19 @@
       if(ms) ms.addEventListener('change', function(){
         var v = ms.value;
         if(!v) return;
-        st.archMonth = v; st.archDate = null; st.archWant = null;
+        st.archMonth = v; st.archDate = null; st.archWant = null; st.archMiss = null;
         cxArchEnsureMonth(v, function(){ try{ renderCards(); }catch(e){} });
         try{ renderCards(); }catch(e){}
       });
+      /* 달력 입력 → 그 날짜 세션 열기(없으면 안내) */
+      var ai = root.querySelector('[data-cxarchinput]');
+      var ag = root.querySelector('[data-cxarchgo]');
+      if(ag && ai) ag.addEventListener('click', function(){ cxArchJump(s, st, i, ai.value); });
+      if(ai) ai.addEventListener('change', function(){ if(ai.value) cxArchJump(s, st, i, ai.value); });
+      var jb = root.querySelectorAll('[data-cxarchjump]');
+      for(var q3 = 0; q3 < jb.length; q3++){(function(b){
+        b.addEventListener('click', function(){ cxArchJump(s, st, i, b.getAttribute('data-cxarchjump')); });
+      })(jb[q3]); }
     }
     var box = document.getElementById('cx-plot-' + i);
     if(box && box.addEventListener){
@@ -2181,22 +2427,41 @@
       '<span class="mini">'+pk('변동폭 ','R ')+(r.ny_range!=null?num(r.ny_range,dec):'–')+' · '+pk('크게 튄 구간 ','매크로 ')+(r.macro_hits!=null?r.macro_hits:'–')+pk('번','')+'</span>'+
     '</div></div>';
   }
+  function bindDayHeads(root){
+    if(!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.day-head'), function(h){
+      h.addEventListener('click', function(ev){
+        if(closestAttr(ev.target, 'data-goto')) return;    // 날짜는 세션 분석으로 이동
+        var d = h.getAttribute('data-day');
+        openDay = (openDay === d) ? null : d;
+        renderLog();
+      });
+    });
+  }
   function renderLog(){
     var known = {};
     D.days.forEach(function(d){ known[d.date] = 1; });
     var extra = Object.keys(evMap()).filter(function(d){ return !known[d] && d >= kstToday(); }).sort();
-    var html = '';
-    if(extra.length){
-      html += '<div class="day" style="padding:6px 12px;background:var(--panel-2)"><span class="mini">' +
-        pk('다가오는 일정 · 눌러서 메모를 미리 적어둘 수 있어요', '예정 세션 · 클릭해 메모 작성') + '</span></div>';
-      html += extra.map(function(date){
-        var open = (openDay === date);
-        return '<div class="day' + (open ? ' open' : '') + '">' + dayHead(date, { upcoming: true }) +
-          (open ? dayDetail(date) : '') + '</div>';
-      }).join('');
+    /* 1) 다가오는 일정 — 과거 일별 기록과 분리한 별도 영역 */
+    var up = document.getElementById('log-upcoming');
+    if(up){
+      if(extra.length){
+        up.innerHTML = '<div class="sec-head up-head"><h2>📅 ' + pk('다가오는 일정', '다가오는 일정') + '</h2>' +
+          '<span class="hint">' + extra.length + pk('일 · 기록 전 · 눌러서 메모', '일 · 날짜 클릭 = 세션 분석') + '</span></div>' +
+          '<div class="panel up-panel">' + extra.map(function(date){
+            var open = (openDay === date);
+            return '<div class="day' + (open ? ' open' : '') + '">' + dayHead(date, { upcoming: true }) +
+              (open ? dayDetail(date) : '') + '</div>';
+          }).join('') + '</div>';
+      } else { up.innerHTML = ''; }
+      bindDayHeads(up);
+      bindMemo(up);
     }
-    var shown = D.days.slice(0, logLimit);
-    html += shown.map(function(d){
+    /* 2) 지난 일별 기록 — 최신순(기본) / 과거순 */
+    var ordered = D.days.slice().sort(function(a, b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    if(logSort === 'desc') ordered.reverse();
+    var shown = ordered.slice(0, logLimit);
+    var html = shown.map(function(d){
       var g = d['GC=F'], n = d['NQ=F'];
       var open = (openDay === d.date);
       return '<div class="day' + (open ? ' open' : '') + '">' +
@@ -2207,28 +2472,42 @@
       '</div>';
     }).join('');
     if(D.days.length > logLimit){
+      var left = D.days.length - logLimit;
       html += '<div class="daymore"><button type="button" data-logmore>' +
-        pk('이전 기록 더 보기', '이전 기록 더 보기') +
-        '<small>' + pk((D.days.length - logLimit) + '일 더 있어요', (D.days.length - logLimit) + ' left') + '</small></button></div>';
+        (logSort === 'desc' ? pk('이전 기록 더 보기', '이전 기록 더 보기') : pk('최근 기록 더 보기', '최근 기록 더 보기')) +
+        '<small>' + left + pk('일 더 있어요', ' left') + '</small></button></div>';
     }
     var body = document.getElementById('log-body');
     body.innerHTML = html || '<div class="day mini">기록 없음</div>';
-    Array.prototype.forEach.call(body.querySelectorAll('.day-head'), function(h){
-      h.addEventListener('click', function(){
-        var d = h.getAttribute('data-day');
-        openDay = (openDay === d) ? null : d;
-        renderLog();
-      });
-    });
+    bindDayHeads(body);
     bindMemo(body);
     var more = (body && body.querySelector) ? body.querySelector('[data-logmore]') : null;
     if(more) more.addEventListener('click', function(){
       logLimit += LOG_PAGE;
       renderLog();
     });
-    document.getElementById('log-hint').textContent = D.days.length + pk('일치 · 최신순','세션 · 최신순');
+    var hint = document.getElementById('log-hint');
+    if(hint) hint.textContent = D.days.length + pk('일 · ', '세션 · ') + (logSort === 'desc' ? pk('최신순', '최신순') : pk('과거순', '과거순'));
+    var seg = document.getElementById('logSortSeg');
+    if(seg) Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-logsort') === logSort ? 'true' : 'false');
+    });
+    var rg = document.getElementById('log-range');
+    if(rg){
+      var ds = shown.map(function(x){ return x.date; }).sort();
+      rg.textContent = ds.length ? (mdOf(ds[0]) + ' ~ ' + mdOf(ds[ds.length - 1]) + ' · ' + ds.length + pk('일', '')) : '';
+    }
+  }
+  function setLogSort(v){
+    logSort = (v === 'asc') ? 'asc' : 'desc';
+    logLimit = LOG_PAGE;
+    try{ localStorage.setItem(PRE + LOG_SORT_PRE, logSort); }catch(e){}
+    renderLog();
   }
   try{ renderLog(); }catch(e){ document.getElementById('log-body').innerHTML = '<div class="day mini">기록을 그리지 못했습니다: '+esc(e.message)+'</div>'; }
+  Array.prototype.forEach.call(document.querySelectorAll('#logSortSeg button'), function(b){
+    b.addEventListener('click', function(){ setLogSort(b.getAttribute('data-logsort')); });
+  });
 
   /* ── 설명 ─────────────────────────────────── */
   var dk = D.definitions || {};
@@ -2241,7 +2520,7 @@
     timeframe:['시간 기준','모든 시각은 뉴욕 시간(ET)이고 서머타임은 자동으로 반영돼요.'],
     day_window:['하루를 묶는 기준','거래일 하루 = 전날 밤 8시 ~ 당일 오후 5시(뉴욕 시간)로 묶어요.'],
     chart:['세션 차트','하루(전날 저녁 8시 ~ 오후 5시, 뉴욕 시간)를 가로로 늘어놓은 봉차트예요. 15분봉은 하루 전체 흐름, 5분봉은 짧은 구간을 자세히 볼 때 씁니다.'],
-    candles:['과거 세션 불러오기','차트 위의 📅 과거 세션 불러오기를 누르면 저장된 지난 날짜를 달·날짜로 골라 그 하루를 다시 볼 수 있어요. 1시간봉만 있는 옛 날짜는 1시간봉 기준으로 보여주고, 30분 변동성 구간 같은 5분봉 지표는 없어요.'],
+    candles:['과거 세션 불러오기','차트 위의 📅 과거 세션 불러오기에서 달·날짜를 고르거나 달력에 아무 날짜나 입력하면 그 하루를 다시 볼 수 있어요. 기록이 없는 날(주말·휴장)을 고르면 안내와 함께 가장 가까운 전날·다음 거래일로 바로 넘어가는 버튼이 나와요. 일별 기록 탭에서 날짜를 눌러도 그 날 세션 분석이 열려요. 1시간봉만 있는 옛 날짜는 1시간봉 기준으로 보여주고, 30분 변동성 구간 같은 5분봉 지표는 없어요.'],
     killzones:['킬존(큰손 시간대)','큰손 주문이 몰리는 네 시간대예요. 아시아 킬존 20:00~00:00, 런던 킬존 02:00~05:00, 뉴욕 오전 킬존 08:30~11:00, 뉴욕 오후 킬존 13:30~16:00(모두 뉴욕 시간)이고 차트에 색 띠로 칠해져 있어요. 런던 킬존이 끝난 05:00~08:00은 런던 후반·뉴욕 개장 대기 구간이에요.'],
     liquidity:['유동성 지도(언제 활발한가)','시간대마다 거래가 얼마나 활발한지를 차트 맨 아래 띠와 색으로 보여줘요. 가장 진한 주황이 런던·뉴욕이 겹치는 최고 유동성(08:00~11:30 뉴욕 시간 = 한국 밤 10시~새벽 1시반, 서머타임에는 9시~00시반)이고, 앰버색은 주요 킬존, 옅은 회색은 큰손이 빠진 한산한 시간이에요.'],
     london_tail:['런던 후반·대기','런던 킬존이 끝나고 뉴욕이 열리기 전(05:00~08:00 뉴욕 시간)이에요. 큰손이 잠시 빠져 가격이 좁게 움직이는 유동성 공백 구간이에요.'],
@@ -2310,6 +2589,19 @@
   Array.prototype.forEach.call(tabs, function(t){
     t.addEventListener('click', function(){ select(t.dataset.tab); });
   });
+
+  /* 날짜·안내 버튼 공통 처리 (일별 기록 · 다가오는 일정 · 세션 분석 안내) */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var g = closestAttr(t, 'data-goto');
+    if(g){
+      if(ev.preventDefault) ev.preventDefault();
+      gotoSessionDate(g.getAttribute('data-goto'));
+      return;
+    }
+    if(closestAttr(t, 'data-noticeclose')) renderDateNotice(null);
+  }, false);
+
   applyMode();
   var saved = null; try{ saved = sessionStorage.getItem('ict-tab'); }catch(e){}
   if(saved && panels[saved]) select(saved);
