@@ -20,6 +20,8 @@
     --flat:#6E6A61;
     --accent:#0B5F4A;
     --accent-soft:#DFEDE6;
+    --bell:#A8650B;
+    --bell-soft:#FBF0DB;
     --mast-bg:#14161A;
     --mast-ink:#F6F4EE;
     --mast-muted:#9A958A;
@@ -42,6 +44,8 @@
       --flat:#9BA0A8;
       --accent:#7EE0B4;
       --accent-soft:#12312A;
+      --bell:#FFC46B;
+      --bell-soft:#332411;
       --mast-bg:#05070A;
       --mast-ink:#F2EFE6;
       --mast-muted:#7C828C;
@@ -450,6 +454,14 @@
   .kv span{font-size:11.5px;color:var(--muted)}
   .kv span small{display:block;margin-top:1px;font-size:9.5px;line-height:1.3;color:var(--muted);opacity:.85;letter-spacing:-.005em}
   .kv b{font-family:var(--mono);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+  .kv.kv-one{grid-template-columns:1fr}
+  .kv.kv-one>div:nth-child(odd){padding-right:0}
+  .kv.kv-one>div:nth-child(even){padding-left:0;border-left:0}
+  @media (min-width:760px){
+    .kv.kv-one{grid-template-columns:1fr 1fr}
+    .kv.kv-one>div:nth-child(odd){padding-right:12px}
+    .kv.kv-one>div:nth-child(even){padding-left:12px;border-left:1px solid var(--line-soft)}
+  }
   .hist{margin-top:14px}
   .hist h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
   .hist-row{display:grid;grid-template-columns:84px minmax(0,1fr) 64px 70px;gap:6px;padding:5px 0;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums}
@@ -665,6 +677,98 @@
     .sheet{left:50%;right:auto;transform:translate(-50%,101%);width:min(720px,100%);border-radius:10px 10px 0 0}
     .sheet.on{transform:translate(-50%,0)}
   }
+
+  /* ── ⏰ 종가매매 탭 ───────────────────────── */
+  .jg-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 0 6px}
+  .jg-kpi>div{
+    border:1px solid var(--line);background:var(--surface);border-radius:3px;
+    padding:8px 9px 7px;min-width:0;
+  }
+  .jg-kpi .jg-lb{
+    display:block;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
+    line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .jg-kpi .jg-num{
+    display:block;font-family:var(--mono);font-size:22px;font-weight:600;
+    line-height:1.1;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums;
+  }
+  .jg-kpi .jg-num small{font-size:10px;font-weight:400;color:var(--muted);margin-left:2px;letter-spacing:0}
+  .jg-kpi .jg-sb{
+    display:block;font-family:var(--mono);font-size:8.5px;color:var(--muted);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em;
+  }
+  .jg-kpi .jg-hero{border-color:var(--bell);background:var(--bell-soft)}
+  .jg-kpi .jg-hero .jg-num{color:var(--bell)}
+  .jg-kpi .jg-hero .jg-lb{color:var(--bell)}
+  /* 마감 벨 타임라인 */
+  .jg-clock{display:flex;align-items:flex-start;padding:9px 2px 0;overflow-x:auto;scrollbar-width:none}
+  .jg-clock::-webkit-scrollbar{display:none}
+  .jg-step{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 1px}
+  .jg-step i{display:block;width:9px;height:9px;border:1.5px solid var(--line);border-radius:50%;background:var(--surface)}
+  .jg-step b{font-family:var(--mono);font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.02em;white-space:nowrap;line-height:1.1}
+  .jg-step span{font-size:9px;color:var(--muted);white-space:nowrap;line-height:1.2}
+  .jg-step.on i{border-color:var(--bell);background:var(--bell);box-shadow:0 0 0 3px var(--bell-soft)}
+  .jg-step.on b{color:var(--bell)}
+  .jg-step.on span{color:var(--ink-2);font-weight:700}
+  .jg-rail{flex:1 1 10px;height:1px;background:var(--line);margin-top:4px;min-width:8px}
+  .jg-note{margin:6px 2px 8px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.005em}
+  .jg-note b{font-family:var(--mono);font-weight:600;color:var(--ink-2)}
+  /* 날짜 고르기 */
+  .jg-daterow{display:flex;align-items:center;gap:8px;padding:2px 2px 7px;border-bottom:1px solid var(--line-soft)}
+  .jg-daterow label{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;flex:0 0 auto}
+  .jg-daterow select{
+    font-family:var(--mono);font-size:11px;padding:4px 7px;border:1px solid var(--line);
+    border-radius:3px;background:var(--surface);color:var(--ink);max-width:100%;
+  }
+  .jg-daterow .jgd-note{font-family:var(--mono);font-size:9px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  /* 종목 행 */
+  #viewJongga .list{border-top:1px solid var(--ink);margin-top:4px}
+  .jg-item{
+    display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:8px;align-items:start;
+    padding:11px 2px;border-bottom:1px solid var(--line-soft);width:100%;transition:background .12s ease;
+  }
+  .jg-item:active{background:var(--surface-2)}
+  @media (hover:hover){ .jg-item:hover{background:var(--surface-2)} }
+  .jg-nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+  .jg-nm b{font-size:14.5px;font-weight:700;letter-spacing:-.015em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jg-core{
+    font-family:var(--sans);font-size:8.5px;font-weight:800;letter-spacing:-.01em;
+    color:var(--bg);background:var(--bell);border-radius:2px;padding:1px 4px;white-space:nowrap;
+  }
+  .jg-etf{
+    font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.04em;
+    color:var(--bell);border:1px solid var(--bell);border-radius:2px;padding:0 3px;white-space:nowrap;
+  }
+  .jg-vtag{
+    font-family:var(--mono);font-size:9px;font-weight:600;border-radius:2px;padding:1px 4px;
+    border:1px solid var(--line);color:var(--ink-2);background:var(--surface);white-space:nowrap;
+  }
+  .jg-vtag.t1000{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .jg-vtag.t500{border-color:var(--ink-2);color:var(--ink)}
+  .jg-sub{
+    display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:3px;
+    font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.01em;
+  }
+  .jg-sub b{color:var(--ink-2);font-weight:600;font-variant-numeric:tabular-nums}
+  .jg-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .jg-c{
+    display:inline-flex;align-items:baseline;gap:4px;font-family:var(--mono);font-size:9.5px;
+    color:var(--ink-2);border:1px solid var(--line-soft);background:var(--surface);
+    border-radius:2px;padding:1px 5px;white-space:nowrap;
+  }
+  .jg-c i{font-style:normal;font-family:var(--sans);font-size:8.5px;font-weight:700;color:var(--muted)}
+  .jg-c b{font-weight:600;font-variant-numeric:tabular-nums}
+  .jg-c.on{border-color:var(--bell);background:var(--bell-soft);color:var(--bell)}
+  .jg-c.on i{color:var(--bell);opacity:.8}
+  .jg-r{text-align:right;padding-top:1px}
+  .jg-r>b{font-family:var(--mono);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .jg-r small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  @media (min-width:760px){
+    .jg-kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .jg-kpi .jg-num{font-size:26px}
+    .jg-list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+    .jg-item{padding:13px 4px}
+  }
 </style>
 </head>
 <body>
@@ -699,6 +803,7 @@
       <button class="tab" id="tabScreen" role="tab" aria-selected="false" data-tab="screen"><span id="tabScreenLbl">오늘의 스크리닝</span><span class="cnt" id="cntScreen">0</span></button>
       <button class="tab" id="tabLeaders" role="tab" aria-selected="false" data-tab="leaders"><span id="tabLeadersLbl">주도주 분석</span><span class="cnt" id="cntLeaders">0</span></button>
       <button class="tab" id="tabAnalysis" role="tab" aria-selected="false" data-tab="analysis"><span id="tabAnalysisLbl">성과 돌아보기</span><span class="cnt" id="cntAnalysis">0</span></button>
+      <button class="tab" id="tabJongga" role="tab" aria-selected="false" data-tab="jongga"><span id="tabJonggaLbl">⏰ 종가매매</span><span class="cnt" id="cntJongga">0</span></button>
     </nav>
     <div class="seg" id="modeSeg" role="group" aria-label="보기 방식">
       <button type="button" data-mode="easy" aria-pressed="true">쉬운말</button>
@@ -763,6 +868,18 @@
         </ul>
         <p class="gfoot">추적을 그만두려면 종목 상세의 <b>추적 취소 요청</b>을 누르거나 채팅으로 “○○ 추적 취소”라고 말하세요. 제외 목록에 들어가 다시 자동 편입되지 않습니다.</p>
       </div>
+      <div class="gsec">
+        <h4><span class="gk">Close-auction</span>⏰ 종가매매(15:10 추출)</h4>
+        <span class="gform">등락 +3~+15% · 거래대금 300억↑ · 종가 ≥ 고가×0.97 · 양봉</span>
+        <p>장 마감 직전(15:00~15:20)에 사서 다음 날 시초·오전에 파는 자리 후보를 평일 15:10에 자동으로 추립니다. 크게 오르지 않고(15% 이하) 고가 근처에서 윗꼬리 없이 마감한 종목만 넣어, 다음 날까지 물량이 버티는지를 봅니다.</p>
+        <ul class="glist">
+          <li><span class="sup buy">양매수</span><span>전일 외국인·기관 동반 순매수 — 15:10에는 당일 수급 집계가 없어 전일 값을 씁니다</span></li>
+          <li><span class="sup mix">3일 누적</span><span>전일 포함 3거래일 누적도 외인·기관 모두 순매수</span></li>
+          <li><span class="sup none">미확인</span><span>수급 자료가 아직 없는 종목</span></li>
+        </ul>
+        <span class="gsym">고가 대비 = 종가 ÷ 당일 고가 − 1 · 회전율 = 거래대금 ÷ 시가총액 × 100</span>
+        <p class="gfoot">관심종목 흐름(watchlist)과는 완전히 별도입니다. 이 화면 종목은 자동 추적 목록에 편입되지 않고, 매일 추출 결과만 날짜별로 쌓입니다.</p>
+      </div>
     </div>
   </section>
 
@@ -796,6 +913,22 @@
   <main id="viewLeaders" class="hidden">
     <div class="meta-line" id="leadersMeta"></div>
     <div id="leadersBody"></div>
+  </main>
+
+  <main id="viewJongga" class="hidden">
+    <div class="meta-line" id="jgMeta"></div>
+    <div class="jg-kpi" id="jgKpi"></div>
+    <div class="jg-clock" id="jgClock"></div>
+    <p class="jg-note" id="jgNote"></p>
+    <div class="jg-daterow" id="jgDateRow" hidden>
+      <label for="jgDate">기준일</label>
+      <select id="jgDate" aria-label="기준일 선택"></select>
+      <span class="jgd-note" id="jgDateNote"></span>
+    </div>
+    <div class="controls">
+      <div class="pillrow"><span class="flbl">보기</span><div class="pills" id="jgPills"></div></div>
+    </div>
+    <div class="list jg-list" id="jgList"></div>
   </main>
 
   <main id="viewAnalysis" class="hidden">
@@ -835,7 +968,8 @@
   var DATA = window.KRX_DATA || null;
   var PRE = "krx.v1.";
   var state = { tab: "watch", track: "primary", filter: "전체", sort: "ratio",
-                wSrc: "전체", wSize: "전체", mode: "easy", aFrom: null, aOpen: null };
+                wSrc: "전체", wSize: "전체", mode: "easy", aFrom: null, aOpen: null,
+                jgFilter: "전체", jgDate: null };
 
   /* ── 쉬운말 / 일반 모드 ─────────────────── */
   function easy() { return state.mode !== "pro"; }
@@ -1063,11 +1197,16 @@
     document.getElementById("cntScreen").textContent = s.length;
     document.getElementById("cntLeaders").textContent = L.leaderCount || 0;
     document.getElementById("cntAnalysis").textContent = w.filter(isConf).length;
-    document.getElementById("heroDate").textContent = DATA && DATA.trading_date
-      ? DATA.trading_date.replace(/-/g, ".") + " 기준" : "데이터 없음";
+    var JG = jgData(), JGD = jgDay() || {};
+    document.getElementById("cntJongga").textContent = (JGD.stocks || []).length;
+    var hd = (state.tab === "jongga") ? (JGD.trading_date || null) : (DATA && DATA.trading_date);
+    document.getElementById("heroDate").textContent = hd ? hd.replace(/-/g, ".") + " 기준" : "데이터 없음";
 
     var st = document.getElementById("stamp");
-    if (DATA && DATA.intraday) { st.textContent = "장중 잠정"; st.className = "stamp live"; }
+    if (state.tab === "jongga") {
+      st.textContent = JGD.intraday ? "15:10 추출" : "종가 기준";
+      st.className = JGD.intraday ? "stamp live" : "stamp";
+    } else if (DATA && DATA.intraday) { st.textContent = "장중 잠정"; st.className = "stamp live"; }
     else { st.textContent = "장 마감"; st.className = "stamp"; }
 
     var bar = document.getElementById("compBar");
@@ -1084,6 +1223,26 @@
         "<span>" + pick("그대로", "보합") + " <b>" + A.flat + "</b></span>" +
         "<span>" + pick("내린 종목", "하락") + " <b>" + A.down + "</b></span>" +
         "<span>평균 <b>" + (A.mean == null ? "—" : pct(A.mean)) + "</b></span>";
+    } else if (state.tab === "jongga") {
+      var JS = JGD.summary || {};
+      var jrows = JGD.stocks || [];
+      document.getElementById("heroCount").textContent = jrows.length;
+      document.getElementById("heroLabel").textContent = pick("종가매매 후보", "Close auction");
+      var jc = { t1: 0, t5: 0, t3: 0 };
+      jrows.forEach(function (r) {
+        var v = r.tradingValue || 0;
+        if (v >= 1e11) jc.t1++; else if (v >= 5e10) jc.t5++; else jc.t3++;
+      });
+      var jtot = jrows.length || 1;
+      bar.innerHTML = [jc.t1, jc.t5, jc.t3].map(function (n) {
+        var w2 = n / jtot * 100;
+        return '<i style="width:' + (n ? Math.max(w2, 0.8) : 0).toFixed(1) + '%"></i>';
+      }).join("") || '<i style="width:100%"></i>';
+      document.getElementById("compLegend").innerHTML =
+        "<span>1,000억+ <b>" + jc.t1 + "</b></span>" +
+        "<span>500억+ <b>" + jc.t5 + "</b></span>" +
+        "<span>300억+ <b>" + jc.t3 + "</b></span>" +
+        "<span>" + pick("어제 둘 다 산 종목", "전일 양매수") + " <b>" + (JS.bothBuyPrevCount || 0) + "</b></span>";
     } else if (isLead) {
       document.getElementById("heroCount").textContent = L.leaderCount || 0;
       document.getElementById("heroLabel").textContent = pick("돈이 몰린 종목", "Market leaders");
@@ -1125,7 +1284,8 @@
         "<br>회사 크기 — 큰 회사 1조원↑ / 중간 3,000억원↑ / 작은 1,000억원↑ / 아주 작은 1,000억원 미만" +
         "<br>자동 추적 — 스크리닝에 걸린 종목 중 " + gateShort() + "만 관심 목록에 담기고 매일 기록 · 그만 보려면 채팅으로 “○○ 추적 취소”" +
         "<br>담은 기준 = 종목이 뽀힌 다음 날 시초가 · 뽀힌 날 종가는 참고용으로 나란히 보여 줍니다" +
-        "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것";
+        "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것" +
+        "<br>⏰ 종가매매 — 평일 15:10에 따로 추출 · 오른 정도 +3~15% · 거래대금 300억↑ · 고가 3% 안쪽 양봉 · 수급은 어제(전일) 것";
       return;
     }
     foot.innerHTML =
@@ -1144,7 +1304,9 @@
       "<br>회전율 = 당일 거래대금 ÷ 시가총액 · 수급 = 외국인·기관 순매수(주, 금액은 종가 환산)" +
       "<br>주도주 분석 — 거래대금 상위(당일 상승 종목) · 상승률 상위(거래대금 " +
       money(((DATA && DATA.leaders && DATA.leaders.criteria) || {}).gainersMinTradingValue || 5e9) +
-      "↑) · 업종 분류는 네이버 금융 기준";
+      "↑) · 업종 분류는 네이버 금융 기준" +
+      "<br>⏰ 종가매매 — 15:10 추출 · 등락 +3~15% · 거래대금 300억↑ · 종가 ≥ 고가×" + (0.97) +
+      " · 양봉 · 수급은 전일 기준(당일 집계 전) · watchlist와 별도 누적";
   }
 
   /* ── 주도주 분석 탭 ───────────────────────── */
@@ -1231,6 +1393,184 @@
         pick("오늘 상승률 순 · 거래대금 " + money(crit.gainersMinTradingValue || 5e9) + " 이상만 (너무 작은 종목 제외)",
           "당일 상승률 순 · 거래대금 " + money(crit.gainersMinTradingValue || 5e9) + " 이상만"),
         L.topGainers || [], "gainers");
+  }
+
+  /* ── ⏰ 종가매매 탭 ─────────────────────── */
+  var JG_FILTERS = [["전체", "전체"], ["핵심", "핵심"], ["개별주만", "개별주만"],
+                    ["t1000", "1,000억+"], ["t500", "500억+"]];
+
+  function jgData() { return (DATA && DATA.jongga) || {}; }
+  function jgHistory() {
+    var h = jgData().history;
+    return Array.isArray(h) ? h : [];
+  }
+  function jgDay() {                                    // state.jgDate 없으면 최신 추출
+    var J = jgData(), H = jgHistory();
+    if (state.jgDate) {
+      if (J.trading_date === state.jgDate) return J;
+      for (var i = 0; i < H.length; i++) {
+        if (H[i] && H[i].trading_date === state.jgDate) return H[i];
+      }
+    }
+    return J;
+  }
+  function jgAll() { return (jgDay() || {}).stocks || []; }
+  function jgMatch(r, f) {
+    if (f === "핵심") return !!r.core;
+    if (f === "개별주만") return !r.isEtf;
+    if (f === "t1000") return (r.tradingValue || 0) >= 1e11;
+    if (f === "t500") return (r.tradingValue || 0) >= 5e10;
+    return true;
+  }
+  function jgRows() {
+    var f = state.jgFilter;
+    return jgAll().filter(function (r) { return jgMatch(r, f); });
+  }
+  function jgCounts() {
+    var all = jgAll(), c = {};
+    JG_FILTERS.forEach(function (d) {
+      c[d[0]] = all.filter(function (r) { return jgMatch(r, d[0]); }).length;
+    });
+    return c;
+  }
+  function jgDow(d) {
+    if (!d) return "";
+    var p = String(d).split("-");
+    if (p.length < 3) return "";
+    var wd = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay();
+    return "일월화수목금토".charAt(wd);
+  }
+  function jgDayLbl(d) {
+    if (!d) return "—";
+    var w = jgDow(d);
+    return d.replace(/-/g, ".") + (w ? " (" + w + ")" : "");
+  }
+  function jgHighLbl() { return pick("고가에서", "고가 대비"); }
+  function jgPrevLbl() { return pick("어제", "전일"); }
+  function jgVCls(tag) { return tag === "1,000억+" ? "t1000" : (tag === "500억+" ? "t500" : ""); }
+
+  function jgItem(r, maxVal) {
+    var w = Math.min(100, (r.tradingValue || 0) / (maxVal || 1) * 100);
+    var fwd = r.foreignNetPrev, ins = r.institutionNetPrev;
+    var chips =
+      '<span class="jg-c"><i>' + jgHighLbl() + "</i><b>" + pct(r.highGapPct) + "</b></span>" +
+      '<span class="jg-c"><i>' + turnLbl() + "</i><b>" + turnTxt(r.turnoverRatio) + "</b></span>" +
+      '<span class="jg-c"><i>' + jgPrevLbl() + ' 외인</i><b class="' + dirCls(fwd) + '">' + sharesTxt(fwd) + "</b></span>" +
+      '<span class="jg-c"><i>기관</i><b class="' + dirCls(ins) + '">' + sharesTxt(ins) + "</b></span>" +
+      (r.bothBuy3d
+        ? '<span class="jg-c on"><i>3일</i><b>' + pick("둘 다 삼", "양매수") + "</b></span>"
+        : '<span class="jg-c"><i>3일</i><b>' + pick("아님", "—") + "</b></span>");
+    return '<div class="jg-item" role="button" tabindex="0" data-code="' + esc(r.code) + '" data-kind="jongga">' +
+      '<div style="min-width:0">' +
+      '<div class="jg-nm"><b>' + esc(r.name) + "</b>" +
+      (r.core ? '<span class="jg-core">' + pick("핵심", "CORE") + "</span>" : "") +
+      '<span class="jg-vtag ' + jgVCls(r.valueTag) + '">' + esc(r.valueTag || "—") + "</span>" +
+      (r.isEtf ? '<span class="jg-etf">ETF</span>' : "") + "</div>" +
+      '<div class="jg-sub">' + esc(r.market || "") + ' · <span>' + esc(r.code) + "</span> · <b>" +
+      won(r.currentPrice) + "원</b></div>" +
+      '<div class="jg-chips">' + chips + "</div></div>" +
+      '<div class="jg-r"><b class="' + dirCls(r.changeRate) + '">' + pct(r.changeRate) + "</b>" +
+      "<small>" + money(r.tradingValue) + "</small>" +
+      '<div class="bar"><i style="width:' + w.toFixed(1) + '%"></i></div></div>' +
+      "</div>";
+  }
+
+  function renderJongga() {
+    var meta = document.getElementById("jgMeta");
+    var list = document.getElementById("jgList");
+    if (!meta || !list) return;
+    var kpi = document.getElementById("jgKpi");
+    var clock = document.getElementById("jgClock");
+    var note = document.getElementById("jgNote");
+    var dateRow = document.getElementById("jgDateRow");
+    var pills = document.getElementById("jgPills");
+    var J = jgData(), D = jgDay() || {}, H = jgHistory(), S = D.summary || {};
+
+    // 기준일 고르기
+    if (dateRow) {
+      if (!H.length) {
+        dateRow.hidden = true;
+      } else {
+        dateRow.hidden = false;
+        var sel = document.getElementById("jgDate");
+        var cur = D.trading_date;
+        sel.innerHTML = H.slice().reverse().map(function (h) {
+          return '<option value="' + esc(h.trading_date) + '"' +
+            (h.trading_date === cur ? " selected" : "") + ">" +
+            jgDayLbl(h.trading_date) + " · " + ((h.stocks || []).length) + pick("건", "종목") + "</option>";
+        }).join("");
+        var dn = document.getElementById("jgDateNote");
+        if (dn) dn.textContent = "최근 " + H.length + pick("일 저장", "거래일 누적");
+      }
+    }
+
+    if (!J.available || !(D.stocks || []).length) {
+      meta.innerHTML = "";
+      if (kpi) kpi.innerHTML = "";
+      if (clock) clock.innerHTML = "";
+      if (note) note.textContent = "";
+      if (pills) pills.innerHTML = "";
+      list.innerHTML = J.available
+        ? '<div class="empty" style="border-style:dashed"><div class="k">Close auction · Empty</div><h2>' +
+          pick("이 날은 조건에 맞는 종목이 없었어요", "해당일 후보가 없습니다") + "</h2><p>" +
+          pick("기준일을 바꾸거나 필터를 풀어 보세요.", "다른 기준일을 고르거나 필터를 풀어 보세요.") + "</p></div>"
+        : '<div class="empty"><div class="k">Close auction · 15:10</div><h2>' +
+          pick("아직 종가매매 후보가 없어요", "⏰ 종가매매 데이터가 아직 없습니다") + "</h2><p>" +
+          pick("평일 15:10에 마감 직전 자리를 자동으로 골라 여기에 날짜별로 쌓아 둡니다. 관심종목 기록과는 따로 보관해요.",
+            "평일 15:10 스케줄이 돌면 등락 +3~15% · 거래대금 300억↑ · 고가 근처 양봉 종목이 이곳에 날짜별로 누적됩니다. watchlist와는 별도입니다.") + "</p></div>";
+      return;
+    }
+
+    meta.innerHTML = jgDayLbl(D.trading_date) + '<span class="dot"></span>' +
+      (D.extracted_at || "—") + " 추출" + '<span class="dot"></span>' +
+      (D.stocks || []).length + "종목" + '<span class="dot"></span>' +
+      (S.supplyDate ? pick("수급은 " + md(S.supplyDate) + " 것", "수급 기준일 " + md(S.supplyDate)) : pick("수급 자료 없음", "수급 미확인")) +
+      (D.intraday ? '<span class="dot"></span>' + pick("장중 잠정", "장중 잠정(15:10)") : "");
+
+    if (kpi) {
+      kpi.innerHTML =
+        '<div class="jg-hero"><span class="jg-lb">' + pick("핵심 후보", "핵심 후보") + "</span>" +
+        '<span class="jg-num">' + (S.coreCount || 0) + " <small>개</small></span>" +
+        '<span class="jg-sb">' + pick("어제 둘 다 삼 · 500억+", "전일 양매수 · 500억+") + "</span></div>" +
+        '<div><span class="jg-lb">' + pick("고가 근처 양봉", "고가근처 양봉") + "</span>" +
+        '<span class="jg-num">' + (S.count || 0) + " <small>개</small></span>" +
+        '<span class="jg-sb">' + pick("+3~15% · 300억 이상", "+3~15% · 300억↑") + "</span></div>" +
+        '<div><span class="jg-lb">ETF</span><span class="jg-num">' + (S.etfCount || 0) + " <small>개</small></span>" +
+        '<span class="jg-sb">' + pick("개별주 ", "개별주 ") + (S.stockCount || 0) + pick("개", "종목") + "</span></div>";
+    }
+
+    if (clock) {
+      var steps = [["15:00", pick("살 때", "진입")], ["15:10", pick("오늘 추출", "추출")],
+                   ["15:30", pick("마감", "마감")], ["09:00", pick("다음 날 팔 때", "익일 청산")]];
+      clock.innerHTML = steps.map(function (s2, i) {
+        return (i ? '<span class="jg-rail"></span>' : "") +
+          '<div class="jg-step' + (i === 1 ? " on" : "") + '"><i></i><b>' + s2[0] + "</b><span>" + s2[1] + "</span></div>";
+      }).join("");
+    }
+    if (note) {
+      note.innerHTML = pick("15:00~15:20에 사서 다음 날 시초·오전에 파는 자리 후보예요.",
+        "15:00~15:20 분할 진입 · 익일 시초~오전 청산 가정") +
+        " · " + pick("3일 내리 둘 다 산 종목 ", "3일 누적 양매수 ") + "<b>" + (S.bothBuy3dCount || 0) + "</b>" +
+        pick("개", "종목") + " · " + pick("평일 15:10에 자동으로 뽑아 둡니다", "평일 15:10 자동 추출");
+    }
+
+    if (pills) {
+      var c = jgCounts();
+      pills.innerHTML = JG_FILTERS.map(function (d) {
+        return '<button class="pill" data-jg="' + d[0] + '" aria-pressed="' + (state.jgFilter === d[0]) +
+          '">' + d[1] + "<b>" + (c[d[0]] || 0) + "</b></button>";
+      }).join("");
+    }
+
+    var rows = jgRows();
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty" style="border-style:dashed"><div class="k">Filter</div><h2>' +
+        pick("고른 조건에 맞는 종목이 없어요", "조건에 맞는 후보가 없습니다") + "</h2><p>" +
+        pick("다른 조건으로 바꿔 보세요.", "필터를 풀어 보세요.") + "</p></div>";
+      return;
+    }
+    var maxVal = rows.reduce(function (m, r) { return Math.max(m, r.tradingValue || 0); }, 1);
+    list.innerHTML = rows.map(function (r) { return jgItem(r, maxVal); }).join("");
   }
 
   /* ── 성과 분석 탭 ────────────────────────── */
@@ -1849,6 +2189,7 @@
     if (kind === "watch") item = ((DATA && DATA.watchlist) || []).filter(function (x) { return x.code === code; })[0];
     else if (kind === "pre") item = trackRows("pre").filter(function (x) { return x.code === code; })[0];
     else if (kind === "leader") item = leaderAll().filter(function (x) { return x.code === code; })[0];
+    else if (kind === "jongga") item = jgAll().filter(function (x) { return x.code === code; })[0];
     else item = ((DATA && DATA.screening) || []).filter(function (x) { return x.code === code; })[0];
     if (!item) return;
     lsSet("selected", code);
@@ -1959,6 +2300,47 @@
             (item.sectorName ? " · 업종 " + esc(item.sectorName) : "") +
             " — 업종 분류는 네이버 금융 기준입니다.") +
         "</div>";
+    } else if (kind === "jongga") {
+      var JD = jgDay() || {};
+      if (item.closePrice == null) item.closePrice = item.currentPrice;   // bigRow 는 closePrice 를 쓴다
+      var highTxt = (item.highPrice != null) ? pct(item.highGapPct) + " (" + won(item.highPrice) + "원)" : pct(item.highGapPct);
+      html =
+        head(item, (item.market || "") + " · " + item.code + " · " +
+          (item.isEtf ? "ETF" : pick("개별주", "개별 종목")) + " · " +
+          (JD.trading_date || "") + " " + pick("종가매매 후보", "종가매매 후보")) +
+        bigRow(item, item.changeRate, { size: false }) +
+        '<div class="kv kv-one">' +
+        kv("고가 대비", highTxt) +
+        kv("거래대금 구간", esc(item.valueTag || "—")) +
+        kv("회전율", turnTxt(item.turnoverRatio)) +
+        kv("거래대금", money(item.tradingValue) + "원") +
+        (item.openPrice != null ? kv("시가", won(item.openPrice) + "원") : "") +
+        (item.lowPrice != null ? kv("저가", won(item.lowPrice) + "원") : "") +
+        kv("수급 기준일", item.supplyDate ? md(item.supplyDate) + " (전일)" : "—") +
+        kv("전일 양매수", item.bothBuyPrev ? pick("예 — 둘 다 삼", "양매수") : pick("아니오", "아님")) +
+        kv("전일 외국인", netTxt(item.foreignNetPrev, item.foreignAmountPrev)) +
+        kv("전일 기관", netTxt(item.institutionNetPrev, item.institutionAmountPrev)) +
+        kv("3일 누적", item.bothBuy3d
+          ? pick("예", "양매수") + (item.foreignSum3d != null
+            ? ' <span style="color:var(--muted);font-size:10px">(' + sharesTxt(item.foreignSum3d) + " / " + sharesTxt(item.institutionSum3d) + ")" : "")
+          : pick("아님", "아님")) +
+        "</div>" +
+        '<div class="review-box"><b>' + pick("왜 뽑혔나", "추출 사유") + "</b>" +
+        pick(
+          "오늘 " + pct(item.changeRate) + " 오르면서 고가 " + (item.highPrice != null ? won(item.highPrice) + "원" : "") +
+            "에서 " + Math.abs(item.highGapPct || 0).toFixed(2) + "% 부족한 " + won(item.currentPrice) +
+            "원에 윗꼬리 없이 끝났어요. 거래대금은 " + money(item.tradingValue) + "원(" + esc(item.valueTag || "-") + " 구간), 회전율 " +
+            turnTxt(item.turnoverRatio) + ". " +
+            (item.bothBuyPrev ? "어제는 외국인·기관이 둘 다 샀어요." : "어제는 외국인·기관이 한쪽만 샀거나 팔았어요."),
+          "등락 " + pct(item.changeRate) + " · 종가 " + won(item.currentPrice) + "원(고가 " +
+            (item.highPrice != null ? won(item.highPrice) : "-") + "원 대비 " + pct(item.highGapPct) + ") · 양봉" +
+            " · 거래대금 " + money(item.tradingValue) + "원 · 회전율 " + turnTxt(item.turnoverRatio) +
+            " · 전일 수급 " + (item.supplySummary || "—") + (item.bothBuyPrev ? " (양매수)" : "")) +
+        "</div>" +
+        '<div class="review-box" style="border-left-color:var(--line)"><b>' + pick("이 자리, 이렇게 봐요", "전략 가정") + "</b>" +
+        pick("오늘 15:00~15:20 사이에 사서, 다음 날 시초나 오전에 파는 자리를 노리는 후보예요. 다음 날 아침에 어떻게 열리는지가 핵심이라, 실제 수익은 시초가·오전 가격으로 따로 확인해야 해요.",
+          "15:00~15:20 진입 → 익일 시초~오전 청산 가정. 실제 성과는 익일 시초가·오전 가격으로 따로 검증해야 합니다(이 탭은 후보 추출까지).") +
+        "</div>";
     } else {
       html =
         head(item, item.market + " · " + item.code + " · " + (DATA.trading_date || "")) +
@@ -2059,7 +2441,16 @@
     "거래량(20일 대비)": ["평소보다 몇 배", "오늘 거래량 ÷ 20일 평균"],
     "업종": ["무슨 일 하는 회사", "네이버 금융 업종 분류"],
     "추적 상태": ["지금도 지켜보는 중인지", "관심 목록에 남아 있는지"],
-    "자동 편입": ["자동으로 담길 기준을 넘었나", "회전율 1.5%↑ 또는 거래대금 50억↑ + 외인·기관 1곳 이상 순매수"]
+    "자동 편입": ["자동으로 담길 기준을 넘었나", "회전율 1.5%↑ 또는 거래대금 50억↑ + 외인·기관 1곳 이상 순매수"],
+    "고가 대비": ["고가에서 얼마나 아래", "종가 ÷ 오늘 고가"],
+    "거래대금 구간": ["오간 돈 크기", "300억/500억/1,000억"],
+    "시가": ["시작 가격", "오늘 첫 거래 가격"],
+    "저가": ["오늘 최저가", "오늘 가장 싸게 거래된 가격"],
+    "수급 기준일": ["수급은 언제 것", "15:10엔 전일 값"],
+    "전일 양매수": ["어제 둘 다 샀나", "외국인·기관 동반 순매수"],
+    "전일 외국인": ["어제 외국인이 산 것 − 판 것", "주식수"],
+    "전일 기관": ["어제 기관이 산 것 − 판 것", "주식수"],
+    "3일 누적": ["3일 동안 누가 샀나", "전일 포함 3거래일"]
   };
   function trackTxt(on) { return on ? pick("지켜보는 중", "추적 중") : pick("지켜보지 않음", "미추적"); }
   function gateVerdict(item) {                        // 스크리닝 행 → 자동 편입 게이트 판정
@@ -2104,7 +2495,7 @@
   function setTab(tab) {
     state.tab = tab;
     try { sessionStorage.setItem(PRE + "tab", tab); } catch (e) {}
-    ["watch", "screen", "leaders", "analysis"].forEach(function (t) {
+    ["watch", "screen", "leaders", "analysis", "jongga"].forEach(function (t) {
       var nm = t.charAt(0).toUpperCase() + t.slice(1);
       var v = document.getElementById("view" + nm);
       if (v) v.classList.toggle("hidden", tab !== t);
@@ -2119,6 +2510,7 @@
     renderHeader();
     renderLeaders();
     renderAnalysis();
+    renderJongga();
     window.scrollTo(0, 0);
   }
 
@@ -2148,11 +2540,20 @@
     if (e.target.closest("#closeSheet") || e.target.id === "backdrop") closeSheet();
     var tabBtn = e.target.closest("[data-tab]");
     if (tabBtn) setTab(tabBtn.getAttribute("data-tab"));
-    var tb = e.target.closest("[data-track]");
-    if (tb) {
+    var tb = e.target.closest("[data-track]");    if (tb) {
       state.track = tb.getAttribute("data-track");
       try { sessionStorage.setItem(PRE + "track", state.track); } catch (err) {}
       renderHeader(); renderTracks(); renderPills(); renderScreen();
+      return;
+    }
+    var jg = e.target.closest("[data-jg]");
+    if (jg) {
+      state.jgFilter = jg.getAttribute("data-jg");
+      renderJongga();
+      var jgRoot = document.getElementById("jgPills");
+      if (jgRoot) Array.prototype.forEach.call(jgRoot.querySelectorAll("[data-jg]"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-jg") === state.jgFilter ? "true" : "false");
+      });
       return;
     }
     var p = e.target.closest("[data-filter]");
@@ -2227,7 +2628,15 @@
     '<li><span class="src manual">직접 등록</span><span>내가 직접 담은 종목</span></li>' +
     '<li><span class="src screen3x">평소 3배</span><span>거래량이 평소의 3배 넘어서 담김</span></li>' +
     '<li><span class="src preBreakout">급등 전 신호</span><span>급등 전 매집 신호로 담김</span></li></ul>' +
-    '<p class="gfoot">그만 볼 종목은 상세 화면의 <b>이 종목 그만 지켜보기</b>를 누르거나 채팅으로 “○○ 추적 취소”라고 말해 주세요.</p></div>';
+    '<p class="gfoot">그만 볼 종목은 상세 화면의 <b>이 종목 그만 지켜보기</b>를 누르거나 채팅으로 “○○ 추적 취소”라고 말해 주세요.</p></div>' +
+    '<div class="gsec"><h4><span class="gk">Close-auction</span>⏰ 종가매매 (15:10 추출)</h4>' +
+    '<span class="gform">오른 정도 +3~+15% · 거래대금 300억↑ · 고가 근처 양봉</span>' +
+    '<p>장 마감 직전에 사서 다음 날 아침에 파는 자리를 노리는 종목을, 평일 <b>15:10</b>에 자동으로 골라 두는 화면이에요. 오늘 너무 많이 오른 종목(15% 초과)은 빼고, 고가에서 3% 안쪽까지 붙어서 윗꼬리 없이 끝난 종목만 담아요.</p>' +
+    '<ul class="glist">' +
+    '<li><span class="sup buy">전일 양매수</span><span>어제 외국인·기관이 둘 다 샀어요 (15:10에는 오늘 수급이 아직 안 나와서 어제 것을 봐요)</span></li>' +
+    '<li><span class="sup mix">3일 누적</span><span>어제까지 3일 동안도 외국인·기관이 모두 순매수</span></li></ul>' +
+    '<p class="gfoot">고가 대비 = 지금 값이 오늘 고가에서 얼마나 아래인지 · 회전율 = 오늘 오간 돈 ÷ 회사 몸값. 관심종목 흐름과는 따로 쌓여요.</p></div>' +
+    '';
 
   function renderGuide() {
     if (guideProHTML == null) guideProHTML = guideBody.innerHTML;
@@ -2249,6 +2658,7 @@
     setText("tabScreenLbl", pick("오늘 뽑힌 종목", "오늘의 스크리닝"));
     setText("tabLeadersLbl", pick("돈이 몰린 종목", "주도주 분석"));
     setText("tabAnalysisLbl", pick("성과 돌아보기", "성과 분석"));
+    setText("tabJonggaLbl", "⏰ 종가매매");
     setText("reviewPromptLink", pick("실적·뉴스 검토 요청", "실적·이슈 검토 요청"));
     setText("cancelTrackPromptLink", pick("이 종목 그만 지켜보기", "추적 취소 요청"));
     renderGuide();
@@ -2260,6 +2670,7 @@
     renderScreen();
     renderLeaders();
     renderAnalysis();
+    renderJongga();
   }
   function setMode(next) {
     state.mode = next === "pro" ? "pro" : "easy";
@@ -2291,12 +2702,19 @@
   } catch (e) {}
   var anaInput = document.getElementById("anaFrom");
   if (anaInput) anaInput.addEventListener("change", function () { setAnaFrom(anaInput.value); });
+  var jgSel = document.getElementById("jgDate");
+  if (jgSel) jgSel.addEventListener("change", function () {
+    state.jgDate = jgSel.value || null;
+    renderJongga();
+    renderHeader();
+  });
   applyMode();
   try {
     var saved = sessionStorage.getItem(PRE + "tab");
     if (saved === "screen") setTab("screen");
     else if (saved === "leaders") setTab("leaders");
     else if (saved === "analysis") setTab("analysis");
+    else if (saved === "jongga") setTab("jongga");
   } catch (e) {}
 })();
 </script>
