@@ -700,6 +700,36 @@
   .jg-kpi .jg-hero{border-color:var(--bell);background:var(--bell-soft)}
   .jg-kpi .jg-hero .jg-num{color:var(--bell)}
   .jg-kpi .jg-hero .jg-lb{color:var(--bell)}
+  /* 익일 성과 요약 카드 */
+  .jg-nd{margin:6px 0 4px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 11px 9px;min-width:0}
+  .jg-nd-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .jg-nd-hd h3{margin:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink);min-width:0}
+  .jg-nd-hd h3 small{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);margin-left:5px}
+  .jg-badge{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:2px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;flex:0 0 auto}
+  .jg-badge.intra{border-color:var(--bell);color:var(--bell);background:var(--bell-soft)}
+  .jg-badge.final{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .jg-nd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .jg-nd-cell{min-width:0;border:1px solid var(--line-soft);border-radius:3px;padding:6px 7px 5px;background:var(--surface)}
+  .jg-nd-cell .l{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  .jg-nd-cell .v{display:block;font-family:var(--mono);font-size:19px;font-weight:600;line-height:1.15;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .jg-nd-cell .s{display:block;font-family:var(--mono);font-size:8.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.005em}
+  .jg-nd-foot{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:7px;font-family:var(--mono);font-size:8.5px;line-height:1.45;color:var(--muted)}
+  .jg-nd-foot span{min-width:0}
+  .jg-nd-foot b{font-family:var(--mono);color:var(--ink-2);font-weight:600}
+  /* 종목 카드의 익일 성과 한 줄 */
+  .jg-ndrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+  .jg-ndrow .tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .jg-ndc{display:inline-flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:9.5px;border:1px solid var(--line-soft);background:var(--surface-2);border-radius:2px;padding:1px 5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .jg-ndc i{font-style:normal;font-family:var(--sans);font-size:8.5px;font-weight:700;color:var(--muted)}
+  .jg-ndc b{font-weight:600}
+  .jg-ndc.hit{border-color:var(--bell);background:var(--bell-soft)}
+  .jg-ndc.hit i{color:var(--bell)}
+  .jg-ndc.hit em{font-style:normal;font-family:var(--sans);font-size:8px;font-weight:800;color:var(--bell);letter-spacing:-.01em}
+  /* 상세 시트의 익일 성과 박스 */
+  .jg-ndt .jg-nd-cell{background:var(--surface)}
+  .jg-ndt .jg-ndt-foot{margin-top:6px;font-family:var(--mono);font-size:8.5px;color:var(--muted);line-height:1.5}
+  .jg-ndt .jg-ndt-foot b{display:inline;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:0}
+  .jg-ndt .jg-badge{margin-left:4px;vertical-align:1px}
   /* 마감 벨 타임라인 */
   .jg-clock{display:flex;align-items:flex-start;padding:9px 2px 0;overflow-x:auto;scrollbar-width:none}
   .jg-clock::-webkit-scrollbar{display:none}
@@ -878,6 +908,7 @@
           <li><span class="sup none">미확인</span><span>수급 자료가 아직 없는 종목</span></li>
         </ul>
         <span class="gsym">고가 대비 = 종가 ÷ 당일 고가 − 1 · 회전율 = 거래대금 ÷ 시가총액 × 100</span>
+        <p><b>익일 성과</b>는 그날 후보의 <b>다음 거래일</b> 시초가·고가·종가(장중에는 현재가)를 그날 확정 종가 기준으로 잰 값입니다. 고가 수익률이 +2% 이상이면 <b>+2% 도달</b> 배지가 붙고, 장중 값에는 <b>장중</b> 배지가 붙으며, 다음 실행 때 일봉 마감치로 <b>확정</b>됩니다. 표시된 수익률은 <b>거래비용 0.23%</b>(수수료 0.015%×2 + 증권거래세 0.20%)를 빼기 전 수치입니다.</p>
         <p class="gfoot">관심종목 흐름(watchlist)과는 완전히 별도입니다. 이 화면 종목은 자동 추적 목록에 편입되지 않고, 매일 추출 결과만 날짜별로 쌓입니다.</p>
       </div>
     </div>
@@ -918,6 +949,7 @@
   <main id="viewJongga" class="hidden">
     <div class="meta-line" id="jgMeta"></div>
     <div class="jg-kpi" id="jgKpi"></div>
+    <div class="jg-nd" id="jgNext" hidden></div>
     <div class="jg-clock" id="jgClock"></div>
     <p class="jg-note" id="jgNote"></p>
     <div class="jg-daterow" id="jgDateRow" hidden>
@@ -1285,7 +1317,8 @@
         "<br>자동 추적 — 스크리닝에 걸린 종목 중 " + gateShort() + "만 관심 목록에 담기고 매일 기록 · 그만 보려면 채팅으로 “○○ 추적 취소”" +
         "<br>담은 기준 = 종목이 뽀힌 다음 날 시초가 · 뽀힌 날 종가는 참고용으로 나란히 보여 줍니다" +
         "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것" +
-        "<br>⏰ 종가매매 — 평일 15:10에 따로 추출 · 오른 정도 +3~15% · 거래대금 300억↑ · 고가 3% 안쪽 양봉 · 수급은 어제(전일) 것";
+        "<br>⏰ 종가매매 — 평일 15:10에 따로 추출 · 오른 정도 +3~15% · 거래대금 300억↑ · 고가 3% 안쪽 양봉 · 수급은 어제(전일) 것" +
+        "<br>다음 날 성과 — 기준은 뽑힌 날 확정 종가 · 다음 날 시초가 / 고가(+2% 닿았나) / 종가(장중엔 지금) · 거래비용 0.23% 빼기 전";
       return;
     }
     foot.innerHTML =
@@ -1306,7 +1339,8 @@
       money(((DATA && DATA.leaders && DATA.leaders.criteria) || {}).gainersMinTradingValue || 5e9) +
       "↑) · 업종 분류는 네이버 금융 기준" +
       "<br>⏰ 종가매매 — 15:10 추출 · 등락 +3~15% · 거래대금 300억↑ · 종가 ≥ 고가×" + (0.97) +
-      " · 양봉 · 수급은 전일 기준(당일 집계 전) · watchlist와 별도 누적";
+      " · 양봉 · 수급은 전일 기준(당일 집계 전) · watchlist와 별도 누적" +
+      "<br>익일 성과 — 기준 = 해당일 확정 종가 · 익일 시초가 / 고가(+2% 도달) / 종가(장중 현재가) · 거래비용 0.23% 별도(차감 전)";
   }
 
   /* ── 주도주 분석 탭 ───────────────────────── */
@@ -1448,6 +1482,66 @@
   function jgHighLbl() { return pick("고가에서", "고가 대비"); }
   function jgPrevLbl() { return pick("어제", "전일"); }
   function jgVCls(tag) { return tag === "1,000억+" ? "t1000" : (tag === "500억+" ? "t500" : ""); }
+  function jgPctRate(v) { return (v == null || isNaN(v)) ? "—" : Number(v).toFixed(1) + "%"; }
+
+  function jgNextDayRow(r) {
+    var nd = r.nextDay;
+    if (!nd || nd.openReturnPct == null) return "";
+    var curLbl = nd.isIntraday ? pick("지금", "현재") : "종가";
+    return '<div class="jg-ndrow"><span class="tag">' + pick("다음 날", "익일") + " " + md(nd.date) + "</span>" +
+      '<span class="jg-ndc"><i>시초</i><b class="' + dirCls(nd.openReturnPct) + '">' + pct(nd.openReturnPct) + "</b></span>" +
+      '<span class="jg-ndc' + (nd.hit2Pct ? " hit" : "") + '"><i>고가</i><b class="' + dirCls(nd.highReturnPct) + '">' + pct(nd.highReturnPct) + "</b>" +
+      (nd.hit2Pct ? "<em>+2% 도달</em>" : "") + "</span>" +
+      '<span class="jg-ndc"><i>' + curLbl + '</i><b class="' + dirCls(nd.closeReturnPct) + '">' + pct(nd.closeReturnPct) + "</b></span>" +
+      "</div>";
+  }
+
+  function jgNextDayCard(ND) {
+    var NS = (ND && ND.summary) || {};
+    if (!ND || !ND.date || !NS.count) return "";
+    var badge = ND.isIntraday
+      ? '<span class="jg-badge intra">' + pick("장중 " + (ND.asOf || ""), "장중" + (ND.asOf ? " · " + ND.asOf : "")) + "</span>"
+      : '<span class="jg-badge final">' + pick("장 마감 확정", "확정") + "</span>";
+    var curAvgLbl = ND.isIntraday ? pick("지금 가격 평균", "현재가 평균") : pick("종가 평균", "종가 평균");
+    var coreTxt = "";
+    if (NS.coreCount) {
+      coreTxt = "<span>핵심 " + NS.coreCount + pick("개 — ", "종목 — ") +
+        "시초 <b class=\"" + dirCls(NS.coreOpenAvgPct) + "\">" + pct(NS.coreOpenAvgPct) + "</b> · " +
+        (ND.isIntraday ? "현재" : "종가") + " <b class=\"" + dirCls(NS.coreCloseAvgPct) + "\">" + pct(NS.coreCloseAvgPct) + "</b> · " +
+        "+2% 도달 <b>" + (NS.coreHit2Count || 0) + "/" + NS.coreCount + "</b></span>";
+    }
+    return '<div class="jg-nd-hd"><h3>' + pick("다음 날 성과", "익일 성과") +
+      " <small>" + esc(jgDayLbl(ND.date)) + "</small></h3>" + badge + "</div>" +
+      '<div class="jg-nd-grid">' +
+      '<div class="jg-nd-cell"><span class="l">' + pick("아침 시초가 평균", "시초가 평균") + '</span><span class="v ' + dirCls(NS.openAvgPct) + '">' + pct(NS.openAvgPct) + "</span>" +
+      '<span class="s">' + pick("오른 비율 ", "승률 ") + jgPctRate(NS.openWinRate) + " · " + (NS.openWinCount || 0) + "/" + NS.count + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("고가 +2% 닿은 비율", "고가 +2% 도달률") + '</span><span class="v">' + jgPctRate(NS.hit2Rate) + "</span>" +
+      '<span class="s">' + (NS.hit2Count || 0) + "/" + NS.count + " · " + pick("평균 ", "고가 평균 ") + pct(NS.highAvgPct) + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + curAvgLbl + '</span><span class="v ' + dirCls(NS.closeAvgPct) + '">' + pct(NS.closeAvgPct) + "</span>" +
+      '<span class="s">' + pick("오른 비율 ", "승률 ") + jgPctRate(NS.closeWinRate) + " · " + (NS.closeWinCount || 0) + "/" + NS.count + "</span></div>" +
+      "</div>" +
+      '<div class="jg-nd-foot">' + coreTxt +
+      "<span>기준 <b>" + (ND.entryBasis === "extract_price" ? pick("뽑힌 날 가격", "추출가") : pick("확정 종가", "확정 종가")) + "</b>" +
+      " · 거래비용 <b>" + (ND.tradingCostPct != null ? ND.tradingCostPct : 0.23) + "%</b> " + pick("따로(빼기 전)", "별도(차감 전)") + "</span></div>";
+  }
+
+  function jgNextDayBox(item) {
+    var nd = item.nextDay;
+    if (!nd || nd.openReturnPct == null) return "";
+    var state2 = nd.isIntraday
+      ? '<span class="jg-badge intra">' + pick("장중", "장중 · 현재가") + "</span>"
+      : '<span class="jg-badge final">' + pick("확정", "확정 · 종가") + "</span>";
+    var curLbl = nd.isIntraday ? pick("지금", "현재가") : "종가";
+    var hitTxt = nd.hit2Pct ? "+2% 도달" : pick("+2% 안 닿음", "미도달");
+    return '<div class="review-box jg-ndt"><b>' + pick("다음 날 성과", "익일 성과") + " · " + esc(jgDayLbl(nd.date)) + state2 + "</b>" +
+      '<div class="jg-nd-grid">' +
+      '<div class="jg-nd-cell"><span class="l">' + pick("아침 시초가", "익일 시초가") + '</span><span class="v ' + dirCls(nd.openReturnPct) + '">' + pct(nd.openReturnPct) + '</span><span class="s">' + won(nd.open) + "원</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("고가 (+2% 닿음)", "익일 고가") + '</span><span class="v ' + dirCls(nd.highReturnPct) + '">' + pct(nd.highReturnPct) + '</span><span class="s">' + won(nd.high) + "원 · " + hitTxt + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + curLbl + '</span><span class="v ' + dirCls(nd.closeReturnPct) + '">' + pct(nd.closeReturnPct) + '</span><span class="s">' + won(nd.close) + "원</span></div>" +
+      "</div>" +
+      '<div class="jg-ndt-foot">진입 기준가 <b>' + won(nd.entryPrice) + "원</b>" + (nd.entryBasis === "confirmed_close" ? " (확정 종가)" : " (추출가)") +
+      " · 거래비용 0.23% 차감 전" + (nd.asOf ? " · " + esc(nd.asOf) + " 기준" : "") + "</div></div>";
+  }
 
   function jgItem(r, maxVal) {
     var w = Math.min(100, (r.tradingValue || 0) / (maxVal || 1) * 100);
@@ -1468,7 +1562,7 @@
       (r.isEtf ? '<span class="jg-etf">ETF</span>' : "") + "</div>" +
       '<div class="jg-sub">' + esc(r.market || "") + ' · <span>' + esc(r.code) + "</span> · <b>" +
       won(r.currentPrice) + "원</b></div>" +
-      '<div class="jg-chips">' + chips + "</div></div>" +
+      '<div class="jg-chips">' + chips + "</div>" + jgNextDayRow(r) + "</div>" +
       '<div class="jg-r"><b class="' + dirCls(r.changeRate) + '">' + pct(r.changeRate) + "</b>" +
       "<small>" + money(r.tradingValue) + "</small>" +
       '<div class="bar"><i style="width:' + w.toFixed(1) + '%"></i></div></div>' +
@@ -1484,6 +1578,7 @@
     var note = document.getElementById("jgNote");
     var dateRow = document.getElementById("jgDateRow");
     var pills = document.getElementById("jgPills");
+    var nbox = document.getElementById("jgNext");
     var J = jgData(), D = jgDay() || {}, H = jgHistory(), S = D.summary || {};
 
     // 기준일 고르기
@@ -1510,6 +1605,7 @@
       if (clock) clock.innerHTML = "";
       if (note) note.textContent = "";
       if (pills) pills.innerHTML = "";
+      if (nbox) { nbox.hidden = true; nbox.innerHTML = ""; }
       list.innerHTML = J.available
         ? '<div class="empty" style="border-style:dashed"><div class="k">Close auction · Empty</div><h2>' +
           pick("이 날은 조건에 맞는 종목이 없었어요", "해당일 후보가 없습니다") + "</h2><p>" +
@@ -1537,6 +1633,12 @@
         '<span class="jg-sb">' + pick("+3~15% · 300억 이상", "+3~15% · 300억↑") + "</span></div>" +
         '<div><span class="jg-lb">ETF</span><span class="jg-num">' + (S.etfCount || 0) + " <small>개</small></span>" +
         '<span class="jg-sb">' + pick("개별주 ", "개별주 ") + (S.stockCount || 0) + pick("개", "종목") + "</span></div>";
+    }
+
+    if (nbox) {
+      var ndHtml = jgNextDayCard(D.nextDay);
+      nbox.hidden = !ndHtml;
+      nbox.innerHTML = ndHtml;
     }
 
     if (clock) {
@@ -2325,6 +2427,7 @@
             ? ' <span style="color:var(--muted);font-size:10px">(' + sharesTxt(item.foreignSum3d) + " / " + sharesTxt(item.institutionSum3d) + ")" : "")
           : pick("아님", "아님")) +
         "</div>" +
+        jgNextDayBox(item) +
         '<div class="review-box"><b>' + pick("왜 뽑혔나", "추출 사유") + "</b>" +
         pick(
           "오늘 " + pct(item.changeRate) + " 오르면서 고가 " + (item.highPrice != null ? won(item.highPrice) + "원" : "") +
@@ -2338,8 +2441,8 @@
             " · 전일 수급 " + (item.supplySummary || "—") + (item.bothBuyPrev ? " (양매수)" : "")) +
         "</div>" +
         '<div class="review-box" style="border-left-color:var(--line)"><b>' + pick("이 자리, 이렇게 봐요", "전략 가정") + "</b>" +
-        pick("오늘 15:00~15:20 사이에 사서, 다음 날 시초나 오전에 파는 자리를 노리는 후보예요. 다음 날 아침에 어떻게 열리는지가 핵심이라, 실제 수익은 시초가·오전 가격으로 따로 확인해야 해요.",
-          "15:00~15:20 진입 → 익일 시초~오전 청산 가정. 실제 성과는 익일 시초가·오전 가격으로 따로 검증해야 합니다(이 탭은 후보 추출까지).") +
+        pick("오늘 15:00~15:20 사이에 사서, 다음 날 시초나 오전에 파는 자리를 노리는 후보예요. 다음 날 아침에 어떻게 열리는지가 핵심이라, 다음 날 시초가·고가·종가 성과를 날짜별로 쌓아 보여 줘요.",
+          "15:00~15:20 진입 → 익일 시초~오전 청산 가정. 익일 성과(시초가·고가 +2% 도달·종가/현재가)는 해당일 확정 종가 기준으로 추적합니다. 거래비용 0.23%는 별도(차감 전)입니다.") +
         "</div>";
     } else {
       html =
