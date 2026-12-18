@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-19 06:06",
+  "generated_kst": "2026-12-19 07:08",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -14,14 +14,14 @@
       "title": "ICT 세션·매크로 통계",
       "desc": "골드·나스닥100 세션 통계, 킬존 매크로, 세션 차트",
       "path": "apps/ict-tracker/",
-      "updated": "2026-12-18 07:02"
+      "updated": "2026-12-19 07:06"
     },
     {
       "dir": "ict-compass",
       "title": "ICT 시나리오 가이드",
       "desc": "차트 옆 창 — 요일·아시아폭·런던스윕 조건별 과거 승률과 시나리오",
       "path": "apps/ict-compass/",
-      "updated": "2026-12-18 07:04"
+      "updated": "2026-12-19 07:08"
     },
     {
       "dir": "us-dividends",
