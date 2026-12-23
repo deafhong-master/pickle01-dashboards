@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="웹캠·폰 카메라와 MediaPipe Hands로 한글 지문자(자음·모음)를 연습하는 1차 버전 카메라 연습기">
+<title>🤟 한글 지문자 카메라 연습기 v1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🤟</text></svg>">
+<style>
+  :root{
+    --bg:#F5F3EE; --bg2:#EDE9E0; --card:#FFFDF9; --ink:#14171C; --ink2:#414750; --muted:#7C7768;
+    --line:#DED7C7; --line2:#EBE6DA;
+    --accent:#0B5F4A; --accent-soft:#DFEDE6;
+    --good:#137A45; --good-soft:#DFF3E7;
+    --bad:#B3312A; --bad-soft:#F8E1DE;
+    --amber:#9A6108; --amber-soft:#F4E8CC;
+    --chip:#EFEADF;
+    --sans:-apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --shadow:0 1px 0 rgba(20,23,28,.04), 0 16px 36px -28px rgba(20,23,28,.5);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1117; --bg2:#11161D; --card:#161B22; --ink:#F2EFE7; --ink2:#BEC5D0; --muted:#8B93A0;
+      --line:#2A323D; --line2:#20272F;
+      --accent:#5FD3AE; --accent-soft:#123027;
+      --good:#5BD68F; --good-soft:#12301F;
+      --bad:#FF8078; --bad-soft:#3A1A19;
+      --amber:#E7B55C; --amber-soft:#33270F;
+      --chip:#1E2530;
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 20px 44px -30px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(1100px 480px at 10% -10%, color-mix(in oklab, var(--accent-soft) 70%, transparent), transparent 70%),
+      radial-gradient(800px 420px at 95% -6%, color-mix(in oklab, var(--amber-soft) 60%, transparent), transparent 72%),
+      var(--bg);
+    color:var(--ink); font-family:var(--sans); line-height:1.5; -webkit-font-smoothing:antialiased;
+    min-height:100vh; overflow-x:hidden;
+  }
+  button{font:inherit; color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:14px 12px 28px}
+  @media (min-width:700px){ .wrap{padding:22px 22px 36px} }
+
+  /* 헤더 */
+  .top{margin-bottom:12px}
+  .brand{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .logo{font-size:28px; line-height:1}
+  h1{margin:0; font-size:clamp(20px, 4.6vw, 30px); letter-spacing:-.02em; line-height:1.2}
+  .ver{font-family:var(--mono); font-size:11.5px; border:1px solid var(--line); background:var(--card); color:var(--ink2); border-radius:999px; padding:3px 9px; white-space:nowrap}
+  .disc{margin:8px 0 0; font-size:13px; color:var(--ink2); background:color-mix(in oklab, var(--amber-soft) 75%, var(--card)); border:1px solid color-mix(in oklab, var(--amber) 35%, var(--line)); border-radius:12px; padding:8px 11px}
+  .disc b{color:var(--ink)}
+
+  /* 탭 */
+  .tabs{display:flex; flex-wrap:wrap; gap:6px; padding:2px 2px 8px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 13px; font-size:13.5px; font-weight:600; color:var(--ink2); cursor:pointer; white-space:nowrap}
+  .tabs button.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .tabs button.on{color:#06231C} }
+  .tabs button:focus-visible, .btn:focus-visible, .lbtn:focus-visible, .seg button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+  /* 레이아웃 */
+  .grid{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+  @media (min-width:980px){ .grid{grid-template-columns:minmax(0, 1.02fr) minmax(0, 1fr); align-items:start} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px; box-shadow:var(--shadow); min-width:0}
+  @media (min-width:700px){ .card{padding:14px} }
+  .tiny{font-size:11.5px; color:var(--muted); line-height:1.55; margin:6px 0 0}
+  .h2{font-size:14.5px; margin:14px 0 8px; color:var(--ink)}
+  .h2:first-child{margin-top:0}
+
+  /* 카메라 카드 */
+  .video-wrap{position:relative; width:100%; aspect-ratio:4/3; background:#0e1217; border-radius:12px; overflow:hidden; border:2px solid var(--line2); transition:box-shadow .15s}
+  .video-wrap video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none}
+  .video-wrap canvas{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none}
+  .video-wrap.on canvas{display:block}
+  .cam-off{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; padding:14px; background:#0e1217; color:#E8E4DA; overflow-y:auto}
+  .cam-off[hidden]{display:none}
+  .cam-off-ico{font-size:34px; line-height:1}
+  .cam-off p{margin:0; font-size:13.5px; max-width:34ch}
+  .cam-off .tiny{color:#9AA3AE; margin:0}
+  .cam-off.err .cam-off-ico, .cam-off.err .tiny{display:none}
+  .cam-off.err p{max-width:30ch; font-size:14px}
+  .cam-badge{position:absolute; left:10px; top:10px; display:flex; align-items:center; gap:8px; background:rgba(12,16,20,.78); color:#fff; border-radius:12px; padding:6px 10px 6px 8px; backdrop-filter:blur(4px); border:1.5px solid rgba(255,255,255,.15); pointer-events:none; max-width:calc(100% - 20px)}
+  .cam-badge .cb-letter{font-size:30px; font-weight:800; line-height:1; min-width:34px; text-align:center}
+  .cam-badge .cb-sub{font-size:11.5px; opacity:.88; line-height:1.3}
+  .cam-badge.ok{border-color:#4CD58C; box-shadow:0 0 0 2px rgba(76,213,140,.25)}
+  .cam-badge.ok .cb-letter{color:#7CF0B0}
+  .cam-badge.low{border-color:#E7B55C}
+  .cam-badge.low .cb-letter{color:#F1CB84}
+  .hold-bar{position:absolute; left:0; right:0; bottom:0; height:6px; background:rgba(255,255,255,.12)}
+  .hold-bar i{display:block; height:100%; width:0%; background:#4CD58C; transition:width .05s linear}
+  .hold-bar.bad i{background:#FF7A70}
+  .toast{position:absolute; left:50%; bottom:16px; transform:translate(-50%, 8px); background:rgba(12,16,20,.88); color:#fff; font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px; opacity:0; transition:opacity .18s, transform .18s; pointer-events:none; max-width:calc(100% - 24px); text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+  .toast.good{background:var(--good); color:#fff}
+  .toast.bad{background:var(--bad); color:#fff}
+
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(19,122,69,.55)}100%{box-shadow:0 0 0 12px rgba(19,122,69,0)}}
+  .video-wrap.f-good{border-color:var(--good); animation:pulse .55s ease-out}
+  .video-wrap.f-bad{border-color:var(--bad); animation:shake .38s}
+
+  .cam-bar{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .btn{border:1px solid var(--line); background:var(--card); border-radius:10px; padding:8px 11px; font-size:13.5px; font-weight:600; cursor:pointer; color:var(--ink); white-space:nowrap; min-height:38px}
+  .btn:hover{background:var(--bg2)}
+  .btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#06231C} }
+  .btn[aria-pressed="true"]{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+  .btn[aria-pressed="false"]{color:var(--muted)}
+  .cam-status{font-size:12px; color:var(--muted); min-width:0}
+
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+  .chip{font-size:12px; border-radius:999px; padding:4px 9px; border:1px solid var(--line); background:var(--chip); color:var(--ink2); white-space:nowrap}
+  .chip b{font-weight:700}
+  .chip.ext{background:var(--accent-soft); border-color:color-mix(in oklab, var(--accent) 45%, var(--line)); color:var(--ink)}
+  .chip.half{background:var(--amber-soft); border-color:color-mix(in oklab, var(--amber) 45%, var(--line)); color:var(--ink)}
+  .chip.curl{background:var(--chip); color:var(--muted)}
+  .chip.off{opacity:.75}
+
+  .rec-line{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-top:10px; font-size:13px; color:var(--ink2)}
+  .rec-lab{font-size:11.5px; color:var(--muted)}
+  .rec-line b{font-size:20px; color:var(--ink)}
+  .rec-conf{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .rec-note{font-size:12px; color:var(--accent)}
+
+  /* 타자 연습 */
+  .sets{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px}
+  .seg button{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 11px; font-size:13px; font-weight:600; cursor:pointer; color:var(--ink2); min-height:34px}
+  .seg button.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .seg button.on{color:#06231C} }
+  .custom{display:flex; gap:6px; margin-bottom:8px}
+  .custom input{flex:1; min-width:0; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:10px; padding:8px 10px; font-size:14px; min-height:38px}
+  .custom input::placeholder{color:var(--muted)}
+  .stats{display:flex; gap:6px 14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-bottom:8px}
+  .stats b{color:var(--ink); font-family:var(--mono); font-size:13px}
+  .text{font-size:clamp(18px, 4.6vw, 24px); line-height:1.65; font-weight:600; letter-spacing:.01em; word-break:keep-all; overflow-wrap:anywhere; margin:2px 0 10px; min-height:1.6em}
+  .text .ch{dorder-radius:6px; padding:1px 1px; color:var(--muted); font-weight:500; transition:color .12s}
+  .text .ch.done{color:color-mix(in oklab, var(--good) 65%, var(--muted))}
+  .text .ch.cur{color:var(--ink); font-weight:800; background:var(--accent-soft); border-radius:6px; box-shadow:0 0 0 2px var(--accent-soft); text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:5px}
+  .seq{display:flex; gap:5px; overflow-x:auto; padding:4px 2px 8px; -webkit-overflow-scrolling:touch; scrollbar-width:thin}
+  .tok{flex:0 0 auto; min-width:32px; text-align:center; padding:5px 7px 4px; border-radius:9px; border:1px solid var(--line); background:var(--bg); color:var(--muted); font-size:16px; font-weight:700; position:relative; line-height:1.25}
+  .tok sup{font-size:9.5px; font-weight:600; color:var(--muted); margin-left:1px; position:relative; top:-2px}
+  .tok.done{background:var(--good-soft); border-color:color-mix(in oklab, var(--good) 40%, var(--line)); color:color-mix(in oklab, var(--good) 80%, var(--ink))}
+  .tok.cur{background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-1px); box-shadow:0 6px 14px -8px var(--accent)}
+  @media (prefers-color-scheme: dark){ .tok.cur{color:#06231C} }
+  .tok.cur sup{color:#fff; opacity:.85}
+
+  .tcard{border:1px solid var(--line); border-radius:14px; padding:10px; background:color-mix(in oklab, var(--bg) 55%, var(--card)); margin-top:2px}
+  .tcard-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+  .tcard-lab{font-size:11.5px; color:var(--muted)}
+  .tcard-letter{font-size:36px; font-weight:800; line-height:1; color:var(--accent); min-width:44px; text-align:center}
+  .tcard-sub{font-size:12px; color:var(--muted)}
+
+  .hint-card{display:flex; gap:10px; align-items:flex-start}
+  .hint-svg{flex:0 0 104px; width:104px}
+  .hsvg{display:block; width:100%; height:auto}
+  .hint-body{min-width:0; flex:1}
+  .hint-desc{margin:0; font-size:13.5px; color:var(--ink); line-height:1.5}
+  .hint-ch{display:inline-block; font-weight:800; font-size:16px; background:var(--accent-soft); border-radius:6px; padding:0 6px; margin-right:3px}
+  .hint-tip{margin:5px 0 0; font-size:12.5px; color:var(--ink2)}
+  .hint-lines{display:flex; flex-direction:column; gap:3px; margin-top:6px; font-size:12px; color:var(--ink2)}
+  .hl b{color:var(--muted); font-weight:600; margin-right:4px; font-size:11.5px}
+  .hint-fingers{display:flex; flex-wrap:wrap; gap:4px; margin-top:7px}
+  .fchip{font-size:11px; border-radius:999px; padding:2px 7px; border:1px solid var(--line); background:var(--chip); color:var(--muted)}
+  .fchip b{font-weight:700}
+  .fchip.ext{background:var(--accent-soft); color:var(--ink); border-color:color-mix(in oklab, var(--accent) 40%, var(--line))}
+  .fchip.half{background:var(--amber-soft); color:var(--ink); border-color:color-mix(in oklab, var(--amber) 40%, var(--line))}
+
+  .done{border:1px solid color-mix(in oklab, var(--good) 40%, var(--line)); background:var(--good-soft); border-radius:14px; padding:14px; margin-top:2px}
+  .done-big{font-size:22px; font-weight:800; margin-bottom:6px}
+  .done-grid{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; color:var(--ink2)}
+  .done-grid b{font-family:var(--mono); color:var(--ink)}
+  .done-btns{margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+
+  .sim{margin-top:10px; border:1px dashed var(--line); border-radius:12px; padding:4px 10px 8px}
+  .sim summary{cursor:pointer; font-size:13px; font-weight:600; color:var(--ink2); padding:6px 0}
+  .lgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(44px, 1fr)); gap:6px; margin-top:6px}
+  .lbtn{position:relative; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:7px 0 6px; font-size:18px; font-weight:700; cursor:pointer; color:var(--ink); min-height:44px}
+  .lbtn:hover{background:var(--bg2)}
+  .lbtn.on{background:var(--accent); color:#fff; border-color:var(--accent)}
+  @media (prefers-color-scheme: dark){ .lbtn.on{color:#06231C} }
+  .lbtn .mk{position:absolute; right:3px; top:1px; font-size:10px; font-style:normal; color:var(--good); font-weight:800}
+  .lbtn.on .mk{color:#fff}
+  .ctrl{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px}
+
+  /* 자유 연습 */
+  .fgroup-h{font-size:12.5px; font-weight:700; color:var(--muted); margin:10px 0 0}
+  .fgroup-h:first-child{margin-top:0}
+  .fgroup-h small{font-weight:500; margin-left:4px}
+  .free-detail{margin-top:12px; border:1px solid var(--line); border-radius:14px; padding:10px; background:color-mix(in oklab, var(--bg) 55%, var(--card))}
+  .free-status{font-size:12.5px; color:var(--ink2)}
+  .free-count{font-size:12px; color:var(--muted); margin-top:8px}
+
+  /* 테스트 패널 */
+  .ttab{width:100%; border-collapse:collapse; font-size:12.5px}
+  .ttab th, .ttab td{border-bottom:1px solid var(--line2); padding:5px 4px; text-align:left; white-space:nowrap}
+  .ttab thead th{font-size:11px; color:var(--muted); font-weight:600}
+  .ttab td{font-family:var(--mono)}
+  .sbar{display:inline-block; width:46px; height:7px; border-radius:4px; background:var(--chip); vertical-align:middle; margin-right:4px; overflow:hidden}
+  .sbar i{display:block; height:100%; background:var(--accent)}
+  .tkv{display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:8px; font-size:12px; color:var(--muted)}
+  .tkv b{color:var(--ink); font-family:var(--mono); font-weight:600}
+  .tcands{margin-top:4px}
+  .crow{display:flex; align-items:center; gap:8px; margin:3px 0}
+  .cch{width:24px; text-align:center; font-weight:800; font-size:15px}
+  .cbar{flex:1; height:9px; border-radius:5px; background:var(--chip); overflow:hidden}
+  .cbar i{display:block; height:100%; background:var(--muted)}
+  .crow.top .cbar i{background:var(--accent)}
+  .csc{width:42px; text-align:right; font-family:var(--mono); font-size:12px}
+
+  .calib{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .calib .btn{font-size:12.5px; padding:7px 9px; min-height:36px}
+  .cal-status{font-size:12px; color:var(--ink2)}
+  .sld{display:block; font-size:12.5px; color:var(--ink2); margin-top:9px}
+  .sld b{font-family:var(--mono); color:var(--ink); margin-left:4px}
+  .sld input{display:block; width:100%; margin-top:3px; accent-color:var(--accent)}
+  .selftest{margin-top:12px}
+  .stout{margin-top:8px; font-size:12.5px; line-height:1.5}
+  .stout .ok{color:var(--good); font-weight:700}
+  .stout .ng{color:var(--bad); font-weight:700}
+  .stout code{font-family:var(--mono); font-size:11.5px; background:var(--chip); border-radius:4px; padding:0 4px}
+
+  .foot{margin-top:14px; font-size:11.5px; color:var(--muted); text-align:center; line-height:1.6}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤟</span>
+      <h1>한글 지문자 카메라 연습기</h1>
+      <span class="ver">1차 버전 v1</span>
+    </div>
+    <p class="disc" role="note">⚠️ <b>1차 버전 · 기본 규칙 기반 인식</b> — 조명·카메라 각도·개인 손 모양에 따라 오인식될 수 있어요. 소리 대신 <b>화면 색·배지·진동</b>으로 알려 드려요.</p>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="연습 모드">
+    <button type="button" role="tab" data-tab="anthem" aria-selected="true" class="on">🇰🇷 애국가 1절</button>
+    <button type="button" role="tab" data-tab="words" aria-selected="false">📝 기초 단어</button>
+    <button type="button" role="tab" data-tab="free" aria-selected="false">🔤 자음·모음 자유 연습</button>
+    <button type="button" role="tab" data-tab="test" aria-selected="false">🧪 테스트·캘리브레이션</button>
+  </nav>
+
+  <main class="grid">
+    <section class="card cam" id="camCard" aria-label="카메라와 인식">
+      <div class="video-wrap" id="videoWrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="cam-off" id="camOff">
+          <div class="cam-off-ico" aria-hidden="true">📷</div>
+          <p id="camOffMsg">카메라를 켜면 손가락 뼈대와 인식 결과가 여기에 보여요.</p>
+          <button type="button" class="btn primary" id="btnCamStart">📷 카메라 켜기</button>
+          <p class="tiny">휴대폰 사파리·크롬, PC 크롬의 <b>HTTPS</b> 주소에서 카메라가 동작해요.<br>손이 잘 안 잡히면 손바닥을 활짝 펴 보여 주세요.<br>카메라 없이도 <b>테스트 버튼</b>으로 연습할 수 있어요.</p>
+        </div>
+        <div class="cam-badge" id="camBadge" hidden><span class="cb-letter">—</span><span class="cb-sub">손을 보여 주세요</span></div>
+        <div class="hold-bar" id="holdBar" aria-hidden="true"><i id="holdFill"></i></div>
+        <div class="toast" id="camToast" role="status" aria-live="polite"></div>
+      </div>
+      <div class="cam-bar">
+        <button type="button" class="btn" id="btnCam">📷 카메라 켜기</button>
+        <button type="button" class="btn" id="btnMirror" aria-pressed="true">🔁 거울 모드 켜짐</button>
+        <span class="cam-status" id="camStatus">카메라 꺼짐</span>
+      </div>
+      <div class="chips" id="fingerChips" aria-label="손가락 다섯 개 펴짐·굽힘 상태"></div>
+      <div class="rec-line">
+        <span class="rec-lab">지금 인식</span>
+        <b id="recLetter">—</b>
+        <span class="rec-conf" id="recConf">신뢰도 –</span>
+        <span class="rec-note" id="recNote"></span>
+      </div>
+    </section>
+
+    <section class="card prac" id="pracCard" aria-label="연습">
+      <!-- 타자 연습 (애국가·기초 단어) -->
+      <div class="panel" data-panel="typing">
+        <div class="sets seg" id="wordSets" hidden></div>
+        <div class="custom" id="customBox" hidden>
+          <input type="text" id="customText" maxlength="80" placeholder="직접 입력 (예: 정호 생일 축하해)" aria-label="연습할 문장 직접 입력" autocomplete="off">
+          <button type="button" class="btn" id="btnCustom">이 문장으로 연습</button>
+        </div>
+        <div class="stats" id="tStats">
+          <span>진행 <b id="tProg">0/0</b></span>
+          <span>⏱ <b id="tTime">0:00</b></span>
+          <span>⚡ <b id="tJpm">0</b><small> 자모/분</small></span>
+          <span>🎯 정확도 <b id="tAcc">–</b></span>
+        </div>
+        <div class="text" id="tText" aria-live="polite"></div>
+        <div class="seq" id="tSeq" aria-label="자모 순서"></div>
+        <div class="tcard" id="tCard">
+          <div class="tcard-top">
+            <div class="tcard-lab">지금 만들 글자</div>
+            <div class="tcard-letter" id="tTarget">—</div>
+            <div class="tcard-sub" id="tTargetSub"></div>
+          </div>
+          <div class="hint" id="tHint"></div>
+        </div>
+        <div class="done" id="tDone" hidden></div>
+        <details class="sim">
+          <summary>⌨️ 카메라 없이 테스트 버튼 (눌러서 입력)</summary>
+          <div class="lgrid" id="tSimGrid"></div>
+        </details>
+        <div class="ctrl">
+          <button type="button" class="btn" id="tRestart">↺ 처음부터</button>
+          <button type="button" class="btn" id="tSkip">건너뛰기 →</button>
+        </div>
+      </div>
+
+      <!-- 자유 연습 -->
+      <div class="panel" data-panel="free" hidden>
+        <div class="fgroup-h">자음 (14)</div><div class="lgrid" id="freeC"></div>
+        <div class="fgroup-h">기본 모음 (10)</div><div class="lgrid" id="freeV"></div>
+        <div class="fgroup-h">확장 모음 (7) <small>ㅐ ㅒ ㅔ ㅖ ㅚ ㅟ ㅢ</small></div><div class="lgrid" id="freeX"></div>
+        <div class="free-detail" id="freeDetail"></div>
+        <div class="ctrl">
+          <button type="button" class="btn primary" id="freeSimOk">✓ 이 글자로 모의 인식</button>
+          <span class="free-status" id="freeStatus"></span>
+        </div>
+        <div class="free-count" id="freeCount"></div>
+      </div>
+
+      <!-- 테스트·캘리브레이션 -->
+      <div class="panel" data-panel="test" hidden>
+        <h2 class="h2">🧪 실시간 손가락 상태 <small class="tiny">(카메라를 켜면 숫자가 움직여요)</small></h2>
+        <div id="testMetrics" class="tmetrics"></div>
+        <h2 class="h2">후보 점수 (상위 5)</h2>
+        <div id="testCands" class="tcands"></div>
+        <h2 class="h2">🎚️ 캘리브레이션 · 설정</h2>
+        <div class="calib">
+          <button type="button" class="btn" id="calOpen">✋ 손 펴서 기준 잡기 (2초)</button>
+          <button type="button" class="btn" id="calFist">✊ 주먹으로 기준 잡기 (2초)</button>
+          <button type="button" class="btn" id="calReset">↺ 초기화</button>
+        </div>
+        <div id="calStatus" class="cal-status" role="status" aria-live="polite">기본 임계값 사용 중 (굽힘 0.66 · 펴짐 0.86)</div>
+        <label class="sld">입력 유지 시간 <b id="valHold">0.6초</b><input type="range" id="rngHold" min="200" max="2000" step="100" value="600"></label>
+        <label class="sld">인식 임계값 <b id="valConf">80%</b><input type="range" id="rngConf" min="60" max="95" step="1" value="80"></label>
+        <div class="selftest">
+          <button type="button" class="btn" id="btnSelfTest">▶ 규칙 자가검증 (합성 데이터)</button>
+          <div id="selfTestOut" class="stout"></div>
+        </div>
+        <p class="tiny">자가검증은 각 글자의 ‘이상적인’ 손가락 상태를 규칙에 넣어 자기 글자로 맞게 찾는지만 확인해요. <b>실제 카메라 인식 정확도는 아니에요</b> — 실기기에서 손 모양을 바꿔 보며 캘리브레이션으로 맞춰 주세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    🤟 한글 지문자 카메라 연습기 v1 · 손 모양 추적: MediaPipe Hands (브라우저 안에서만 처리, 영상은 저장·전송하지 않아요)<br>
+    손 모양 기준: 한국수어 지문자 기본 규칙(ㄱ~ㅎ 14자, ㅏ~ㅣ 10자, 확장 모음 7자)
+  </footer>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

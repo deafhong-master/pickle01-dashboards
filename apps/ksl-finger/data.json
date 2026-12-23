@@ -1,0 +1,7 @@
+{
+  "app": "ksl-finger",
+  "title": "🤟 한글 지문자 카메라 연습기 v1",
+  "updated_at": "2026-12-24 04:00",
+  "version": "v1",
+  "note": "1차 버전 · 기본 규칙 기반 인식 (MediaPipe Hands CDN). 실기기 카메라 테스트 필요."
+}

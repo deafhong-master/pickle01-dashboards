@@ -1,5 +1,5 @@
 {
-  "generated_kst": "2026-12-24 03:09",
+  "generated_kst": "2026-12-24 03:36",
   "site": "https://deafhong-master.github.io/pickle01-dashboards/",
   "apps": [
     {
@@ -50,6 +50,13 @@
       "desc": "매일 07:05·19:00 경제·지정학 브리핑 기록, 날짜·키워드 검색",
       "path": "apps/economic-briefing/",
       "updated": "2026-12-23 19:06"
+    },
+    {
+      "dir": "ksl-finger",
+      "title": "한글 지문자 카메라 연습기",
+      "desc": "MediaPipe Hands 웹캠으로 한글 지문자(자음·모음) 인식 · 애국가·단어 타자 연습",
+      "path": "apps/ksl-finger/",
+      "updated": "2026-12-24 04:00"
     }
   ]
 }
