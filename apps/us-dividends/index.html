@@ -96,6 +96,7 @@
   .tabgroup button{flex:1;min-width:0;padding:13px 4px 11px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;letter-spacing:.01em;white-space:nowrap}
   .tabgroup button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
   .tabgroup .cnt{font-family:var(--mono);font-size:10.5px;font-weight:400;margin-left:3px;color:var(--muted)}
+  .tabgroup .t-short{display:none}
   .mode-seg{
     flex:0 0 auto;display:inline-flex;align-items:center;padding:2px;margin:0 0 4px;
     border:1px solid var(--line);border-radius:999px;background:var(--card);
@@ -266,7 +267,55 @@
   .disc{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
   .ask{display:block;margin:14px 0 0;padding:11px 12px;border:1px dashed var(--line);border-radius:3px;font-size:12.5px;color:var(--green);text-align:center;text-decoration:none}
 
+  /* ── 성과 트래커 ─────────────────────── */
+  .up{color:var(--green)}
+  .dn{color:var(--red)}
+  .perf-table{table-layout:fixed}
+  .perf-table th,.perf-table td{padding-left:6px}
+  .perf-table th:first-child,.perf-table td:first-child{width:38%;padding-left:0;white-space:normal}
+  .perf-table th + th{width:20.66%}
+  .perf-table.trimtbl th:first-child{width:44%}
+  .perf-table.trimtbl th + th{width:18.66%}
+  .perf-table .sub{display:block;font-size:10px;color:var(--muted);margin-top:1px;font-family:var(--sans);line-height:1.35;white-space:normal}
+  .perf-table tr.sep td{border-top:1px solid var(--line);padding-top:9px}
+  .perf-table td small{font-family:var(--sans)}
+  .wks{display:grid;gap:10px}
+  .wk{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:11px 12px;box-shadow:var(--shadow)}
+  .wk-top{display:flex;align-items:baseline;gap:8px}
+  .wk-top b{font-family:var(--cond);font-size:20px;font-weight:600;letter-spacing:.01em}
+  .wk-top .wd{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .wk-top .wb{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.04em;padding:1.5px 5px;border:1px solid var(--line);border-radius:2px;color:var(--muted);white-space:nowrap}
+  .wk-top .wb.run{border-color:var(--green);color:var(--green)}
+  .wk-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  .wk-nums div{border-top:1px solid var(--line-2);padding-top:5px;min-width:0}
+  .wk-nums span{display:block;font-size:10px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+  .wk-nums b{display:block;font-family:var(--mono);font-size:15px;font-weight:500;margin-top:1px;letter-spacing:-.02em}
+  .wk .wtbl{margin-top:6px}
+  .wk .wtbl th{font-size:9.5px}
+  .wk .wtbl td{padding:6px 0;font-size:11px}
+  .wk .wtbl td small{color:var(--muted);font-family:var(--mono);font-size:9.5px;margin-left:4px}
+  .wk .wtbl td:first-child{font-family:var(--mono);font-size:11px}
+  .wk .wtbl td:first-child b{font-family:var(--sans);font-size:12px;margin-left:4px}
+  .wk-cum{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:7px;font-size:10.5px;color:var(--muted);font-family:var(--mono)}
+  .wk-cum b{font-weight:500;color:var(--ink-2)}
+  .wk-cum b.up{color:var(--green)}
+  .wk-cum b.dn{color:var(--red)}
+  .divlog{list-style:none;margin:0;padding:0}
+  .divlog li{display:grid;grid-template-columns:44px 1fr auto;gap:2px 8px;align-items:baseline;padding:9px 2px;border-bottom:1px dotted var(--line-2)}
+  .divlog .dd{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .divlog .tk b{font-family:var(--mono);font-size:12.5px}
+  .divlog .tk small{font-size:11.5px;color:var(--muted);margin-left:5px}
+  .divlog .am{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+  .divlog .am small{display:block;font-size:9.5px;color:var(--muted)}
+  .divlog .tg{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+  .divlog .tg .chip{font-size:9px}
+
   /* ── 넓은 화면 ───────────────────────── */
+  @media (max-width:560px){
+    .tabgroup .t-long{display:none}
+    .tabgroup .t-short{display:inline}
+    .tabgroup button{font-size:12px;padding:13px 3px 11px}
+  }
   @media (max-width:400px){ .tabgroup button{font-size:11px;padding:13px 2px 11px} .mode-seg button{padding:3px 6px;font-size:10px} }
   @media (max-width:390px){ .tabgroup button{font-size:11px} }
   @media (min-width:720px){
@@ -298,9 +347,10 @@
 <nav class="tabs" role="tablist" aria-label="화면">
   <div class="tabs-in">
     <div class="tabgroup">
-      <button role="tab" data-act="tab" data-tab="guide" aria-selected="true">리밸런싱 가이드</button>
-      <button role="tab" data-act="tab" data-tab="screen" aria-selected="false">배당주 스크리닝<span class="cnt" id="tab-cnt"></span></button>
-      <button role="tab" data-act="tab" data-tab="history" aria-selected="false">히스토리</button>
+      <button role="tab" data-act="tab" data-tab="guide" aria-selected="true"><span class="t-long">리밸런싱 가이드</span><span class="t-short">가이드</span></button>
+      <button role="tab" data-act="tab" data-tab="screen" aria-selected="false"><span class="t-long">배당주 스크리닝</span><span class="t-short">스크리닝</span><span class="cnt" id="tab-cnt"></span></button>
+      <button role="tab" data-act="tab" data-tab="history" aria-selected="false"><span class="t-long">히스토리</span><span class="t-short">히스토리</span></button>
+      <button role="tab" data-act="tab" data-tab="perf" aria-selected="false"><span class="t-long">성과 트래커</span><span class="t-short">성과</span></button>
     </div>
     <div class="mode-seg" id="modeSeg" role="group" aria-label="보기 방식">
       <button type="button" data-act="mode" data-mode="easy" aria-pressed="true">쉬운말</button>
@@ -390,6 +440,39 @@
       <div class="block-head"><h2><span data-easy="4주 전과 비교">4주 전 대비</span></h2></div>
       <div class="delta" id="hdelta"></div>
     </div>
+  </section>
+
+  <section id="tab-perf" role="tabpanel" hidden>
+    <div class="block">
+      <div class="block-head"><h2><span data-easy="주가+배당 합친 성과">성과 요약 · 주가+배당</span></h2><span class="hint" id="perf-hint"></span></div>
+      <table class="htable perf-table">
+        <thead><tr><th data-easy="구분">구분</th><th data-easy="주가만">주가만</th><th data-easy="배당 포함 세전">세전</th><th data-easy="배당 포함 세후 15%">세후 15%</th></tr></thead>
+        <tbody id="perf-summary"></tbody>
+      </table>
+      <p class="note" id="perf-note"></p>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2><span data-easy="주차별 성과">주차별 흐름</span></h2><span class="hint" data-easy="추천 바구니를 갈아탄다고 보고 계산">주차마다 추천 바구니 교체</span></div>
+      <div class="wks" id="perf-weeks"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2><span data-easy="배당락 반영 내역">배당락 반영 내역</span></h2><span class="hint" id="div-hint"></span></div>
+      <ul class="divlog" id="perf-divs"></ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head"><h2><span data-easy="줄이거나 바꿀 만한 종목 참고">축소·교체 검토군 참고</span></h2><span class="hint" id="trim-hint"></span></div>
+      <table class="htable perf-table trimtbl">
+        <thead><tr><th>종목</th><th>주가만</th><th>세전</th><th>세후</th></tr></thead>
+        <tbody id="perf-trim"></tbody>
+      </table>
+      <p class="note" id="trim-note"></p>
+    </div>
+
+    <p class="disc" id="perf-disc"></p>
+    <a class="ask" href="prompt:미장 배당주 성과 트래커에서 주차별 수익률과 배당 반영 내역을 더 자세히 설명해줘">성과 더 자세히 물어보기</a>
   </section>
 </main>
 
@@ -730,6 +813,81 @@
     ) : '<div><span class="k">'+pk('4주 전과 비교','4주 전 비교')+'</span><span class="v">'+pk('기록이 아직 없어요','기록 부족')+'</span></div>';
   }
 
+  // ── 성과 트래커 ──────────────────────────
+  function signedPct(v,d){
+    if(v==null||isNaN(v)) return "—";
+    return (v>0?"+":"")+Number(v).toFixed(d==null?2:d)+"%";
+  }
+  function pcls(v){ return (v==null||isNaN(v))?"":(v>0?"up":v<0?"dn":""); }
+  function ptd(v){ return '<td class="'+pcls(v)+'">'+signedPct(v)+'</td>'; }
+  function renderPerf(){
+    var P=D.performance||{};
+    var sum=P.summary||[], wks=P.weeks||[], dvs=P.dividends||[], tw=P.trimWatch||{};
+    $("perf-hint").textContent = P.asOfLabel || "";
+    if(!sum.length){
+      $("perf-summary").innerHTML='<tr><td colspan="4">성과 데이터가 없습니다.</td></tr>';
+      $("perf-weeks").innerHTML='<p class="empty">기록이 없습니다.</p>';
+      $("perf-divs").innerHTML='<li><span class="tk">배당 내역이 없습니다.</span></li>';
+      $("perf-trim").innerHTML='<tr><td colspan="4">—</td></tr>';
+      $("perf-disc").textContent="";
+      return;
+    }
+    var rows="";
+    sum.forEach(function(r,i){
+      var sep=(r.kind==="benchmark" && i>0 && sum[i-1].kind!=="benchmark")?' class="sep"':"";
+      rows+='<tr'+sep+'><td>'+esc(r.label)+'<span class="sub">'+esc(r.hint||"")+'</span></td>'+ptd(r.price)+ptd(r.preTax)+ptd(r.afterTax)+'</tr>';
+    });
+    $("perf-summary").innerHTML=rows;
+    $("perf-note").textContent = pk(
+      "시작은 "+(P.startLabel||P.startDate||"—")+", 지금은 "+(P.asOfLabel||P.asOf||"—")+" 기준이에요. '주가만'은 주가 변화만, '세전'은 받은 배당을 더한 값, '세후 15%'는 미국 배당세 15%를 뗀 값이에요.",
+      "시작 "+(P.startLabel||P.startDate||"—")+" → 현재 "+(P.asOfLabel||P.asOf||"—")+". 주가만 / 배당 포함 세전 / 배당 포함 세후(미국 배당세 15% 차감). 배당은 배당락일(ex-date) 기준으로 구간 안에 든 주당 배당금을 합산했습니다.");
+
+    $("perf-weeks").innerHTML = wks.length ? wks.map(function(w){
+      var det=(w.details||[]).map(function(x){
+        var dv=x.dividends>0?'<small>배당 $'+Number(x.dividends).toFixed(3)+'</small>':"";
+        return '<tr><td><b>'+esc(x.ticker)+'</b>'+dv+'</td>'+ptd(x.price)+ptd(x.preTax)+ptd(x.afterTax)+'</tr>';
+      }).join("");
+      var endW = w.endKind==="intraday" ? "장중" : "종가";
+      return '<div class="wk">'+
+        '<div class="wk-top"><b>'+esc(w.label)+'</b><span class="wd">'+esc(String(w.startDate).slice(5))+' → '+esc(String(w.endDate).slice(5))+' '+endW+'</span>'+
+          '<span class="wb'+(w.ongoing?" run":"")+'">'+(w.ongoing?"진행 중":"완료")+'</span></div>'+
+        '<div class="wk-nums">'+
+          '<div><span>주가만</span><b class="'+pcls(w.price)+'">'+signedPct(w.price)+'</b></div>'+
+          '<div><span>'+pk("배당 포함(세전)","세전")+'</span><b class="'+pcls(w.preTax)+'">'+signedPct(w.preTax)+'</b></div>'+
+          '<div><span>'+pk("배당 포함(세후)","세후 15%")+'</span><b class="'+pcls(w.afterTax)+'">'+signedPct(w.afterTax)+'</b></div>'+
+        '</div>'+
+        '<table class="htable wtbl"><thead><tr><th>편입 종목 '+((w.tickers||[]).length)+'</th><th>주가</th><th>세전</th><th>세후</th></tr></thead><tbody>'+det+'</tbody></table>'+
+        '<div class="wk-cum"><span>누적 주가 <b class="'+pcls(w.cumPrice)+'">'+signedPct(w.cumPrice)+'</b></span>'+
+          '<span>누적 세전 <b class="'+pcls(w.cumPreTax)+'">'+signedPct(w.cumPreTax)+'</b></span>'+
+          '<span>누적 세후 <b class="'+pcls(w.cumAfterTax)+'">'+signedPct(w.cumAfterTax)+'</b></span></div>'+
+      '</div>';
+    }).join("") : '<p class="empty">아직 주차 기록이 없습니다.</p>';
+
+    $("div-hint").textContent = dvs.length ? (dvs.length+"건 · 세후 15% 차감") : "";
+    $("perf-divs").innerHTML = dvs.length ? dvs.map(function(d){
+      var tg=(d.appliesTo||[]).map(function(t){ return '<span class="chip">'+esc(t)+'</span>'; }).join("");
+      return '<li><span class="dd">'+esc(String(d.date).slice(5))+'</span>'+
+        '<span class="tk"><b>'+esc(d.ticker)+'</b>'+(d.name&&d.name!==d.ticker?'<small>'+esc(d.name)+'</small>':'')+'</span>'+
+        '<span class="am">$'+Number(d.amount).toFixed(3)+'<small>세후 $'+Number(d.afterTax!=null?d.afterTax:d.amount*0.85).toFixed(3)+'</small></span>'+
+        '<span class="tg">'+tg+'</span></li>';
+    }).join("") : '<li><span class="tk">기간 안에 반영된 배당락이 없습니다.</span></li>';
+
+    var trs=tw.tickers||[];
+    $("trim-hint").textContent = tw.asOf ? ("최신 스냅샷 "+String(tw.asOf).slice(5)+" 기준") : "";
+    var trh=trs.map(function(x){
+      var rs=(x.reasons||[]).slice(0,2).map(easyReason).join(" · ");
+      return '<tr><td>'+esc(x.ticker)+' <small style="font-family:var(--sans);color:var(--muted)">'+esc(x.name||"")+'</small>'+
+        (rs?'<span class="sub">'+esc(rs)+'</span>':'')+'</td>'+ptd(x.price)+ptd(x.preTax)+ptd(x.afterTax)+'</tr>';
+    }).join("");
+    if(tw.avg) trh+='<tr class="sep"><td>평균 <span class="sub">'+trs.length+'종목 동일비중</span></td>'+ptd(tw.avg.price)+ptd(tw.avg.preTax)+ptd(tw.avg.afterTax)+'</tr>';
+    $("perf-trim").innerHTML = trh || '<tr><td colspan="4">축소·교체 검토 종목이 없습니다.</td></tr>';
+    $("trim-note").textContent = trs.length ? pk(
+      "최신 스냅샷에서 줄이거나 바꿀 만하다고 본 종목이 처음부터 지금까지 어땠는지 비교용으로 보여 줘요. 추천은 아니에요.",
+      "최신 스냅샷의 축소·교체 검토 종목을 "+String(P.startDate||"").slice(5)+" 종가부터 같은 기간으로 계산한 참고치입니다(동일비중 평균).") : "";
+
+    $("perf-disc").textContent = "기준: "+(P.startLabel||P.startDate||"")+" → "+(P.asOfLabel||P.asOf||"")+". 배당락일 기준 반영(세후 = 미국 배당세 15% 차감). "+(easy()?"정보 제공용 성과 추적이에요. 투자 권유가 아니에요.":"정보 제공용 성과 추적이며 투자 권유가 아닙니다.");
+  }
+
   // ── 상세 ────────────────────────────────
   function barsHTML(it){
     var arr=(it.divAnnual||[]).slice(-6);
@@ -809,7 +967,7 @@
 
   // ── 탭/이벤트 ───────────────────────────
   function renderTab(){
-    ["guide","screen","history"].forEach(function(t){
+    ["guide","screen","history","perf"].forEach(function(t){
       var sec=$("tab-"+t); if(sec) sec.hidden=(S.tab!==t);
     });
     var btns=document.querySelectorAll('[data-act="tab"]');
@@ -817,6 +975,7 @@
     if(S.tab==="guide") renderGuide();
     if(S.tab==="screen"){ renderFilters(); renderScreen(); }
     if(S.tab==="history") renderHistory();
+    if(S.tab==="perf") renderPerf();
   }
   function onClick(e){
     var el=e.target.closest?e.target.closest("[data-act]"):null;
@@ -866,7 +1025,7 @@
   }
   function init(){
     S.star=stars();
-    try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history"].indexOf(t)>=0) S.tab=t; }catch(_){}
+    try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf"].indexOf(t)>=0) S.tab=t; }catch(_){}
     renderHead();
     if(!(D.stocks||[]).length){
       $("verdict").innerHTML='<li><i class="mark"></i><span>데이터를 불러오지 못했습니다. 다음 갱신 후 다시 열어 주세요.</span></li>';
