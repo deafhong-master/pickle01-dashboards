@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>📚</text></svg>">
+<title>📚 LuxAlgo 쉬운말 가이드</title>
+<style>
+  :root{
+    --paper:#F6F1E3;
+    --paper-2:#ECE4CF;
+    --panel:#FFFDF7;
+    --ink:#1E2430;
+    --ink-2:#3F4656;
+    --muted:#655F4F;
+    --line:#DCD2B8;
+    --line-2:#C9BC9C;
+    --accent:#1F5C8B;
+    --on-accent:#FFFFFF;
+    --gold:#7E5608;
+    --bull:#136C46;
+    --bear:#A82A22;
+    --sticky:#F5E6A6;
+    --sticky-ink:#4C3C0D;
+    --shadow:0 1px 0 rgba(60,45,20,.04), 0 10px 22px -16px rgba(60,45,20,.5);
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --disp:'Jua', 'Pretendard', sans-serif;
+    --hand:'Gaegu', 'Pretendard', cursive;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#12151B;
+      --paper-2:#181C24;
+      --panel:#1B2029;
+      --ink:#EFEADB;
+      --ink-2:#C2C7D2;
+      --muted:#9AA1AF;
+      --line:#2B323D;
+      --line-2:#3B4452;
+      --accent:#7BB7E8;
+      --on-accent:#0E141B;
+      --gold:#E7BF6E;
+      --bull:#5FD29C;
+      --bear:#F28B7F;
+      --sticky:#3A341C;
+      --sticky-ink:#F3E2A6;
+      --shadow:0 1px 0 rgba(255,255,255,.03), 0 14px 26px -18px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 8% -4%, color-mix(in oklab, var(--paper-2) 80%, transparent), transparent 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 14px}
+  a{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* ── 머리말 ── */
+  .hero{padding:18px 0 8px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin:0}
+  h1{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.15;margin:6px 0 0;letter-spacing:-.005em}
+  .sub{margin:6px 0 0;color:var(--ink-2);font-size:14px;max-width:66ch}
+  .herochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .hchip{font-size:12px;font-weight:600;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* ── 탭 ── */
+  .tabbar{position:sticky;top:0;z-index:30;background:color-mix(in oklab, var(--paper) 90%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:12px}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;max-width:1020px;margin:0 auto;min-width:0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);font:600 13.5px/1 var(--sans);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+  .tab:active{transform:translateY(1px)}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ── 카드 ── */
+  main{padding-bottom:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+  .card h2{font-family:var(--disp);font-weight:400;font-size:19px;line-height:1.3;margin:0 0 8px}
+  .card h3{font-size:14.5px;margin:14px 0 4px;color:var(--ink)}
+  .lead{margin:0;color:var(--ink-2);font-size:14.5px}
+  .small{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+  .grid2 > .card{margin:0}
+  .stack{margin:12px 0}
+  .stack > .card{margin:12px 0}
+
+  .simile{font-family:var(--hand);font-size:17px;line-height:1.45;color:var(--sticky-ink);background:var(--sticky);border-radius:12px;padding:9px 12px;margin:10px 0}
+  .simile b{font-family:var(--sans);font-size:12px;display:block;opacity:.8;letter-spacing:.02em}
+
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;line-height:1.3;padding:4px 9px;border-radius:999px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2)}
+  .pill.ok{color:var(--bull);border-color:color-mix(in oklab, var(--bull) 45%, var(--line))}
+  .pill.warn{color:var(--gold);border-color:color-mix(in oklab, var(--gold) 45%, var(--line))}
+  .pill.info{color:var(--accent);border-color:color-mix(in oklab, var(--accent) 45%, var(--line))}
+
+  ul.tight{margin:6px 0 0;padding-left:18px}
+  ul.tight li{margin:4px 0;color:var(--ink-2)}
+  ul.tight li b{color:var(--ink)}
+  ol.steps{margin:6px 0 0;padding-left:20px}
+  ol.steps li{margin:7px 0;color:var(--ink-2)}
+  ol.steps li b{color:var(--ink)}
+
+  .go{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;margin:4px 6px 4px 0}
+  .go:active{transform:translateY(1px)}
+  .go.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .links{display:flex;flex-wrap:wrap;margin:4px -4px 0}
+
+  /* ── 타임라인 ── */
+  .tl{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line-2)}
+  .tl li{position:relative;padding:0 0 12px 10px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li::before{content:"";position:absolute;left:-21px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--panel)}
+  .tl .when{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:700}
+  .tl .what{display:block;color:var(--ink-2);font-size:14px;margin-top:1px}
+
+  /* ── 경고 스티키 ── */
+  .warncard{background:var(--panel);border:1.5px dashed color-mix(in oklab, var(--gold) 55%, var(--line));border-radius:16px;padding:16px;margin:12px 0}
+  .warncard h2{font-family:var(--disp);font-weight:400;font-size:19px;margin:0 0 8px;color:var(--gold)}
+  .warncard ul{margin:0;padding-left:18px}
+  .warncard li{margin:6px 0;color:var(--ink-2)}
+
+  /* ── 표 ── */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:8px 0 0;background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px;line-height:1.5}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top;color:var(--ink-2)}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  th{background:var(--paper-2);color:var(--ink);font-weight:700;white-space:nowrap}
+  tbody th{position:sticky;left:0;z-index:1;background:var(--panel);border-right:1px solid var(--line-2);white-space:nowrap;font-weight:700}
+  thead th{position:sticky;top:auto}
+  td b{color:var(--ink)}
+  td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .yes{color:var(--bull);font-weight:700}
+  .no{color:var(--muted)}
+  .swipe{font-size:12px;color:var(--muted);margin:4px 0 0}
+
+  /* ── 미니 차트 도식 ── */
+  figure.dg{margin:10px 0 0;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:8px 6px 6px}
+  figure.dg svg{display:block;width:100%;height:auto;overflow:visible}
+  figure.dg figcaption{font-size:12px;color:var(--muted);padding:2px 4px 0;line-height:1.45}
+  .dg .pr{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .dg .ln{fill:none;stroke-width:2.2;stroke-linecap:round}
+  .dg .bull{stroke:var(--bull);fill:var(--bull)}
+  .dg .bear{stroke:var(--bear);fill:var(--bear)}
+  .dg .band{fill:var(--line);opacity:.55}
+  .dg .mid{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+  .dg .osc{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .dg .fillb{fill:var(--bull);opacity:.13}
+  .dg .fillr{fill:var(--bear);opacity:.15}
+  .dg .chan{fill:var(--bull);opacity:.10}
+  .dg .edge{stroke:var(--bull);stroke-width:1.2;fill:none;opacity:.65}
+  .dg text{font-family:var(--sans);font-size:9.5px;font-weight:700;fill:var(--ink-2);paint-order:stroke;stroke:var(--panel);stroke-width:3;stroke-linejoin:round}
+  .dg text.g{fill:var(--bull)}
+  .dg text.r{fill:var(--bear)}
+  .dg text.m{fill:var(--muted);font-weight:600}
+
+  /* ── 사전 ── */
+  .searchbar{display:flex;gap:8px;align-items:center;margin:8px 0 0}
+  .search{flex:1 1 auto;min-width:0;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--panel);color:var(--ink);font:500 16px var(--sans)}
+  .search::placeholder{color:var(--muted)}
+  .count{flex:0 0 auto;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .fchip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-2);font:600 13px var(--sans);cursor:pointer}
+  .fchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+  .term.hide{display:none}
+  .termhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+  .termhead .ko{font-family:var(--disp);font-size:19px;line-height:1.2}
+  .termhead .en{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.01em}
+  .termhead .cat{margin-left:auto;font-size:11px;font-weight:700;color:var(--accent);border:1px solid color-mix(in oklab, var(--accent) 40%, var(--line));border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .term .def{margin:8px 0 0;color:var(--ink-2);font-size:14px}
+  .term .def b{color:var(--ink)}
+  .term .lx{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+  .term .lx b{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);margin-right:4px}
+  .term .ours{margin:8px 0 0;font-size:13px;color:var(--ink-2);background:var(--paper-2);border-radius:10px;padding:8px 10px}
+  .term .ours b{display:block;font-size:11.5px;color:var(--gold);margin-bottom:2px}
+  .empty{text-align:center;color:var(--muted);font-size:14px;padding:22px 10px;border:1.5px dashed var(--line-2);border-radius:14px;margin:12px 0}
+
+  /* ── 요금제 ── */
+  .pick{background:color-mix(in oklab, var(--sticky) 55%, var(--panel));border:1.5px solid color-mix(in oklab, var(--gold) 45%, var(--line));border-radius:16px;padding:16px;margin:12px 0}
+  .pick h2{font-family:var(--disp);font-weight:400;font-size:19px;margin:0 0 6px}
+  .pick ol{margin:6px 0 0;padding-left:20px}
+  .pick li{margin:7px 0;color:var(--ink-2)}
+  .pick li b{color:var(--ink)}
+  .plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:8px}
+  .plan{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .plan .nm{font-family:var(--disp);font-size:17px}
+  .plan .pr{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--ink);margin-top:2px}
+  .plan .yr{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .plan p{margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .plan.hot{border-color:color-mix(in oklab, var(--accent) 50%, var(--line))}
+
+  /* ── 체크리스트 ── */
+  .pbar{display:flex;gap:3px;margin:6px 0 2px}
+  .pbar i{flex:1;height:9px;border-radius:5px;background:var(--line);transition:background .15s}
+  .pbar i.on{background:var(--bull)}
+  .chkwrap{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:10px 0 0;overflow:hidden}
+  label.chkrow{display:flex;gap:11px;align-items:flex-start;padding:12px 12px;border-bottom:1px solid var(--line-2);cursor:pointer;min-height:44px}
+  label.chkrow:last-child{border-bottom:0}
+  label.chkrow input{flex:0 0 auto;width:22px;height:22px;margin:2px 0 0;accent-color:var(--bull)}
+  .chkrow .txt{font-size:14px;color:var(--ink-2);line-height:1.55}
+  .chkrow .txt b{color:var(--ink)}
+  .chkrow .txt a{font-size:12.5px;word-break:break-all}
+  .chkrow.done .txt{color:var(--muted);text-decoration:line-through}
+  .chkrow.done .txt a{text-decoration:line-through}
+
+  /* ── 요청란 ── */
+  .req textarea{width:100%;min-height:74px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);font:500 15px/1.5 var(--sans);resize:vertical}
+  .send{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;margin-top:8px;border-radius:12px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:14px}
+
+  /* ── 출처 ── */
+  footer{padding:6px 0 calc(30px + env(safe-area-inset-bottom));color:var(--muted);font-size:12.5px}
+  details.src{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+  details.src summary{cursor:pointer;font-weight:700;color:var(--ink-2);min-height:28px}
+  details.src ul{margin:8px 0 0;padding-left:18px}
+  details.src li{margin:4px 0;word-break:break-all}
+  .footnote{font-size:12px;color:var(--muted);margin:8px 2px 0;line-height:1.6}
+
+  @media (min-width:760px){
+    h1{font-size:34px}
+    .card{padding:20px}
+    body{font-size:15.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">쉬운말 가이드 · 공식 문서 확인 <time datetime="2026-12-26">2026-12-26</time> (KST)</p>
+    <h1>📚 LuxAlgo 쉬운말 가이드</h1>
+    <p class="sub">차트에 자동으로 선을 그어 주는 도구 모음이에요. 뭐가 무료인지, 상승국면은 어떻게 보는지, 우리 ICT 세션 트래커에는 어떻게 쓸 수 있는지 초등학생도 알아듣게 정리했어요.</p>
+    <div class="herochips">
+      <span class="hchip">🆓 무료 $0부터</span>
+      <span class="hchip">🌡️ 국면 지표 3종 비교</span>
+      <span class="hchip">📖 용어 9개 사전</span>
+      <span class="hchip">💰 요금제 5종</span>
+      <span class="hchip">🎯 우리 전략 적용</span>
+    </div>
+  </header>
+</div>
+
+<nav class="tabbar" aria-label="가이드 탭">
+  <div class="tabs" role="tablist" aria-label="LuxAlgo 쉬운말 가이드 탭">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-tab="overview"><span aria-hidden="true">🔎</span>한눈에 보기</button>
+    <button class="tab" role="tab" id="tab-regime" aria-controls="panel-regime" aria-selected="false" tabindex="-1" data-tab="regime"><span aria-hidden="true">🌡️</span>국면 판별 지표</button>
+    <button class="tab" role="tab" id="tab-dict" aria-controls="panel-dict" aria-selected="false" tabindex="-1" data-tab="dict"><span aria-hidden="true">📖</span>SMC/ICT 사전</button>
+    <button class="tab" role="tab" id="tab-pricing" aria-controls="panel-pricing" aria-selected="false" tabindex="-1" data-tab="pricing"><span aria-hidden="true">💰</span>요금제 비교</button>
+    <button class="tab" role="tab" id="tab-apply" aria-controls="panel-apply" aria-selected="false" tabindex="-1" data-tab="apply"><span aria-hidden="true">🎯</span>우리 전략 적용</button>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<!-- ════════════════ TAB 1 · 한눈에 보기 ════════════════ -->
+<section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" aria-hidden="false">
+
+  <div class="card">
+    <h2>🧭 LuxAlgo, 한 문장으로</h2>
+    <p class="lead">차트 위에 <b>스마트머니(SMC)·ICT 표시</b>(BOS·CHoCH·오더블록·FVG·EQH/EQL 같은 것)를 <b>자동으로 그려 주는 도구 상자</b>예요. 지금은 자체 차트 플랫폼 <b>Vela</b>와 지표가 800개 넘게 모인 <b>LuxAlgo Library</b>가 본체예요.</p>
+    <div class="simile"><b>🍋 레몬 비유</b>손으로 형광펜으로 그리던 차트 정리를, ‘자동 형광펜 세트’가 대신 칠해 주는 거예요. 펜은 공짜로 쥐여 주지만, 좋은 색까지 다 쓰려면 돈을 내요.</div>
+    <ul class="tight">
+      <li><b>뭐가 유명한가요?</b> SMC(스마트머니 컨셉) 지표 — 구조 라벨(BOS·CHoCH), 오더블록, FVG, EQH/EQL, 프리미엄/디스카운트 구역을 자동 표시.</li>
+      <li><b>상승국면 보는 도구도 있나요?</b> 있죠. <b>CUSUM</b>, <b>Centerline Regime</b>, <b>HyperTrend</b> — 2번 탭에서 셋을 나란히 비교해요.</li>
+      <li><b>돈은 얼마?</b> <b>Free $0</b>가 기간 제한·카드 없이 평생 쓸 수 있어요. 다만 실시간 CME 선물 데이터(골드·나스닥 선물)는 유료(Essential $39.99/월~)부터예요.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🕒 2026년에 바뀐 것 (꼭 알아 둘 것)</h2>
+    <ol class="tl">
+      <li>
+        <span class="when">2026. 8. 31</span>
+        <span class="what"><b>자체 차트 플랫폼 Vela 공개.</b> LuxAlgo가 TradingView용 지표 판매에서 자체 플랫폼 중심으로 옮겨 가기 시작했어요. <span class="small">(외부 리뷰 TraderJury 기준)</span></span>
+      </li>
+      <li>
+        <span class="when">2026. 11. 25</span>
+        <span class="what"><b>TradingView 커뮤니티 스크립트 검색·인기 목록에서 LuxAlgo 스크립트가 보이지 않아요.</b> 삭제된 건 아니에요 — 이미 차트·템플릿·즐겨찾기에 넣어 둔 스크립트는 계속 작동해요. <span class="small">(LuxAlgo 공식 블로그, 2026-11-27)</span></span>
+      </li>
+      <li>
+        <span class="when">지금 (2026. 12.)</span>
+        <span class="what"><b>모든 지표는 LuxAlgo Library로.</b> 800개 넘는 지표가 소스 코드를 공개한 채 Library에 있고, Vela에서 한 번에 차트로 열 수 있어요. TradingView용 Pine Script®도 PineTS(오픈소스 실행기)로 Vela에서 그대로 돌아가요. <b>Quant</b>(코딩 에이전트)도 Vela에 들어와 있어요.</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="warncard">
+    <h2>⚠️ 제일 중요한 주의점 — 예언기가 아니라 ‘전략 스위치’예요</h2>
+    <ul>
+      <li><b>국면 라벨은 바닥·꼭지를 맞히는 점쟁이가 아니에요.</b> 공식 Library 설명에도 “라벨 자체를 거래하기보다, 지금 <b>추세 전략을 쓸지, 박스권(평균회귀) 전략을 쓸지 고르는 스위치</b>로 쓴다”고 적혀 있어요.</li>
+      <li><b>설명적 도구라 늦게 바뀌어요.</b> 방향이 바뀐 뒤 증거가 쌓여야 라벨이 바뀌어요. 과거 차트는 딱 맞아 보이지만 실시간은 그렇지 않아요.</li>
+      <li><b>리페인트 주의:</b> 스윙 라벨, EQH/EQL, 유동성 추세선 일부는 고점·저점이 <b>확정되기까지 몇 봉이 지나야</b> 찍혀요. 그래서 과거 차트가 실시간보다 훨씬 예뻐 보여요.</li>
+      <li><b>SMC 자체도 만능이 아니에요.</b> LuxAlgo의 SMC 지표 설명에도 “이 개념이 기관·은행 자금과 같이 간다는 보장 데이터는 없다”고 솔직히 적혀 있어요.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔗 공식 페이지 바로가기</h2>
+    <p class="lead">링크를 누르면 Pickle 밖 브라우저로 열려요(한 번 더 확인 창이 떠요).</p>
+    <div class="links">
+      <a class="go primary" href="https://vela.luxalgo.com/chart" target="_blank" rel="noopener">🖥️ Vela 차트 열기</a>
+      <a class="go" href="https://www.luxalgo.com/library/" target="_blank" rel="noopener">📚 LuxAlgo Library</a>
+      <a class="go" href="https://www.luxalgo.com/pricing/" target="_blank" rel="noopener">💰 요금제</a>
+      <a class="go" href="https://docs.luxalgo.com/" target="_blank" rel="noopener">📄 공식 문서</a>
+      <a class="go" href="https://www.luxalgo.com/blog/tradingview-hid-luxalgo-indicators-where-to-find-them/" target="_blank" rel="noopener">📝 TradingView에서 어디로 갔나</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 이 가이드 읽는 순서</h2>
+    <p class="lead">위 탭을 차례로 보면 돼요. 바쁘면 <b>4번 요금제</b>의 “데프홍님 추천” 카드와 <b>5번 우리 전략 적용</b>의 체크리스트만 봐도 충분해요.</p>
+  </div>
+
+</section>
+
+<!-- ════════════════ TAB 2 · 국면 판별 지표 ════════════════ -->
+<section id="panel-regime" role="tabpanel" aria-labelledby="tab-regime" aria-hidden="true" hidden>
+
+  <div class="card">
+    <h2>🌡️ “상승국면?” — LuxAlgo 국면 판별 지표 3종</h2>
+    <p class="lead">LuxAlgo Library에 있는, ‘지금 장이 상승·하락·혼조 중 어디인지’ 알려 주는 지표 세 가지예요. 셋 다 <b>방향을 맞히는 점쟁이</b>가 아니라, <b>지금 어느 전략을 켤지 고르는 스위치</b>로 써요.</p>
+  </div>
+
+  <div class="grid2">
+
+    <!-- CUSUM -->
+    <article class="card">
+      <div class="pills">
+        <span class="pill ok">무료 ✅</span>
+        <span class="pill ok">리페인트 없음 ✅</span>
+        <span class="pill info">통계 기반</span>
+      </div>
+      <h2>① Change-Point Detection (CUSUM)</h2>
+      <p class="lead"><b>변화점 감지.</b> 가격의 로그수익률을 표준점수(z-score)로 바꿔, ‘평소와 다른 움직임’이 얼마나 쌓였는지 더해요. 그 압력이 기준선(Threshold h)을 넘으면 “이 가격에서 국면이 바뀌었다”고 확인해요.</p>
+      <div class="simile"><b>🌡️ 비유</b>체온계에 열이 조금씩 쌓이는 걸 보는 것 — 한 번에 39도가 아니어도 며칠 쌓이면 “감기 시작!” 신호를 주는 거예요.</div>
+      <figure class="dg">
+        <svg viewBox="0 0 340 170" role="img" aria-label="CUSUM 도식: 가격선이 내려가다 기준선을 넘으면 빨간 하락 국면선, 다시 올라서면 초록 상승 국면선으로 바뀐다">
+          <polygon class="fillr" points="84,64 104,64 104,86"></polygon>
+          <polygon class="fillb" points="204,104 224,104 224,86"></polygon>
+          <polyline class="pr" points="8,96 22,82 36,90 50,72 64,84 78,64 92,76 104,86 118,98 132,110 146,102 160,116 174,128 188,120 200,110 212,96 224,104 236,90 248,96 260,80 272,86 284,70 296,76 308,58 320,64 332,46"></polyline>
+          <line class="ln bull" x1="8" y1="64" x2="104" y2="64"></line>
+          <line class="ln bear" x1="104" y1="86" x2="224" y2="86"></line>
+          <line class="ln bull" x1="224" y1="104" x2="334" y2="104"></line>
+          <polygon class="bear" points="99,80 109,80 104,90"></polygon>
+          <polygon class="bull" points="219,110 229,110 224,100"></polygon>
+          <text class="g" x="14" y="56">상승 국면</text>
+          <text class="r" x="126" y="78">하락 국면</text>
+          <text class="g" x="252" y="96">상승 국면</text>
+        </svg>
+        <figcaption>굵은 선 = 국면 기준선(초록 상승 / 빨강 하락) · 두 갈래 음영 = 반대 압력이 쌓이는 구간 · 삼각형 = 전환 확인. 확정된 전환점은 리페인트되지 않아요.</figcaption>
+      </figure>
+      <p class="lx"><b>설정 3개</b></p>
+      <ul class="tight">
+        <li><b>Lookback Period</b> — 평균·표준편차를 재는 창. 짧으면 빠르고, 길면 안정적.</li>
+        <li><b>Threshold (h)</b> — 전환을 확인하는 데 필요한 압력. 높을수록 큰 전환만 잡아요.</li>
+        <li><b>Slack (k)</b> — 쌓기 전 최소 편차. 높이면 옆으로 가는 잡음을 걸러요.</li>
+      </ul>
+      <p class="small">※ 공식 FAQ: “누구나 무료”, “확정된 변화점은 리페인트되지 않음”. 다만 증거가 쌓여야 확인되므로 실제 전환보다 늦어요.</p>
+      <div class="links"><a class="go" href="https://www.luxalgo.com/library/indicator/change-point-detection-cusum/" target="_blank" rel="noopener">공식 페이지 보기 →</a></div>
+    </article>
+
+    <!-- Centerline Regime -->
+    <article class="card">
+      <div class="pills">
+        <span class="pill warn">무료 여부 확인 필요 ⚠️</span>
+        <span class="pill info">오실레이터 기반</span>
+      </div>
+      <h2>② Centerline Regime</h2>
+      <p class="lead"><b>중심선 국면.</b> RSI·MACD·CCI 같은 오실레이터가 자기 중심선(RSI 50, MACD 0) 둘레의 <b>중립 밴드</b> 밖에서 몇 봉을 버티는지 봐요. 정한 횟수(Confirmation Closes)만큼 버텨야 상승·하락 국면으로 바꿔요.</p>
+      <div class="simile"><b>🪢 비유</b>줄다리기가 중앙선을 확실히 넘어 몇 초나 버티는지 보는 것 — 살짝 넘었다가 돌아오면 ‘혼조(다툼)’로 둬요.</div>
+      <figure class="dg">
+        <svg viewBox="0 0 340 170" role="img" aria-label="Centerline Regime 도식: 오실레이터 선이 중립 밴드 위에서 버티다 내려가 밴드 아래에서 버티면 하락 국면이 된다">
+          <rect class="band" x="8" y="66" width="324" height="28" rx="4"></rect>
+          <line class="mid" x1="8" y1="80" x2="332" y2="80"></line>
+          <polyline class="osc" points="8,82 22,74 34,60 46,50 58,58 70,46 82,52 94,40 106,48 118,42 130,66 142,84 152,100 164,112 176,104 188,120 200,110 212,98 224,80 236,62 248,52 260,58 272,44 284,50 296,40 308,48 330,38"></polyline>
+          <text class="g" x="62" y="30">상승 국면 (밴드 위 유지)</text>
+          <text class="m" x="196" y="76">중립 밴드 · 중심선 50</text>
+          <text class="r" x="150" y="142">하락 국면 (밴드 아래 유지)</text>
+        </svg>
+        <figcaption>밴드 밖에서 ‘확인 봉 수’만큼 버텨야 국면이 바뀌어요. 잠깐 찍고 돌아오면 캔들이 회색(다툼)으로 남아요.</figcaption>
+      </figure>
+      <p class="lx"><b>설정 3개</b></p>
+      <ul class="tight">
+        <li><b>Oscillator</b> — RSI·Stochastic·CCI·CMO·TSI·ROC·MACD 중 선택.</li>
+        <li><b>Neutral Band</b> — Adaptive(변동성에 맞춰 자동) 또는 Fixed(고정 폭).</li>
+        <li><b>Confirmation Closes</b> — 밴드 밖에서 몇 봉 버텨야 전환으로 볼지. Price Check EMA는 국면과 가격이 어긋날 때 ‘충돌’ 경고.</li>
+      </ul>
+      <p class="small">※ 차트에는 국면 색칠 캔들, 전환 라벨, ‘중앙선 홀드(추세 계속)’ 신호, 대시보드(현재 국면 유지 시간 등)가 나와요. 공식 페이지에 ‘무료’ 문구가 없어서 Library의 Free 라벨을 직접 확인해야 해요. 확인 봉 수만큼 늦게 확정돼요.</p>
+      <div class="links"><a class="go" href="https://www.luxalgo.com/library/indicator/centerline-regime/" target="_blank" rel="noopener">공식 페이지 보기 →</a></div>
+    </article>
+
+    <!-- HyperTrend -->
+    <article class="card">
+      <div class="pills">
+        <span class="pill ok">무료 ✅</span>
+        <span class="pill ok">리페인트·백페인팅 없음 ✅</span>
+      </div>
+      <h2>③ HyperTrend</h2>
+      <p class="lead"><b>실시간 추세 채널.</b> 가격의 ‘지금 기울기(선형 추세)’를 실시간으로 추정해서 그 주위에 채널을 그려요. 평균선이 위로 기울면 상승 국면, 아래로 기울면 하락 국면.</p>
+      <div class="simile"><b>🎿 비유</b>스키장 눈 위에 ‘지금 가고 있는 방향’대로 레일을 깔아 주는 것 — 위쪽 레일은 천장(저항), 아래쪽 레일은 바닥(지지)이에요.</div>
+      <figure class="dg">
+        <svg viewBox="0 0 340 170" role="img" aria-label="HyperTrend 도식: 오르는 가격 주위로 위아래 채널이 그려지고 가운데 평균선이 위로 기운다">
+          <polygon class="chan" points="8,86 334,34 334,86 8,138"></polygon>
+          <line class="edge" x1="8" y1="86" x2="334" y2="34"></line>
+          <line class="edge" x1="8" y1="138" x2="334" y2="86"></line>
+          <line class="ln bull" x1="8" y1="112" x2="334" y2="60"></line>
+          <!-- 캔들 12개 -->
+          <g>
+            <line class="bull" x1="20" y1="108" x2="20" y2="128"></line><rect class="bull" x="15.5" y="112" width="9" height="10" rx="1.5"></rect>
+            <line class="bear" x1="46" y1="106" x2="46" y2="126"></line><rect class="bear" x="41.5" y="112" width="9" height="8" rx="1.5"></rect>
+            <line class="bull" x1="72" y1="100" x2="72" y2="126"></line><rect class="bull" x="67.5" y="104" width="9" height="16" rx="1.5"></rect>
+            <line class="bear" x1="98" y1="98" x2="98" y2="116"></line><rect class="bear" x="93.5" y="104" width="9" height="6" rx="1.5"></rect>
+            <line class="bull" x1="124" y1="88" x2="124" y2="116"></line><rect class="bull" x="119.5" y="92" width="9" height="18" rx="1.5"></rect>
+            <line class="bear" x1="150" y1="86" x2="150" y2="104"></line><rect class="bear" x="145.5" y="92" width="9" height="6" rx="1.5"></rect>
+            <line class="bull" x1="176" y1="76" x2="176" y2="104"></line><rect class="bull" x="171.5" y="80" width="9" height="18" rx="1.5"></rect>
+            <line class="bull" x1="202" y1="64" x2="202" y2="86"></line><rect class="bull" x="197.5" y="70" width="9" height="10" rx="1.5"></rect>
+            <line class="bear" x1="228" y1="62" x2="228" y2="82"></line><rect class="bear" x="223.5" y="70" width="9" height="6" rx="1.5"></rect>
+            <line class="bull" x1="254" y1="54" x2="254" y2="82"></line><rect class="bull" x="249.5" y="60" width="9" height="16" rx="1.5"></rect>
+            <line class="bear" x1="280" y1="54" x2="280" y2="72"></line><rect class="bear" x="275.5" y="60" width="9" height="6" rx="1.5"></rect>
+            <line class="bull" x1="306" y1="44" x2="306" y2="72"></line><rect class="bull" x="301.5" y="50" width="9" height="16" rx="1.5"></rect>
+          </g>
+          <text class="g" x="240" y="28">상단 = 저항</text>
+          <text class="g" x="20" y="158">하단 = 지지</text>
+        </svg>
+        <figcaption>초록 띠 = 채널(위쪽 끝은 저항, 아래쪽 끝은 지지) · 가운데 굵은 선 = 평균선(위로 기울면 상승 국면). 채널을 여러 번 두드리다 평균선이 깨지면 반전 신호로 봐요.</figcaption>
+      </figure>
+      <p class="lx"><b>설정 3개</b></p>
+      <ul class="tight">
+        <li><b>Multiplicative Factor</b> — 클수록 새 채널이 드물고 길게 유지돼요.</li>
+        <li><b>Slope</b> — 클수록 채널이 평평해져요.</li>
+        <li><b>Width %</b> — 낮을수록 채널이 좁아져요.</li>
+      </ul>
+      <p class="small">※ 공식 FAQ: “LuxAlgo Library에서 무료로 제공”, “리페인트·백페인팅 없음 — 지금 보이는 게 역사에 그대로 남음”.</p>
+      <div class="links"><a class="go" href="https://www.luxalgo.com/library/indicator/hypertrend/" target="_blank" rel="noopener">공식 페이지 보기 →</a></div>
+    </article>
+
+  </div>
+
+  <div class="card">
+    <h2>📊 한눈에 비교</h2>
+    <div class="tw" role="region" aria-label="국면 판별 지표 3종 비교표" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">CUSUM</th><th scope="col">Centerline Regime</th><th scope="col">HyperTrend</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">무엇을 재나</th><td>로그수익률이 평소와 달라진 <b>누적 압력</b></td><td>오실레이터가 <b>중심선 밖에서 버틴 정도</b></td><td>실시간 <b>추세 기울기 + 채널</b></td></tr>
+          <tr><th scope="row">무료</th><td><span class="yes">✅ 무료</span> (공식 FAQ)</td><td><span class="warn" style="color:var(--gold);font-weight:700">⚠️ 확인 필요</span> (Free 라벨 확인)</td><td><span class="yes">✅ 무료</span> (공식 FAQ)</td></tr>
+          <tr><th scope="row">리페인트</th><td>없음 (확정 전환점)</td><td>확인 봉 수만큼 늦게 확정</td><td>없음 · 백페인팅 없음</td></tr>
+          <tr><th scope="row">답하는 질문</th><td>“방향이 <b>언제</b> 바뀌었나?”</td><td>“지금 <b>어느 쪽</b>이 우세한가?”</td><td>“<b>어디까지</b> 밀릴 수 있나?”</td></tr>
+          <tr><th scope="row">차트에 보이는 것</th><td>기준선(초록/빨강) · 압력 밴드 · 삼각형</td><td>캔들 색칠 · 전환 라벨 · 중앙선 홀드</td><td>평균선 · 상단(저항) · 하단(지지)</td></tr>
+          <tr><th scope="row">한 줄 비유</th><td>쌓이는 체온</td><td>줄다리기 중앙선</td><td>스키장 레일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">← 표를 옆으로 밀면 전체가 보여요</p>
+  </div>
+
+  <div class="card">
+    <h2>🧩 이럴 땐 이걸 보세요</h2>
+    <ul class="tight">
+      <li><b>“방향이 바뀐 그 순간을 통계로 잡고 싶다”</b> → CUSUM</li>
+      <li><b>“익숙한 RSI·MACD로 상승·하락·혼조를 색과 라벨로 보고 싶다”</b> → Centerline Regime</li>
+      <li><b>“추세 채널의 지지선·저항선 가격이 필요하다”</b> → HyperTrend</li>
+      <li><b>셋을 같이 쓰면?</b> CUSUM은 ‘언제 바뀌었나(타이밍)’, Centerline은 ‘지금 어느 쪽이 우세한가(상태)’, HyperTrend는 ‘어디까지 밀릴 수 있나(가격 범위)’ — 서로 다른 질문에 답해요.</li>
+    </ul>
+    <p class="small">※ 라이브러리 설명에 그 밖의 국면 도구도 언급돼요: Volatility Regime Switches(변동성 국면), Market State Matrix(여러 상태 점수표), Hidden Markov Model Market Regimes(통계적 국면 모델). 무료 여부는 각 페이지에서 확인하세요.</p>
+  </div>
+
+  <div class="warncard">
+    <h2>⚠️ 국면 지표를 볼 때 꼭 기억할 것</h2>
+    <ul>
+      <li>셋 다 <b>설명용</b>이에요. 방향이 바뀐 뒤 증거가 쌓여야 표시돼요.</li>
+      <li>국면 라벨이 뜨자마자 진입하기보다, <b>“지금 어떤 전략을 켤지”</b>를 정하는 데 쓰세요(추세추종 ↔ 박스권).</li>
+      <li>“무료” 표시는 공식 페이지 기준(2026-12-26 확인)이에요. Library의 무료/유료 구분은 바뀔 수 있으니 차트에 얹기 전에 Free 라벨을 한 번 봐 주세요.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- ════════════════ TAB 3 · SMC/ICT 사전 ════════════════ -->
+<section id="panel-dict" role="tabpanel" aria-labelledby="tab-dict" aria-hidden="true" hidden>
+
+  <div class="card">
+    <h2>📖 SMC/ICT 쉬운말 사전</h2>
+    <p class="lead">LuxAlgo 차트에서 가장 많이 보게 될 말 9개를 <b>쉬운 말 + 비유 + 우리 ICT 세션 트래커와의 관계</b>로 정리했어요. 찾는 말을 검색창에 쳐 보세요.</p>
+    <div class="searchbar">
+      <input class="search" id="dictQ" type="search" inputmode="search" autocomplete="off" placeholder="찾는 말: BOS, FVG, 스윕, 리페인트…" aria-label="용어 검색">
+      <span class="count" id="dictCount" aria-live="polite">9 / 9개</span>
+    </div>
+    <div class="fchips" role="group" aria-label="용어 분류">
+      <button class="fchip" type="button" data-cat="all" aria-pressed="true">전체</button>
+      <button class="fchip" type="button" data-cat="structure" aria-pressed="false">구조 (BOS·CHoCH·MSS)</button>
+      <button class="fchip" type="button" data-cat="zone" aria-pressed="false">구간 (FVG·OB·EQH·프리미엄)</button>
+      <button class="fchip" type="button" data-cat="event" aria-pressed="false">이벤트 (스윕)</button>
+      <button class="fchip" type="button" data-cat="caution" aria-pressed="false">주의 (리페인트)</button>
+    </div>
+  </div>
+
+  <div class="grid2" id="dictList">
+
+    <article class="term" data-cat="structure" data-keys="bos break of structure 구조 돌파 브레이크 계속 추세 확인">
+      <div class="termhead"><span class="ko">BOS</span><span class="en">Break of Structure</span><span class="cat">구조</span></div>
+      <p class="def"><b>정의:</b> 지금 추세 방향으로 직전 스윙 고점(또는 저점)을 뚫고 나아가는 것. “추세가 계속된다”는 확인 도장이에요.</p>
+      <div class="simile"><b>🍋 비유</b>계단을 한 칸 더 올라가 “계속 올라가는 중!” 하고 도장 찍는 것.</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC 지표의 BOS 라벨 — 추세 방향으로 구조가 깨졌을 때 찍혀요. Internal(작은 구조·점선)과 Swing(큰 구조·실선) 두 층으로 나뉘어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>2026-12-24 골드 리포트의 “D 하락 <b>BOS 3,632.7</b>”처럼 똑같은 구조 언어를 쓰고 있어요.</p>
+    </article>
+
+    <article class="term" data-cat="structure" data-keys="choch change of character 성격 변화 반전 경고">
+      <div class="termhead"><span class="ko">CHoCH</span><span class="en">Change of Character</span><span class="cat">구조</span></div>
+      <p class="def"><b>정의:</b> 추세에 <b>반대로</b> 구조가 처음 깨지는 것 — 상승 중엔 직전 스윙 저점, 하락 중엔 직전 스윙 고점이 깨질 때예요. 반전의 첫 경고.</p>
+      <div class="simile"><b>🍋 비유</b>잘 가던 버스가 핸들을 반대로 꺾은 첫 순간 — 아직 방향이 바뀐 건 아니고 “바뀔 수도” 신호.</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC의 CHoCH 라벨. Price Action Concepts 툴킷엔 CHoCH(leading)와 CHoCH+(앞에 실패한 고점/저점이 있던 supported 버전)로 나뉘어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>리포트의 국면 표기(range/bull)와 4H MSS·FVG 미체결 위치를 같이 봐요. 공식 설명에도 “CHoCH는 증거이지 반전 확정이 아니다”라고 적혀 있어요 — 깊게 쉬었다가 추세가 이어지기도 해요.</p>
+    </article>
+
+    <article class="term" data-cat="structure" data-keys="mss market structure shift 시장 구조 전환">
+      <div class="termhead"><span class="ko">MSS</span><span class="en">Market Structure Shift</span><span class="cat">구조</span></div>
+      <p class="def"><b>정의:</b> 많은 트레이더가 CHoCH와 같은 뜻으로 써요. 더 엄격하게는 ‘<b>유동성 스윕 뒤 변위(큰 움직임)를 동반한</b> 반대 방향 구조 전환’.</p>
+      <div class="simile"><b>🍋 비유</b>줄다리기에서 상대 팀 줄이 갑자기 한 번에 끌려오는 것.</div>
+      <p class="lx"><b>LuxAlgo에선</b> 공식 문서도 “이 용어는 통일돼 있지 않다”고 말해요. Price Action Concepts엔 MSS 라벨이 없고(외부 리뷰), 대신 라이브러리에 MSS Sweeps·MSS Sweep Fib Retrace 지표가 따로 있어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>2026-12-24 나스닥 리포트의 “4H 상승 <b>MSS 27,936.25</b>”. 같은 말을 써도 계산 규칙이 도구마다 달라서 가격이 조금씩 달라요 — “같은 자리인지” 비교하며 쓰면 좋아요.</p>
+    </article>
+
+    <article class="term" data-cat="zone" data-keys="fvg ifvg fair value gap inversion 역전 공정가치 갭 비어 있는 구간 임밸런스">
+      <div class="termhead"><span class="ko">FVG / IFVG</span><span class="en">Fair Value Gap / Inversion FVG</span><span class="cat">구간</span></div>
+      <p class="def"><b>정의:</b> 캔들 3개 중 첫 캔들과 셋째 캔들 사이에 가격이 빨리 지나가면서 남은 <b>비어 있는 구간</b>이 FVG예요. <b>IFVG</b>는 그 구간이 실패(종가가 반대편으로 뚫음)해서 지지 ↔ 저항 역할이 뒤바뀐 것.</p>
+      <div class="simile"><b>🍋 비유</b>좁은 문으로 뛰어 지나간 자리 — 발자국이 파인 구멍(FVG). 그 구멍이 무너지면 “이제 여기는 바닥이 아니라 천장”으로 바뀌어요(IFVG).</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC에 FVG(자동 임계값 필터), Sweeps &amp; IFVGs에 IFVG(종가가 갭을 뚫어야 전환), Price Action Concepts엔 FVG·IFVG·Double FVG까지 있어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>2026-12-25 나스닥 리포트의 “4H 상승 FVG 미체결 <b>28,174.25~28,216.50</b>” — 아직 채워지지 않은 FVG를 기록해요.</p>
+    </article>
+
+    <article class="term" data-cat="zone" data-keys="오더블록 order block ob 주문 구역 창고">
+      <div class="termhead"><span class="ko">오더블록</span><span class="en">Order Block (OB)</span><span class="cat">구간</span></div>
+      <p class="def"><b>정의:</b> 큰 주문이 있었던 것으로 보는 캔들(또는 구간). 상승 오더블록은 하락 캔들 뒤 반등이 나온 자리, 하락 오더블록은 그 반대예요.</p>
+      <div class="simile"><b>🍋 비유</b>물류창고가 있던 자리 — 가격이 다시 지나가면 물건(주문)이 아직 쌓여 있어요.</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC의 내부/스윙 오더블록(최근 N개만 표시). 가격이 통과하면 ‘소진(미티게이션)’으로 보고 차트에서 지워요. Price Action Concepts는 거래량까지 보여 줘요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>따로 오더블록 통계는 없지만, 스윕·FVG와 같은 “가격이 다시 찾아오는 구간” 개념이에요.</p>
+    </article>
+
+    <article class="term" data-cat="zone" data-keys="eqh eql equal highs lows 동등 고점 저점 유동성 풀">
+      <div class="termhead"><span class="ko">EQH / EQL</span><span class="en">Equal Highs / Equal Lows</span><span class="cat">구간</span></div>
+      <p class="def"><b>정의:</b> 비슷한 높이에서 여러 번 막힌 고점(EQH), 또는 비슷한 낮이에서 여러 번 받쳐진 저점(EQL). 그 위·아래에 손절 주문이 줄 서 있어 ‘<b>유동성 풀</b>’이 돼요.</p>
+      <div class="simile"><b>🍋 비유</b>문 앞에 사람들이 줄 서 있는 곳 — 가격이 지나가면 줄 선 주문을 한 번에 먹어요.</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC의 EQH/EQL(Bars Confirmation = 확인 봉 수 설정). 라이브러리에 EQH/EQL Liquidity Zones(쓸어간 뒤 영역을 유지하거나 지우기)도 있어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>12-13 통계: 아시아 EQH 뒤 골드 뉴욕 오전 하락 13일 중 12일(92.3%), EQL 뒤 나스닥 15일 중 12일(80%) 하단 이탈 후 10일(66.7%) 반등. ※표본이 작아 참고용.</p>
+    </article>
+
+    <article class="term" data-cat="zone" data-keys="프리미엄 디스카운트 premium discount equilibrium 균형 비싼 싼">
+      <div class="termhead"><span class="ko">프리미엄 / 디스카운트</span><span class="en">Premium / Discount · Equilibrium</span><span class="cat">구간</span></div>
+      <p class="def"><b>정의:</b> 최근 스윙 범위를 위·아래로 나눠, 위쪽 절반을 프리미엄(비싼 곳), 아래쪽 절반을 디스카운트(싼 곳), 가운데 50%를 균형(Equilibrium)이라고 해요.</p>
+      <div class="simile"><b>🍋 비유</b>같은 과일이 시장 맨 위에서는 비싸고 아래쪽에서는 싸요 — 사려면 아래쪽, 팔려면 위쪽.</div>
+      <p class="lx"><b>LuxAlgo에선</b> SMC와 Price Action Concepts에 프리미엄·할인 구역과 50% 균형선이 그려져요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>아시아 세션 고점·저점 폭 안에서 런던 스윕이 어디쯤인지 볼 때 같은 “범위 안 어디쯤인가” 개념으로 쓸 수 있어요.</p>
+    </article>
+
+    <article class="term" data-cat="event" data-keys="스윕 sweep liquidity sweep stop hunt raid purge 유동성 사냥 손절 꼬리">
+      <div class="termhead"><span class="ko">스윕</span><span class="en">Liquidity Sweep</span><span class="cat">이벤트</span></div>
+      <p class="def"><b>정의:</b> 직전 고점·저점(또는 EQH/EQL)을 찌르고(주로 꼬리로) <b>다시 안으로 돌아와 마감</b>하는 것. “손절 주문이 털렸다”고 읽어요. stop hunt·raid·purge도 같은 말이에요.</p>
+      <div class="simile"><b>🍋 비유</b>문을 “콩” 두드려 보고 안 열리자 모른 척 돌아서는 것 — 문을 연 건 두드린 쪽이 아니라 안에 있던 사람들이죠.</div>
+      <p class="lx"><b>LuxAlgo에선</b> Liquidity Sweeps(꼬리만 / 이탈 후 재시험), Sweeps &amp; IFVGs, MSS Sweeps(꼬리로 찌르고 같은 봉 안에서 마감). “안으로 마감하면 스윕, 밖에서 버티면 돌파”가 공식 구분이에요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>12-24 리포트 기준 고점 스윕 반전 65.0%(골드)·저점 스윕 지속 62.5%. 스윕 뒤 반전인지 지속인지는 세션·자산마다 달라서 우리 통계로 확인해요.</p>
+    </article>
+
+    <article class="term" data-cat="caution" data-keys="리페인트 repaint backpaint 백페인팅 늦게 다시 그리기">
+      <div class="termhead"><span class="ko">리페인트</span><span class="en">Repaint / Backpaint</span><span class="cat">주의</span></div>
+      <p class="def"><b>정의:</b> 과거 차트에서는 제때 찍힌 것처럼 보이지만, 실시간에서는 <b>늦게 찍히거나 값이 바뀌는</b> 성질. 미래 데이터를 과거에 그려 넣는 건 백페인팅이라고 해요.</p>
+      <div class="simile"><b>🍋 비유</b>시험문제를 다 풀고 채점표가 나온 뒤에야 답을 적는 학생 — 지난 시험지 점수는 백점인데 실전에선 못 써요.</div>
+      <p class="lx"><b>LuxAlgo에선</b> 스윙 고점·저점은 오른쪽 N봉이 마감돼야 확정돼서 <b>스윙 라벨이 N봉 뒤에 찍혀요</b>. Price Action Concepts는 “구조 라벨은 실시간, 스윙 라벨·EQH/EQL·유동성 추세선은 스윙 확정 뒤”라고 적어요. 반대로 CUSUM의 확정 전환점과 HyperTrend는 리페인트가 없다고 공식 페이지에 적혀 있어요.</p>
+      <p class="ours"><b>우리 ICT 세션 트래커와</b>우리 통계도 ‘완료된 세션’만 쌓고, 익일 성과는 ‘확정 시초가’를 따로 기록해요. 같은 이유예요 — 과거 차트를 실시간처럼 믿지 않으려고요.</p>
+    </article>
+
+  </div>
+
+  <div class="empty" id="dictEmpty" hidden>검색한 말과 맞는 용어가 없어요. 다른 말로 찾아보거나, 5번 ‘우리 전략 적용’ 탭 아래 요청란에 “이 말도 넣어 주세요”라고 적어 주세요.</div>
+
+</section>
+
+<!-- ════════════════ TAB 4 · 요금제 비교 ════════════════ -->
+<section id="panel-pricing" role="tabpanel" aria-labelledby="tab-pricing" aria-hidden="true" hidden>
+
+  <div class="pick">
+    <h2>🎯 데프홍님에겐 이 조합을 추천해요</h2>
+    <ol>
+      <li><b>지금은 Free $0부터.</b> 카드 등록·기간 제한 없이 Vela 차트 + Library 무료 지표 + 1일 오더플로우 + 매매일지 + 모의계좌 + Quant 소량을 쓸 수 있어요.</li>
+      <li><b>실시간 CME 선물 데이터</b>(골드·나스닥 선물 실시간)가 Vela에서 꼭 필요해질 때만 <b>Essential</b>을 검토하세요 — 월 $39.99, 연 결제 시 월 $24.99(연 $299.88).</li>
+      <li>우리 ICT 세션 트래커는 야후 선물(GC=F·NQ=F) 15분봉으로 이미 무료로 돌아가요. LuxAlgo는 먼저 <b>“내 눈과 라벨을 비교해 보는 거울”</b>로 쓰는 게 알찬 선택이에요.</li>
+    </ol>
+    <p class="small">※ 웹사이트에서 결제한 구독은 첫 결제에 한해 30일 환불 보장이 있어요(공식 Plans 문서).</p>
+  </div>
+
+  <div class="card">
+    <h2>🆓 Free $0에 들어 있는 것 / 없는 것</h2>
+    <ul class="tight">
+      <li><b>있어요:</b> Vela 실시간 차트(주식·ETF·암호화폐·외환·원자재) · Library 무료 지표 · Orderflow Suite 1일 이력 · 무제한 가격 알림 + Custom Alert 5개 · 매매일지(Journal) · 모의계좌 · Quant(코딩 에이전트) 기본 사용 · 히스토리컬 바 5,000개 · 워크스페이스 10개.</li>
+      <li><b>없어요:</b> 실시간 CME 선물 데이터 · 웹훅 자동화 · 전체 Library(유료 전용 지표) · 30일 넘는 오더플로우 이력 · 백테스트 루프 · Custom Alert 5개 초과.</li>
+      <li><b>모든 플랜 공통:</b> 탭당 차트 16개 · 차트당 도구 무제한 · 지표 템플릿·워치리스트 무제한 · 가격 알림 무제한 · 매매일지.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>💵 5가지 요금제 한 줄 요약</h2>
+    <p class="lead">표준 USD 정가(2026-12-26 공식 문서 확인). ‘연’ 표시는 연 결제 시 월환산 가격이에요.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="nm">Free</div>
+        <div class="pr">$0</div>
+        <div class="yr">평생 무료 · 카드 불필요</div>
+        <p>맛보기가 아니라 ‘진짜 무료’. Vela 차트 + 무료 지표 + 1일 오더플로우.</p>
+      </div>
+      <div class="plan hot">
+        <div class="nm">Essential</div>
+        <div class="pr">$39.99/월</div>
+        <div class="yr">연 $24.99/월 · $299.88/년</div>
+        <p>차트 쓰는 분들용: 전체 Library + 실시간 CME 선물 + 웹훅 + 오더플로우 30일.</p>
+      </div>
+      <div class="plan">
+        <div class="nm">Premium</div>
+        <div class="pr">$67.99/월</div>
+        <div class="yr">연 $39.99/월 · $479.88/년</div>
+        <p>더 깊게: 오더플로우 90일 + Quant 5× + 알림 100개.</p>
+      </div>
+      <div class="plan">
+        <div class="nm">Ultimate</div>
+        <div class="pr">$119.99/월</div>
+        <div class="yr">연 $59.99/월 · $719.88/년</div>
+        <p>풀 플랫폼(인기): 백테스트 루프 + 오더플로우 1년 + Quant 2× Premium.</p>
+      </div>
+      <div class="plan">
+        <div class="nm">Ultra</div>
+        <div class="pr">$229.99/월</div>
+        <div class="yr">연 $119.99/월 · $1,439.88/년</div>
+        <p>최대 화력: 오더플로우 전체 이력 + Quant 8× Premium + 알림 500개.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 요금제 자세히 비교</h2>
+    <div class="tw" role="region" aria-label="요금제 5종 비교표" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">Free</th><th scope="col">Essential</th><th scope="col">Premium</th><th scope="col">Ultimate</th><th scope="col">Ultra</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">월 정가</th><td class="num">$0</td><td class="num">$39.99</td><td class="num">$67.99</td><td class="num">$119.99</td><td class="num">$229.99</td></tr>
+          <tr><th scope="row">연 결제(월환산)</th><td class="num">—</td><td class="num">$24.99</td><td class="num">$39.99</td><td class="num">$59.99</td><td class="num">$119.99</td></tr>
+          <tr><th scope="row">연 결제 총액</th><td class="num">$0</td><td class="num">$299.88</td><td class="num">$479.88</td><td class="num">$719.88</td><td class="num">$1,439.88</td></tr>
+          <tr><th scope="row">Library</th><td>무료 지표</td><td>전체</td><td>전체</td><td>전체</td><td>전체</td></tr>
+          <tr><th scope="row">실시간 CME 선물</th><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">웹훅 자동화</th><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">오더플로우 이력</th><td>1일</td><td>30일</td><td>90일</td><td>1년</td><td>전체 이력</td></tr>
+          <tr><th scope="row">Quant 사용량</th><td>기본 포함</td><td>3× Free</td><td>5× Free</td><td>2× Premium</td><td>8× Premium</td></tr>
+          <tr><th scope="row">Custom Alerts</th><td class="num">5</td><td class="num">50</td><td class="num">100</td><td class="num">200</td><td class="num">500</td></tr>
+          <tr><th scope="row">히스토리컬 바</th><td class="num">5,000</td><td class="num">10,000</td><td class="num">20,000</td><td class="num">30,000</td><td class="num">50,000</td></tr>
+          <tr><th scope="row">워크스페이스</th><td class="num">10</td><td class="num">20</td><td class="num">50</td><td class="num">100</td><td class="num">200</td></tr>
+          <tr><th scope="row">백테스트 루프</th><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">← 표를 옆으로 밀면 Ultra까지 보여요</p>
+  </div>
+
+  <div class="card">
+    <h2>💡 돈을 내면 뭐가 늘어나나요? (쉬운 말)</h2>
+    <ol class="steps">
+      <li><b>전체 라이브러리</b> — 무료 지표 말고 유료 전용 지표까지.</li>
+      <li><b>실시간 CME 선물 데이터</b> — 골드·나스닥 ‘선물’을 Vela에서 실시간으로. (지금 우리 트래커는 Yahoo 선물 15분봉이라 무료)</li>
+      <li><b>오더플로우 이력</b> — 실제 체결의 매수·매도 흐름을 되돌아볼 수 있는 기간: 1일 → 30일 → 90일 → 1년 → 전체.</li>
+      <li><b>Quant 사용량</b> — AI 코딩 에이전트 Quant를 더 많이.</li>
+      <li><b>알림·저장 공간</b> — Custom Alert(5→50→100→200→500), 히스토리컬 바, 워크스페이스.</li>
+    </ol>
+  </div>
+
+  <div class="warncard">
+    <h2>🚧 결제 전 체크 4가지</h2>
+    <ul>
+      <li><b>할인가는 첫 결제만.</b> 2026-12-26 요금제 페이지엔 연간 할인 배너가 떠 있었어요(예: Essential 연 $14.92/월 표시, 첫 결제 $179.00 후 갱신 $299.88/년). 갱신은 표준 정가로 돌아가요 — <b>예산은 정가로 잡으세요.</b></li>
+      <li><b>원화 카드 결제</b>는 환율·해외수수료·세금에 따라 원화 금액이 달라져요. 현지 통화로 결제되는 국가는 Quant 한도가 다를 수 있다고 공식 문서에 적혀 있어요.</li>
+      <li><b>Flagship Toolkit</b>(Price Action Concepts·Signals &amp; Overlays·Oscillator Matrix)이 어느 플랜부터인지 11월 말 변경 이후 공식 문서에 명확히 안 적혀 있어요. 공식 Plans 문서는 Essential에 ‘전체 Library’, 요금제 페이지 글은 ‘독점 지표는 Premium부터’로 읽혀요. Essential을 고민 중이면 구매 전 LuxAlgo 고객센터에 한 번 확인하세요. (외부 리뷰 Kagels Trading, 2026-11-29 확인)</li>
+      <li><b>Vela iPhone 앱에서 구독</b>하면 환불은 Apple 규정을 따라요. 웹사이트 구독은 첫 결제 30일 환불 보장.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>🔗 가격·플랜 공식 페이지</h2>
+    <div class="links">
+      <a class="go primary" href="https://www.luxalgo.com/pricing/" target="_blank" rel="noopener">💰 요금제 페이지</a>
+      <a class="go" href="https://docs.luxalgo.com/platform/account/plans" target="_blank" rel="noopener">📄 플랜 공식 문서</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════ TAB 5 · 우리 전략 적용 ════════════════ -->
+<section id="panel-apply" role="tabpanel" aria-labelledby="tab-apply" aria-hidden="true" hidden>
+
+  <div class="card">
+    <h2>📊 한국장 ‘시장 국면 6국면’ vs CUSUM</h2>
+    <p class="lead">우리가 매일 마감 뒤 기록하는 6국면은 <b>이동평균과 변동성</b>으로 장을 분류해요. CUSUM은 <b>수익률이 통계적으로 달라진 순간</b>을 잡아요. 서로 다른 질문에 답하는 도구예요.</p>
+    <ul class="tight">
+      <li><b>우리 6국면</b> (stocks/market_regime.py): 추세 3 × 변동성 2.<br>
+        · 추세: 코스피·코스닥 <b>20일 수익률 평균</b> + <b>MA20 대비 평균</b> — 상승(≥ +3.0% &amp; ≥ +1.0%) / 하락(≤ −3.0% &amp; ≤ −1.0%) / 그 밖은 횡보.<br>
+        · 변동성: 20일 일간 수익률 표준편차가 60일 변동성 × 1.15 이상이거나 4.0% 이상이면 고변동.</li>
+      <li><b>최근 기록:</b> 12-18~12-23 <b>상승·저변동</b> → 12-24 <b>횡보·저변동</b>(코스피 5,246.43 +0.44%, 코스닥 737.23 −0.45%).</li>
+    </ul>
+    <div class="tw" role="region" aria-label="우리 6국면과 CUSUM 비교표" tabindex="0">
+      <table style="min-width:520px">
+        <thead><tr><th scope="col">구분</th><th scope="col">우리 한국장 6국면</th><th scope="col">CUSUM</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">재는 것</th><td>20일 수익률 + MA20 대비 위치, 20일 변동성</td><td>지수 일간 로그수익률 표준점수의 누적 압력</td></tr>
+          <tr><th scope="row">상태</th><td>6개 (상승·횡보·하락 × 고변동·저변동)</td><td>상승 국면 · 하락 국면 (2개)</td></tr>
+          <tr><th scope="row">바뀌는 조건</th><td>기준 통과 (예: 상승 = 20일 수익률 ≥ +3.0% &amp; MA20 대비 ≥ +1.0%)</td><td>Slack k 넘는 편차가 쌓여 Threshold h 초과</td></tr>
+          <tr><th scope="row">속도</th><td>20일 평균이라 느림</td><td>증거가 쌓여야 확인 → 이것도 사후적</td></tr>
+          <tr><th scope="row">주는 것</th><td>“그날 어떤 장세였나” 기록</td><td>“국면이 바뀐 날” 시점 표시</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">📌 <b>해 볼 만한 아이디어(아직 안 한 것):</b> 코스피 일간 수익률로 CUSUM을 ‘참고 지표’로 계산해서, 우리 시장 국면 기록 옆에 ‘전환 감지일’ 열을 나란히 붙여 보기. 어느 쪽이 더 빨리·덜 헛되이 국면을 잡는지 비교할 수 있어요. 해 보고 싶으면 아래 요청란에 적어 주세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>🥇 골드·나스닥 ICT 트래커 공부 팁</h2>
+    <p class="lead">오늘 기준(2026-12-25 리포트): GOLD <b>3,646.2 (+0.76%)</b> · <b>range</b> · PDH 3,642.2 스윕 / NAS100 <b>28,267.25 (+0.44%)</b> · <b>bull</b> · 4H 상승 FVG 미체결 <b>28,174.25~28,216.50</b>.<br>
+    12-24 리포트엔 GOLD “D 하락 BOS 3,632.7 / 4H 상승 MSS 3,638.4”, NAS100 “4H 상승 MSS 27,936.25”가 기록돼 있어요.</p>
+    <ol class="steps">
+      <li><b>무료 계정으로 Vela를 열어요</b> (카드 없음). SMC·CUSUM·HyperTrend를 골드·나스닥 15분봉·4H에 얹어요.</li>
+      <li><b>비교 일지:</b> 우리 리포트의 라벨(BOS·MSS·FVG 가격)과 LuxAlgo 라벨이 같은 자리인지 3일만 기록해요. 계산 규칙 차이를 눈으로 확인할 수 있어요.</li>
+      <li><b>늦게 찍히는 라벨은 사후 검증용만.</b> 스윙 라벨·EQH/EQL은 몇 봉 뒤에 찍혀요 → 실시간 신호로 쓰지 않아요.</li>
+      <li><b>국면 × 우리 통계:</b> 리페인트 없는 CUSUM·HyperTrend 국면과 우리 세션 통계(고점 스윕 반전 65.0% 등)를 교차해서 “국면별 승률이 갈리는지”를 표본으로 확인해요.</li>
+      <li><b>진입 규칙은 그대로:</b> 셋업 1개 반복 · 손절 1 : 익절 2 이상. 도구는 판단을 돕는 거울이지 규칙을 대신하지 않아요.</li>
+      <li><b>도구가 늘면 규칙이 흔들려요.</b> 한 번에 하나만 골라 2주 관찰한 뒤 채택해요.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>✅ 직접 해볼 체크리스트</h2>
+    <p class="lead">체크 표시는 이 기기에 저장돼요. <b id="checkCount">0 / 7 완료</b></p>
+    <div class="pbar" id="checkBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="chkwrap">
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="01"><span class="txt"><b>Vela 무료 계정으로 차트 열어 보기</b> — 카드 등록 없이 Free. <a href="https://vela.luxalgo.com/chart" target="_blank" rel="noopener">vela.luxalgo.com/chart</a></span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="02"><span class="txt"><b>SMC 지표를 골드·나스닥 15분봉에 얹어 보기</b> — 우리 리포트 라벨과 같은 자리인지 비교. <a href="https://www.luxalgo.com/library/indicator/smart-money-concepts-smc/" target="_blank" rel="noopener">SMC 공식 페이지</a></span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="03"><span class="txt"><b>CUSUM을 4H에 얹어 보기</b> — 우리 리포트의 국면 표기(예: 12-25 GOLD range)와 비교. <a href="https://www.luxalgo.com/library/indicator/change-point-detection-cusum/" target="_blank" rel="noopener">CUSUM 공식 페이지</a></span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="04"><span class="txt"><b>HyperTrend 채널과 우리 PDH·PDL·FVG 미체결 가격대 비교</b> <a href="https://www.luxalgo.com/library/indicator/hypertrend/" target="_blank" rel="noopener">HyperTrend 공식 페이지</a></span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="05"><span class="txt"><b>Centerline Regime을 RSI로 한 번</b> — 무료 라벨부터 확인. <a href="https://www.luxalgo.com/library/indicator/centerline-regime/" target="_blank" rel="noopener">Centerline Regime 공식 페이지</a></span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="06"><span class="txt"><b>‘실시간 CME 선물 데이터’가 정말 필요한지 적어 보기</b> — 없어도 우리 트래커는 Yahoo 선물 15분봉으로 무료로 돌아가요.</span></label>
+      <label class="chkrow"><input class="chk" type="checkbox" data-id="07"><span class="txt"><b>Essential이 고민되면 가격·환불 조건 확인</b> — 월 $39.99 vs 연 $24.99/월, 첫 결제 30일 환불 보장. <a href="https://www.luxalgo.com/pricing/" target="_blank" rel="noopener">요금제 페이지</a></span></label>
+    </div>
+  </div>
+
+  <div class="card req">
+    <h2>✨ 요청란</h2>
+    <p class="lead">이 가이드에 추가하거나 고칠 내용을 적어 두면 다음에 반영해요. (예: “MSS Sweeps 지표도 설명해 줘”, “코스피 CUSUM 계산해 줘”)</p>
+    <textarea id="reqText" rows="3" placeholder="예: 오더블록이랑 브레이커 블록 차이도 넣어 주세요" aria-label="요청 내용"></textarea>
+    <div><a class="send" href="prompt:LuxAlgo 쉬운말 가이드에 추가하거나 고칠 내용이 있어요. 요청란을 확인해 주세요.">요청 보내기</a></div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <details class="src">
+    <summary>📎 공식 출처·확인 시각 보기 (2026-12-26 KST 확인)</summary>
+    <ul>
+      <li>LuxAlgo Plans (공식 문서) — <a href="https://docs.luxalgo.com/platform/account/plans" target="_blank" rel="noopener">docs.luxalgo.com/platform/account/plans</a></li>
+      <li>LuxAlgo Pricing — <a href="https://www.luxalgo.com/pricing/" target="_blank" rel="noopener">luxalgo.com/pricing</a></li>
+      <li>LuxAlgo Library (전체 목록) — <a href="https://www.luxalgo.com/library/" target="_blank" rel="noopener">luxalgo.com/library</a></li>
+      <li>Change-Point Detection (CUSUM) — <a href="https://www.luxalgo.com/library/indicator/change-point-detection-cusum/" target="_blank" rel="noopener">luxalgo.com/library/indicator/change-point-detection-cusum</a></li>
+      <li>Centerline Regime — <a href="https://www.luxalgo.com/library/indicator/centerline-regime/" target="_blank" rel="noopener">luxalgo.com/library/indicator/centerline-regime</a></li>
+      <li>HyperTrend — <a href="https://www.luxalgo.com/library/indicator/hypertrend/" target="_blank" rel="noopener">luxalgo.com/library/indicator/hypertrend</a></li>
+      <li>Smart Money Concepts (SMC) — <a href="https://www.luxalgo.com/library/indicator/smart-money-concepts-smc/" target="_blank" rel="noopener">luxalgo.com/library/indicator/smart-money-concepts-smc</a></li>
+      <li>Sweeps &amp; IFVGs — <a href="https://www.luxalgo.com/library/indicator/sweeps-ifvgs/" target="_blank" rel="noopener">luxalgo.com/library/indicator/sweeps-ifvgs</a></li>
+      <li>Price Action Concepts — <a href="https://www.luxalgo.com/library/indicator/luxalgo-price-action-concepts/" target="_blank" rel="noopener">luxalgo.com/library/indicator/luxalgo-price-action-concepts</a></li>
+      <li>Liquidity Sweep (개념) — <a href="https://www.luxalgo.com/library/concept/liquidity-sweep/" target="_blank" rel="noopener">luxalgo.com/library/concept/liquidity-sweep</a></li>
+      <li>Change of Character (개념) — <a href="https://www.luxalgo.com/library/concept/change-of-character/" target="_blank" rel="noopener">luxalgo.com/library/concept/change-of-character</a></li>
+      <li>Trend Regime Label (개념) — <a href="https://www.luxalgo.com/library/concept/trend-regime-label/" target="_blank" rel="noopener">luxalgo.com/library/concept/trend-regime-label</a></li>
+      <li>Swing High/low (개념) — <a href="https://www.luxalgo.com/library/concept/swing-high-low/" target="_blank" rel="noopener">luxalgo.com/library/concept/swing-high-low</a></li>
+      <li>TradingView에서 어디로 갔나 (공식 블로그, 2026-11-27) — <a href="https://www.luxalgo.com/blog/tradingview-hid-luxalgo-indicators-where-to-find-them/" target="_blank" rel="noopener">luxalgo.com/blog/tradingview-hid-luxalgo-indicators-where-to-find-them</a></li>
+      <li>참고(외부 리뷰) Kagels Trading, 2026-11-29 확인 — <a href="https://kagels-trading.com/blog/luxalgo-review/" target="_blank" rel="noopener">kagels-trading.com/blog/luxalgo-review</a></li>
+      <li>참고(외부) TraderJury — Vela 출시 2026-08-31, TradingView 검색 변화 — <a href="https://traderjury.com/en-gb/reviews/indicators/luxalgo-signals-overlays" target="_blank" rel="noopener">traderjury.com</a></li>
+      <li>우리 데이터: stocks/market_regimes.json (2026-12-24 기준) · ICT 세션 리포트 (2026-12-25 기준)</li>
+    </ul>
+  </details>
+  <p class="footnote">정보 제공용이에요. 투자 판단과 매매는 본인 몫이고, 가격·기능은 바뀔 수 있으니 결제 전에 공식 페이지를 확인하세요. 이 가이드는 2026-12-26 KST에 공식 문서를 확인해 만든 고정본이에요. 틀리거나 바뀐 부분은 요청란으로 알려 주세요.</p>
+  <p class="footnote">📚 LuxAlgo 쉬운말 가이드 · 데프홍님 전용 · Pickle</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var K_TAB = 'luxalgo.tab';
+  var K_REQ = 'luxalgo.v1.pending_request';
+  var K_CHK = 'luxalgo.v1.check.';
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function ssSet(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
+
+  /* ── 탭 ─────────────────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('section[role="tabpanel"]'));
+  var TAB_NAMES = tabs.map(function(b){ return b.getAttribute('data-tab'); });
+
+  function showTab(name, save){
+    if (TAB_NAMES.indexOf(name) === -1) name = 'overview';
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    panels.forEach(function(p){
+      var on = p.id === 'panel-' + name;
+      p.hidden = !on;
+      p.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    if (save) ssSet(K_TAB, name);
+  }
+
+  tabs.forEach(function(b, i){
+    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab'), true); });
+    b.addEventListener('keydown', function(e){
+      var ni = -1, n = tabs.length;
+      if (e.key === 'ArrowRight') ni = (i + 1) % n;
+      else if (e.key === 'ArrowLeft') ni = (i - 1 + n) % n;
+      else if (e.key === 'Home') ni = 0;
+      else if (e.key === 'End') ni = n - 1;
+      if (ni >= 0){
+        e.preventDefault();
+        showTab(tabs[ni].getAttribute('data-tab'), true);
+        tabs[ni].focus();
+      }
+    });
+  });
+
+  try {
+    var savedTab = ssGet(K_TAB);
+    if (savedTab && TAB_NAMES.indexOf(savedTab) !== -1) showTab(savedTab, false);
+  } catch(e){}
+
+  /* ── 사전 검색·분류 ─────────────────────────────── */
+  var qInput = document.getElementById('dictQ');
+  var terms = Array.prototype.slice.call(document.querySelectorAll('.term'));
+  var countEl = document.getElementById('dictCount');
+  var emptyEl = document.getElementById('dictEmpty');
+  var fchips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var curCat = 'all';
+
+  function applyDict(){
+    var q = (qInput && qInput.value ? qInput.value : '').trim().toLowerCase();
+    var shown = 0;
+    terms.forEach(function(t){
+      var okCat = (curCat === 'all') || t.getAttribute('data-cat') === curCat;
+      var keys = (t.getAttribute('data-keys') || '').toLowerCase();
+      var okQ = !q || keys.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      if (show) t.classList.remove('hide'); else t.classList.add('hide');
+      if (show) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' / ' + terms.length + '개';
+    if (emptyEl) emptyEl.hidden = (shown !== 0);
+  }
+
+  if (qInput){
+    qInput.addEventListener('input', applyDict);
+    qInput.addEventListener('search', applyDict);
+  }
+  fchips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      curCat = ch.getAttribute('data-cat') || 'all';
+      fchips.forEach(function(c){ c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
+      applyDict();
+    });
+  });
+  if (terms.length) applyDict();
+
+  /* ── 체크리스트 (항목마다 따로 저장) ───────────── */
+  var checks = Array.prototype.slice.call(document.querySelectorAll('input.chk'));
+  var pbar = document.getElementById('checkBar');
+  var pcnt = document.getElementById('checkCount');
+
+  function refreshCheck(){
+    var done = 0;
+    checks.forEach(function(c, i){
+      var on = !!c.checked;
+      if (on) done++;
+      if (pbar && pbar.children[i]) pbar.children[i].className = on ? 'on' : '';
+      var row = c.closest ? c.closest('.chkrow') : null;
+      if (row) row.classList.toggle('done', on);
+    });
+    if (pcnt) pcnt.textContent = done + ' / ' + checks.length + ' 완료';
+  }
+
+  checks.forEach(function(c){
+    var id = c.getAttribute('data-id');
+    c.checked = (lsGet(K_CHK + id) === '1');
+    c.addEventListener('change', function(){
+      lsSet(K_CHK + id, c.checked ? '1' : '0');
+      refreshCheck();
+    });
+  });
+  if (checks.length) refreshCheck();
+
+  /* ── 요청란 ─────────────────────────────────────── */
+  var ta = document.getElementById('reqText');
+  if (ta){
+    var saved = lsGet(K_REQ);
+    if (saved) ta.value = saved;
+    var timer = null;
+    ta.addEventListener('input', function(){
+      var val = ta.value;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ lsSet(K_REQ, val); }, 400);
+    });
+  }
+})();
+</script>
+</body>
+</html>
