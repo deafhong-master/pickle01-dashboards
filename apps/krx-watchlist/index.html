@@ -250,6 +250,29 @@
   .src.screen3x{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .src.manual{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   .src.preBreakout{border-style:dashed}
+
+  /* ── 과열·초소형 주의 배지 ───────────────── */
+  .cbadge{
+    display:inline-flex;align-items:center;gap:3px;
+    font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;
+    padding:2px 6px;border-radius:2px;white-space:nowrap;vertical-align:1px;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  }
+  .cbadge small{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:0;opacity:.88}
+  .cbadge.ultra{color:#fff;background:#B3261E;border-color:#B3261E}
+  .cbadge.extreme{color:#B3261E;background:#FCE8E6;border-color:rgba(179,38,30,.45)}
+  .cbadge.hot{color:#8A5200;background:#FBF0DB;border-color:rgba(154,91,0,.35)}
+  .cbadge.small{color:var(--ink-2);background:var(--surface-2);border-color:var(--line)}
+  @media (prefers-color-scheme: dark){
+    .cbadge.ultra{color:#1A0B09;background:#FF8A78;border-color:#FF8A78}
+    .cbadge.extreme{color:#FFB4A8;background:#3A1614;border-color:rgba(255,138,120,.42)}
+    .cbadge.hot{color:#FFC46B;background:#332411;border-color:rgba(255,196,107,.38)}
+  }
+  .pill.caution-pill[aria-pressed="true"].safe{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .pill.caution-pill[aria-pressed="true"].ultra{background:#B3261E;border-color:#B3261E;color:#fff}
+  @media (prefers-color-scheme: dark){
+    .pill.caution-pill[aria-pressed="true"].ultra{color:#1A0B09;background:#FF8A78;border-color:#FF8A78}
+  }
   .trk{
     font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:var(--accent);
     border:1px solid var(--accent);border-radius:2px;padding:0 3px;white-space:nowrap;
@@ -635,6 +658,7 @@
   .ana-srow .nm b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ana-srow .sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:2px;font-family:var(--mono);font-size:8.5px;color:var(--muted)}
   .ana-srow .sub .tag,.ana-srow .sub .src,.ana-srow .sub .sup{font-size:8.5px;padding:0 4px;line-height:1.6}
+  .ana-srow .sub .cbadge{font-size:8px;padding:0 4px;line-height:1.6}
   .ana-srow .r{font-family:var(--mono);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;padding-top:1px}
   .ana-srow .r.pend{font-family:var(--sans);font-size:10px;font-weight:700;color:var(--muted)}
   .ana-tb{display:grid;gap:16px;margin-top:2px}
@@ -657,6 +681,7 @@
   .ana-trow .nm b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ana-trow .nm .sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:2px;font-family:var(--mono);font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ana-trow .nm .sub .tag,.ana-trow .nm .sub .src,.ana-trow .nm .sub .sup{font-size:8.5px;padding:0 4px;line-height:1.6}
+  .ana-trow .nm .sub .cbadge{font-size:8px;padding:0 4px;line-height:1.6}
   .ana-trow .r{font-family:var(--mono);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:1px}
 
   footer{
@@ -889,6 +914,18 @@
         <p class="gfoot">수급 갈래는 편입일 외국인·기관 순매수 부호로 나누고 한 종목은 한 갈래에만 들어갑니다(양매수 → 외인 순매수 → 기관 순매수 → 양매도 → 보합·한쪽 매도). 국면 갈래는 편입일의 시장 국면 기록(`stocks/market_regimes.json`) 기준입니다.</p>
       </div>
       <div class="gsec">
+        <h4><span class="gk">Caution</span>과열·초소형 주의 표시</h4>
+        <span class="gform">편입일 회전율 5%↑ · 15%↑ · 초소형</span>
+        <p>종목을 담은 날(편입일)의 회전율과 시총 분류로 주의 배지를 붙입니다. 편입 조건은 바꾸지 않고 표본만 더 쌓아 성적을 지켜보기 위한 표시입니다.</p>
+        <ul class="glist">
+          <li><span class="cbadge ultra">🚨 과열+초소형</span><span>편입일 회전율 5% 이상 + 초소형(초강력 주의) · 15% 이상이면 15%+도 함께 표시</span></li>
+          <li><span class="cbadge extreme">🔥 극과열 15%+</span><span>편입일 회전율 15% 이상</span></li>
+          <li><span class="cbadge hot">🔥 과열 5%+</span><span>편입일 회전율 5% 이상 ~ 15% 미만</span></li>
+          <li><span class="cbadge small">🔸 초소형</span><span>시가총액 1,000억 원 미만</span></li>
+        </ul>
+        <p class="gfoot">배지가 없으면 <b>주의 제외(안정)</b> — 편입일 회전율 5% 미만이면서 초소형이 아닙니다. 관심종목 위쪽 <b>주의</b> 필터로 골라 볼 수 있고, 성과 돌아보기의 첫 표에서 주의군과 안정군 성적을 나란히 비교합니다.</p>
+      </div>
+      <div class="gsec">
         <h4><span class="gk">Auto-track</span>자동 추적 · 추적 취소</h4>
         <p>스크리닝(<b>거래량 3배+</b>·<b>전조·돌파</b>)에 걸린 종목 중 <b>자동 편입 게이트</b>를 넘은 종목만 추적 목록에 들어가고, 다음 거래일부터 매일 종가·등락률·회전율·수급이 기록됩니다. 게이트는 <b>회전율 1.5% 이상 또는 당일 거래대금 50억 원 이상</b>이면서 <b>외국인·기관 중 1곳 이상 순매수</b>이고, 수급은 편입 시점 값(당일 집계 전이면 직전 거래일 값·날짜 표기)을 씁니다. 게이트를 못 넘은 종목은 <b>오늘의 스크리닝</b>에는 그대로 남지만 추적되지는 않습니다. 이 게이트는 <b>2026-12-15부터 새로 편입되는 종목</b>에 적용되고, 이미 추적 중인 종목은 그대로 유지됩니다(2026-12-14 1주차 중간점검 반영). <b>담은 기준가</b>는 편입일 다음 거래일 <b>시초가</b>이고, 편입일 종가는 참고용으로 나란히 보여 줍니다. 시초가가 나오기 전(편입 당일·장 시작 전)에는 `익일 시초가 대기`로 표시되고 수익률은 비어 있습니다.</p>
         <ul class="glist">
@@ -918,7 +955,8 @@
     <div class="meta-line" id="watchMeta"></div>
     <div class="controls watch-filters">
       <div class="pillrow"><span class="flbl">출처</span><div class="pills" id="watchSourcePills"></div></div>
-      <div class="pillrow"><span class="flbl">시총</span><div class="pills" id="watchSizePills"></div></div>    </div>
+      <div class="pillrow"><span class="flbl">시총</span><div class="pills" id="watchSizePills"></div></div>
+      <div class="pillrow"><span class="flbl">주의</span><div class="pills" id="watchCautionPills"></div></div>    </div>
     <div id="watchBody"></div>
   </main>
 
@@ -1000,7 +1038,7 @@
   var DATA = window.KRX_DATA || null;
   var PRE = "krx.v1.";
   var state = { tab: "watch", track: "primary", filter: "전체", sort: "ratio",
-                wSrc: "전체", wSize: "전체", mode: "easy", aFrom: null, aOpen: null,
+                wSrc: "전체", wSize: "전체", wCaution: "전체", mode: "easy", aFrom: null, aOpen: null,
                 jgFilter: "전체", jgDate: null };
 
   /* ── 쉬운말 / 일반 모드 ─────────────────── */
@@ -1106,6 +1144,88 @@
     if (/전조|돌파/.test(t)) return "급등 전 신호";
     if (/직접/.test(t)) return "직접 등록";
     return t;
+  }
+
+  /* ── 과열·초소형 주의 분류 ───────────────── */
+  /* 편입일(addedDate)의 회전율과 시총 분류로 주의 배지·필터·성과 비교를 만든다.
+     편입 조건(규칙)은 바꾸지 않고 표본만 더 쌓아 지켜보기 위한 표시. */
+  function cautionRules() {
+    var r = (DATA && DATA.cautionRules) || {};
+    return {
+      hot: r.turnoverHot != null ? Number(r.turnoverHot) : 5,
+      extreme: r.turnoverExtreme != null ? Number(r.turnoverExtreme) : 15
+    };
+  }
+  function addedTurnoverOf(it) {
+    if (!it) return null;
+    if (it.addedTurnoverRatio !== undefined) {
+      return (it.addedTurnoverRatio == null || isNaN(it.addedTurnoverRatio)) ? null : Number(it.addedTurnoverRatio);
+    }
+    var hist = it.history || [];                    // 예전 데이터 호환: 편입일 행에서 회전율 찾기
+    for (var i = 0; i < hist.length; i++) {
+      if (hist[i] && hist[i].date === it.addedDate) {
+        return (hist[i].turnoverRatio == null || isNaN(hist[i].turnoverRatio)) ? null : Number(hist[i].turnoverRatio);
+      }
+    }
+    return null;
+  }
+  function cautionOf(it) {
+    var r = cautionRules();
+    var tr = addedTurnoverOf(it);
+    var small = !!(it && it.sizeTag === "초소형");
+    var hot = tr != null && tr >= r.hot;
+    var extreme = tr != null && tr >= r.extreme;
+    var ultra = hot && small;
+    var safe = tr != null && tr < r.hot && !small;
+    return { tr: tr, small: small, hot: hot, extreme: extreme, ultra: ultra, safe: safe,
+             caution: hot || small };
+  }
+  function cautionKey(c) {
+    if (c.ultra) return "ultra";
+    if (c.extreme) return "extreme";
+    if (c.hot) return "hot";
+    if (c.small) return "small";
+    if (c.safe) return "safe";
+    return "none";
+  }
+  var CAUTION_CHIPS = [
+    ["전체", "전체"],
+    ["safe", "✅ 주의 제외(안정)"],
+    ["caution", "⚠️ 주의만"],
+    ["ultra", "🚨 과열+초소형"],
+    ["hot", "🔥 회전율 5%+"],
+    ["small", "🔸 초소형"]
+  ];
+  function matchCaution(c, key) {
+    if (key === "전체") return true;
+    if (key === "safe") return c.safe;
+    if (key === "caution") return c.caution;
+    if (key === "ultra") return c.ultra;
+    if (key === "hot") return c.hot;
+    if (key === "small") return c.small;
+    return true;
+  }
+  function cautionBadge(it) {                            // 카드·목록용 작은 배지 (주의 제외 항목은 없음)
+    var c = cautionOf(it), k = cautionKey(c);
+    if (k === "safe" || k === "none") return "";
+    var t = "담은 날(" + md(it.addedDate) + ") " + turnLbl() + " " +
+      (c.tr == null ? "기록 없음" : Number(c.tr).toFixed(2) + "%") + " 기준 · " + sizeLabel(it.sizeTag || "—");
+    var label = "";
+    if (k === "ultra") label = "🚨 과열+초소형" + (c.extreme ? "<small>15%+</small>" : "");
+    else if (k === "extreme") label = "🔥 극과열 15%+";
+    else if (k === "hot") label = "🔥 과열 5%+";
+    else if (k === "small") label = "🔸 초소형";
+    return '<span class="cbadge ' + k + '" title="' + esc(t) + '">' + label + "</span>";
+  }
+  function cautionTxt(it) {                              // 상세 시트용 문장
+    var c = cautionOf(it), k = cautionKey(c);
+    if (k === "safe") return "✅ 주의 제외(안정)";
+    if (k === "none") return "기록 없음";
+    if (k === "ultra") return "🚨 과열+초소형" + (c.extreme ? " · 🔥 15%+" : "");
+    if (k === "extreme") return "🔥 극과열 15%+";
+    if (k === "hot") return "🔥 과열 5%+";
+    if (k === "small") return "🔸 초소형";
+    return "—";
   }
 
   /* ── 저장소 (항목별 키) ─────────────────── */
@@ -1316,6 +1436,7 @@
         "<br>회사 크기 — 큰 회사 1조원↑ / 중간 3,000억원↑ / 작은 1,000억원↑ / 아주 작은 1,000억원 미만" +
         "<br>자동 추적 — 스크리닝에 걸린 종목 중 " + gateShort() + "만 관심 목록에 담기고 매일 기록 · 그만 보려면 채팅으로 “○○ 추적 취소”" +
         "<br>담은 기준 = 종목이 뽀힌 다음 날 시초가 · 뽀힌 날 종가는 참고용으로 나란히 보여 줍니다" +
+        "<br>과열·초소형 주의 — 담은 날 자금 유입강도 5%↑·15%↑·아주 작은 회사 조합을 배지·필터로 따로 표시 (담는 규칙은 그대로)" +
         "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것" +
         "<br>⏰ 종가매매 — 평일 15:10에 따로 추출 · 오른 정도 +3~15% · 거래대금 300억↑ · 고가 3% 안쪽 양봉 · 수급은 어제(전일) 것" +
         "<br>다음 날 성과 — 기준은 뽑힌 날 확정 종가 · 다음 날 시초가 / 고가(+2% 닿았나) / 종가(장중엔 지금) · 거래비용 0.23% 빼기 전";
@@ -1334,6 +1455,7 @@
       "<br>시총 — 대형 1조↑ / 중형 3,000억↑ / 소형 1,000억↑ / 초소형 1,000억 미만" +
       "<br>자동 추적 — 스크리닝 통과 후 자동 편입 게이트(" + gateShort() + ")를 넘은 종목만 추적 · 추적 취소는 채팅으로 “○○ 추적 취소”" +
       "<br>담은 기준 = 편입일 다음 거래일 시초가(장 시작 전이면 익일 시초가 대기) · 편입일 종가는 별도 보관" +
+      "<br>과열·초소형 주의 — 편입일 회전율 5%↑·15%↑·초소형(1,000억↓) 기준 배지·필터 · 편입 규칙 변경 없이 표본만 추가 수집" +
       "<br>회전율 = 당일 거래대금 ÷ 시가총액 · 수급 = 외국인·기관 순매수(주, 금액은 종가 환산)" +
       "<br>주도주 분석 — 거래대금 상위(당일 상승 종목) · 상승률 상위(거래대금 " +
       money(((DATA && DATA.leaders && DATA.leaders.criteria) || {}).gainersMinTradingValue || 5e9) +
@@ -1764,9 +1886,50 @@
     return "";
   }
   var ANA_SIZE_NOTE = { "대형": "1조원↑", "중형": "3,000억↑", "소형": "1,000억↑", "초소형": "1,000억↓" };
+
+  /* 과열·초소형 주의군 vs 안정군 — 담은 날 회전율·시총으로 나눈 분류별 성적 */
+  function anaCautionDim(items) {
+    var r = cautionRules();
+    var b = function (key, label, note, test) { return { key: key, label: label, note: note, test: test }; };
+    var buckets = [
+      b("cau:safe", "✅ 주의 제외(안정)", "회전율 " + r.hot + "% 미만 · 초소형 아님",
+        function (it) { return cautionOf(it).safe; }),
+      b("cau:caution", "⚠️ 주의만", "회전율 " + r.hot + "%+ 또는 초소형",
+        function (it) { return cautionOf(it).caution; }),
+      b("cau:ultra", "🚨 과열+초소형", "회전율 " + r.hot + "%+ & 초소형 (초강력 주의)",
+        function (it) { return cautionOf(it).ultra; }),
+      b("cau:extreme", "🔥 극과열 15%+", "회전율 " + r.extreme + "% 이상",
+        function (it) { return cautionOf(it).extreme; }),
+      b("cau:hot", "🔥 과열 5%+", "회전율 " + r.hot + "% 이상 전체",
+        function (it) { return cautionOf(it).hot; }),
+      b("cau:mid", "🔥 과열 5~15%", "극과열(15%+) 빼고",
+        function (it) { var c = cautionOf(it); return c.hot && !c.extreme; }),
+      b("cau:small", "🔸 초소형", "시총 1,000억 원 미만",
+        function (it) { return cautionOf(it).small; })
+    ];
+    var safeS = statOf(items.filter(buckets[0].test));
+    var cauS = statOf(items.filter(buckets[1].test));
+    var bits = [];
+    if (safeS.mean != null) bits.push(pick("주의 제외 ", "안정군 ") + apct(safeS.mean) + " · " + winLbl() + " " + one(safeS.win) + "%");
+    if (cauS.mean != null) bits.push("주의군 " + apct(cauS.mean) + " · " + winLbl() + " " + one(cauS.win) + "%");
+    var diff = (safeS.mean != null && cauS.mean != null) ? (safeS.mean - cauS.mean) : null;
+    var note = (bits.length ? bits.join("  vs  ") : pick("아직 비교할 종목이 없어요", "비교할 확정 종목이 없습니다")) +
+      (diff != null ? " (차이 " + (diff >= 0 ? "+" : "") + diff.toFixed(2) + "%p)" : "") +
+      pick(" — 담은 날 회전율·회사 크기로 나눠 본 비교예요. 표본이 쌓일수록 매일 갱신됩니다.",
+        " — 편입일 회전율·시총 분류 기준. 같은 종목이 여러 갈래에 겹쳐 들어갈 수 있습니다.");
+    return {
+      id: "caution",
+      title: pick("과열·초소형 주의군 vs 안정군", "과열·초소형 주의군 vs 안정군"),
+      tag: "CAUTION",
+      note: note,
+      buckets: buckets
+    };
+  }
   function anaDims(items) {
     var reg = regimeMap();
     var dims = [];
+
+    dims.push(anaCautionDim(items));
 
     dims.push({
       id: "size",
@@ -1877,6 +2040,7 @@
         '<span class="sub"><span class="src ' + esc(srcOf(it)) + '">' + esc(srcLabel(it)) + "</span>" +
         '<span class="tag ' + esc(it.sizeTag || "") + '">' + esc(sizeLabel(it.sizeTag || "—")) + "</span>" +
         "<span>" + esc(it.addedDate || "—") + "</span>" +
+        cautionBadge(it) +
         (supShort(it) ? '<span class="sup ' + supCls(it.supplySummary) + '">' + esc(supShort(it)) + "</span>" : "") +
         "</span></span>" +
         '<span class="r ' + (c ? adir(it.returnSinceAdded) : "pend") + '">' +
@@ -1979,6 +2143,7 @@
           '<span class="sub"><span class="src ' + esc(srcOf(it)) + '">' + esc(srcLabel(it)) + "</span>" +
           '<span class="tag ' + esc(it.sizeTag || "") + '">' + esc(sizeLabel(it.sizeTag || "—")) + "</span>" +
           "<span>" + md(it.addedDate) + "</span>" +
+          cautionBadge(it) +
           (supShort(it) ? '<span class="sup ' + supCls(it.supplySummary) + '">' + esc(supShort(it)) + "</span>" : "") +
           "</span></span>" +
           '<span class="r ' + adir(it.returnSinceAdded) + '">' + apct(it.returnSinceAdded) + "</span></button>";
@@ -2066,6 +2231,7 @@
     var items = (DATA && DATA.watchlist) || [];
     if (state.wSrc !== "전체") items = items.filter(function (it) { return srcOf(it) === state.wSrc; });
     if (state.wSize !== "전체") items = items.filter(function (it) { return it.sizeTag === state.wSize; });
+    if (state.wCaution !== "전체") items = items.filter(function (it) { return matchCaution(cautionOf(it), state.wCaution); });
     return items;
   }
 
@@ -2073,13 +2239,21 @@
     var all = (DATA && DATA.watchlist) || [];
     var sc = { "전체": all.length };
     var zc = { "전체": all.length, "대형": 0, "중형": 0, "소형": 0, "초소형": 0 };
+    var cc = { "전체": all.length, "safe": 0, "caution": 0, "ultra": 0, "hot": 0, "small": 0 };
     all.forEach(function (it) {
       var k = srcOf(it);
       sc[k] = (sc[k] || 0) + 1;
       if (zc[it.sizeTag] != null) zc[it.sizeTag] += 1;
+      var c = cautionOf(it);
+      if (c.safe) cc.safe += 1;
+      if (c.caution) cc.caution += 1;
+      if (c.ultra) cc.ultra += 1;
+      if (c.hot) cc.hot += 1;
+      if (c.small) cc.small += 1;
     });
     var sp = document.getElementById("watchSourcePills");
     var zp = document.getElementById("watchSizePills");
+    var cp = document.getElementById("watchCautionPills");
     if (!sp || !zp) return;
     sp.innerHTML = SRC_DEFS.map(function (d) {
       return '<button class="pill src-pill ' + d[0] + '" data-wsrc="' + d[0] +
@@ -2088,6 +2262,10 @@
     zp.innerHTML = [["전체", "전체"]].concat(SIZE_DEFS.map(function (k) { return [k, k]; })).map(function (d) {
       return '<button class="pill" data-wsize="' + d[0] + '" aria-pressed="' + (state.wSize === d[0]) +
         '">' + d[1] + "<b>" + (zc[d[0]] || 0) + "</b></button>";
+    }).join("");
+    if (cp) cp.innerHTML = CAUTION_CHIPS.map(function (d) {
+      return '<button class="pill caution-pill ' + d[0] + '" data-wcaution="' + d[0] +
+        '" aria-pressed="' + (state.wCaution === d[0]) + '">' + d[1] + "<b>" + (cc[d[0]] || 0) + "</b></button>";
     }).join("");
   }
 
@@ -2134,7 +2312,7 @@
     if (!items.length) {
       body.innerHTML = '<div class="empty" style="border-style:dashed"><div class="k">Filter</div>' +
         "<h2>" + pick("고른 조건에 맞는 종목이 없어요", "조건에 맞는 추적 종목이 없습니다") + "</h2><p>" +
-        pick("출처나 회사 크기 필터를 풀어 보세요.", "출처·시총 필터를 풀어 보세요.") + "</p></div>";
+        pick("출처·회사 크기·주의 필터를 풀어 보세요.", "출처·시총·주의 필터를 풀어 보세요.") + "</p></div>";
       return;
     }
 
@@ -2157,7 +2335,7 @@
         basisGrid(it) +
         '<div class="ret" style="margin-top:6px"><span class="rl">' + cumLbl() + '</span> <b class="' + dirCls(ret) + '">' + pct(ret) +
         '</b> <span style="color:var(--muted)">· ' + md(it.addedDate) + pick("에 담음", " 편입") + "</span></div>" +
-        '<div class="card-sig"><span class="to">' + turnLbl() + ' <b>' + turnTxt(it.turnoverRatio) + "</b></span>" +
+        '<div class="card-sig">' + cautionBadge(it) + '<span class="to">' + turnLbl() + ' <b>' + turnTxt(it.turnoverRatio) + "</b></span>" +
         supChip(it.supplySummary, it.supplyDate, false) + "</div>" +
         (it.reviewMemo || it.reason
           ? '<div class="card-memo">' + esc(easyWhy(it.reviewMemo || it.reason)) + "</div>" : "") +
@@ -2317,6 +2495,8 @@
         kv(basisLbl(), basisTxt) + kv(pickedCloseLbl(), item.addedClosePrice != null ? won(item.addedClosePrice) + "원" : "—") +
         kv(pick("뽑힌 날", "편입일"), item.addedDate || "—") + kv("추적 출처", srcLabel(item)) +
         kv("시총 분류", sizeLabel(item.sizeTag || "—")) +
+        kv("편입일 회전율", turnTxt(cautionOf(item).tr)) +
+        kv("주의 표시", cautionTxt(item)) +
         kv("현재가", won(item.closePrice) + "원") + kv("당일 거래량", volTxt(item.volume)) + kv("누적 수익률", pct(item.returnSinceAdded)) +
         kv("회전율", turnTxt(item.turnoverRatio)) + kv("수급", supChip(item.supplySummary, item.supplyDate, false)) +
         kv("외국인 순매수", netTxt(item.foreignNet, item.foreignNetValue)) +
@@ -2532,6 +2712,8 @@
     "뽑힌 날": ["뽑힌 날", "종목이 목록에 담긴 날"],
     "담은 뒤 수익률": ["담은 뒤 수익률", "기준 가격(다음날 시초가) 대비 지금"],
     "추적 출처": ["어떻게 담겼나", "직접 담았는지 자동으로 걸렸는지"],
+    "편입일 회전율": ["담은 날 자금 유입강도", "종목을 담은 날 회사 몸값 대비 거래된 비중 — 주의 배지 기준"],
+    "주의 표시": ["주의 표시", "담은 날 자금 유입강도·회사 크기로 나눈 과열·초소형 주의 구분"],
     "누적 수익률": ["누적 수익률", "담은 기준가(다음날 시초가) 대비 지금 — 오늘 등락률과 다른 값"],
     "현재가": ["오늘 종가", "오늘 장이 끝난 가격"],
     "거래대금": ["오간 돈", "오늘 사고판 금액(주가×거래량)"],
@@ -2673,6 +2855,12 @@
       renderWatchFilters(); renderWatch();
       return;
     }
+    var wc = e.target.closest("[data-wcaution]");
+    if (wc) {
+      state.wCaution = wc.getAttribute("data-wcaution");
+      renderWatchFilters(); renderWatch();
+      return;
+    }
     var s = e.target.closest("[data-sort]");
     if (s) {
       state.sort = s.getAttribute("data-sort");
@@ -2725,6 +2913,15 @@
     '<span class="gform">평균 = 수익률 더해서 종목 수로 나눔 · 가운데 값 = 줄 세웠을 때 한가운데 · 오른 비율 = 오른 종목 ÷ 확정 종목</span>' +
     '<p>언제부터 담긴 종목을 볼지 날짜로 정하면, 그날 이후에 담긴 종목만 모아 규모·유형·수급·장 분위기별로 성적을 내요. 담은 다음 날 시초가가 아직 안 나온 종목은 수익률이 없으니 평균에서 빼고 <b>대기 n</b>으로 따로 적어요.</p>' +
     '<p class="gfoot">분류 줄을 누르면 그 갈래에 든 종목이 주르륵 펼쳐지고, 종목을 누르면 상세가 열려요. 수급 갈래는 한 종목이 한 곳에만 들어가게 나눠 셌어요.</p></div>' +
+    '<div class="gsec"><h4><span class="gk">Caution</span>과열·초소형 주의 표시</h4>' +
+    '<span class="gform">담은 날 회전율 5%↑ · 15%↑ · 초소형</span>' +
+    '<p>종목을 담은 날의 회전율과 회사 크기로 주의 배지를 붙여요. 담는 규칙은 그대로 두고, 표본만 더 쌓아 성적을 지켜보려는 표시예요.</p>' +
+    '<ul class="glist">' +
+    '<li><span class="cbadge ultra">🚨 과열+초소형</span><span>담은 날 회전율 5% 이상 + 아주 작은 회사 (15% 이상이면 15%+도 붙어요)</span></li>' +
+    '<li><span class="cbadge extreme">🔥 극과열 15%+</span><span>담은 날 회전율 15% 이상</span></li>' +
+    '<li><span class="cbadge hot">🔥 과열 5%+</span><span>담은 날 회전율 5% 이상 ~ 15% 미만</span></li>' +
+    '<li><span class="cbadge small">🔸 초소형</span><span>회사 몸값 1,000억 원 미만</span></li></ul>' +
+    '<p class="gfoot">배지가 없으면 <b>주의 제외(안정)</b> — 담은 날 회전율 5% 미만이면서 초소형이 아니에요. 관심 종목 위 <b>주의</b> 필터로 골라 볼 수 있어요.</p></div>' +
     '<div class="gsec"><h4><span class="gk">Auto-track</span>저절로 담기고 매일 기록</h4>' +
     '<p>아래 두 조건에 걸린 종목은 자동으로 관심 목록에 담겨요. 담은 다음 날 <b>시초가</b>를 기준 가격으로 삼아, 뽑힌 날 종가와 나란히 보여 줘요. 그 기준 가격 대비로 얼마나 올랐는지를 매일 기록해요.</p>' +
     '<ul class="glist">' +
