@@ -310,10 +310,118 @@
   .divlog .tg{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
   .divlog .tg .chip{font-size:9px}
 
+  /* ── 환율 레이더 ─────────────────────── */
+  .fx-hero{background:var(--card);border:1px solid var(--line-2);border-top:3px solid var(--green);border-radius:3px;padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:10px}
+  .fx-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .fx-hero .k{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .fx-hero .big{font-family:var(--cond);font-size:46px;font-weight:600;line-height:1;letter-spacing:.01em;margin-top:3px}
+  .fx-hero .big small{font-family:var(--sans);font-size:16px;font-weight:600;color:var(--muted);margin-left:2px}
+  .fx-hero .chg{font-family:var(--mono);font-size:12px;margin-top:5px;display:flex;flex-wrap:wrap;gap:2px 10px}
+  .fx-badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 8px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+  .fx-badge.low{color:var(--green);background:var(--wash)}
+  .fx-badge.mid{color:var(--blue)}
+  .fx-badge.high{color:var(--red);background:var(--red-wash)}
+  .fx-badge.stale{color:var(--gold)}
+  .fx-gauge{position:relative;height:28px;margin-top:28px}
+  .fx-gauge i{display:block;height:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .fx-gauge .z-low{width:30%;background:var(--wash);border-left:1px solid var(--line)}
+  .fx-gauge .z-mid{width:40%;background:var(--paper-2)}
+  .fx-gauge .z-high{width:30%;background:var(--red-wash);border-right:1px solid var(--line)}
+  .fx-gauge .zi{position:absolute;top:13px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.01em}
+  .fx-gauge .pin{position:absolute;top:-1px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--ink);transform:translateX(-5px)}
+  .fx-gauge .pinv{position:absolute;top:-19px;font-family:var(--mono);font-size:11px;font-weight:500;white-space:nowrap}
+  .fx-gauge-lb{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+  .fx-hero-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px dotted var(--line)}
+  .fx-hero-foot div{min-width:0}
+  .fx-hero-foot div span{display:block;font-size:10px;color:var(--muted);letter-spacing:.02em}
+  .fx-hero-foot div b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;margin-top:1px;white-space:normal;word-break:keep-all}
+  .fx-sc{display:grid;gap:10px}
+  .fx-sc-card{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:12px 13px;box-shadow:var(--shadow);min-width:0}
+  .fx-sc-card.cur{border-top:3px solid var(--ink)}
+  .fx-sc-card.bull{border-top:3px solid var(--red)}
+  .fx-sc-card.bear{border-top:3px solid var(--blue)}
+  .fx-sc-h{display:flex;align-items:baseline;gap:6px 8px;flex-wrap:wrap}
+  .fx-sc-h b{font-size:15px;font-weight:700;letter-spacing:.01em}
+  .fx-sc-sub{font-size:11px;color:var(--muted)}
+  .fx-sc-head{font-family:var(--mono);font-size:11.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+  .fx-sc-easy{font-size:13px;line-height:1.58;margin:6px 0 0}
+  .fx-imp{margin-top:10px;padding-top:8px;border-top:1px dotted var(--line)}
+  .fx-imp div{padding:4px 0}
+  .fx-imp b{display:block;font-size:10.5px;letter-spacing:.03em;color:var(--muted);font-weight:600}
+  .fx-imp span{display:block;font-size:12px;line-height:1.5;color:var(--ink-2);margin-top:1px}
+  .fx-ev{margin-top:10px;padding-top:8px;border-top:1px dotted var(--line)}
+  .fx-ev h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .fx-ev ul{list-style:none;margin:0;padding:0}
+  .fx-ev li{position:relative;padding:3px 0 3px 10px;font-size:11px;line-height:1.5;color:var(--ink-2)}
+  .fx-ev li:before{content:"·";position:absolute;left:1px;color:var(--muted)}
+  .fx-ev li small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:1px}
+  .fx-src{display:block;margin-top:7px;font-size:11px;line-height:1.45;word-break:break-word}
+  .fx-seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px;gap:2px}
+  .fx-seg button{padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:11px;color:var(--muted);min-height:32px}
+  .fx-seg button[aria-pressed="true"]{background:var(--green);color:#F6F1E2}
+  .fx-chart .note{margin:6px 0 0}
+  .fx-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0;font-size:11.5px;color:var(--muted)}
+  .fx-ctl label{display:flex;align-items:center;gap:6px}
+  .fx-ctl input{width:100px;font:inherit;font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 8px;text-align:right}
+  .fx-drv{display:grid;gap:10px}
+  .fx-drv .d{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:11px 12px;min-width:0}
+  .fx-drv .d-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .fx-drv .d-top b{font-size:13px}
+  .fx-drv .sig{font-family:var(--mono);font-size:10px;padding:1.5px 5px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+  .fx-drv .sig.up{color:var(--red)}
+  .fx-drv .sig.down{color:var(--blue)}
+  .fx-drv .sig.flat{color:var(--muted)}
+  .fx-drv .d-num{font-family:var(--mono);font-size:22px;font-weight:500;margin-top:4px;letter-spacing:-.02em}
+  .fx-drv .d-num small{font-size:11px;color:var(--muted);font-weight:400;margin-left:2px}
+  .fx-drv .d-num em{font-style:normal;font-family:var(--mono);font-size:11.5px;margin-left:8px;white-space:nowrap}
+  .fx-drv .d-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .fx-drv .d-easy{font-size:12.5px;line-height:1.55;margin:7px 0 0;color:var(--ink-2)}
+  .fx-drv .fx-der{margin-top:7px;padding-top:6px;border-top:1px dotted var(--line-2);font-size:11.5px;color:var(--ink-2);line-height:1.45}
+  .fx-drv .fx-der b{font-family:var(--mono);font-weight:500;margin-right:5px}
+  .fx-drv .fx-der span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .fx-mini{position:relative;height:6px;background:var(--paper-2);border-radius:3px;margin-top:9px}
+  .fx-mini i{position:absolute;top:-3px;width:2px;height:12px;background:var(--ink);transform:translateX(-1px)}
+  .fx-fc{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:12px 13px}
+  .fx-fcbar{position:relative;height:74px;margin:0 12px}
+  .fx-fcbar .trk{position:absolute;left:0;right:0;top:32px;height:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:2px}
+  .fx-fcbar .rng{position:absolute;top:32px;height:8px;background:var(--green);opacity:.3;border-left:2px solid var(--green);border-right:2px solid var(--green)}
+  .fx-fcbar .mk{position:absolute;top:26px;width:2px;height:20px;background:var(--gold);transform:translateX(-1px)}
+  .fx-fcbar .mk.now{top:23px;height:26px;background:var(--ink)}
+  .fx-fcbar .mk span{position:absolute;top:25px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;white-space:nowrap;color:var(--ink-2)}
+  .fx-fcbar .mk.now span{top:auto;bottom:29px;color:var(--ink)}
+  .fx-fclist{list-style:none;margin:10px 0 0;padding:0}
+  .fx-fclist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-bottom:1px dotted var(--line-2)}
+  .fx-fclist b{font-size:12.5px}
+  .fx-fclist b small{font-weight:400;color:var(--muted);font-size:10.5px;margin-left:3px}
+  .fx-fclist .v{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+  .fx-fclist .n{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.5}
+  .fx-lv{display:grid;gap:6px}
+  .fx-lv div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 8px;padding:8px 9px;border:1px solid var(--line-2);border-radius:3px;background:var(--card)}
+  .fx-lv div.on{border-color:var(--green);background:var(--wash)}
+  .fx-lv b{font-size:11.5px;line-height:1.4}
+  .fx-lv b em{font-style:normal;display:block;font-family:var(--mono);font-size:9px;color:var(--green);font-weight:500;margin-top:1px}
+  .fx-lv span{font-size:12px;line-height:1.5;color:var(--ink-2)}
+  .fx-list{list-style:none;margin:0;padding:0}
+  .fx-list li{padding:5px 0 5px 10px;position:relative;font-size:12px;line-height:1.5;color:var(--ink-2);border-bottom:1px dotted var(--line-2)}
+  .fx-list li:before{content:"·";position:absolute;left:1px;color:var(--muted)}
+  .fx-calc{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:12px 13px}
+  .fx-calc-in{display:flex;align-items:center;gap:8px}
+  .fx-calc-in label{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .fx-calc-in input{flex:1;min-width:0;font:inherit;font-family:var(--mono);font-size:18px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:10px 10px;text-align:right}
+  .fx-calc-in .u{font-size:12px;color:var(--muted)}
+  .fx-calc-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .fx-calc-out div{border-top:1px solid var(--line-2);padding-top:6px;min-width:0}
+  .fx-calc-out span{display:block;font-size:10.5px;color:var(--muted)}
+  .fx-calc-out b{display:block;font-family:var(--mono);font-size:17px;font-weight:500;margin-top:2px}
+  .fx-calc .diff{margin-top:10px;padding:9px 10px;border-radius:3px;background:var(--wash);font-size:12.5px;line-height:1.55}
+  .fx-calc .diff.neg{background:var(--red-wash)}
+  .fx-calc .diff b{font-family:var(--mono);font-weight:500}
+
   /* ── 넓은 화면 ───────────────────────── */
   @media (max-width:560px){
     .tabgroup .t-long{display:none}
     .tabgroup .t-short{display:inline}
+    .tabgroup .cnt{display:none}
     .tabgroup button{font-size:12px;padding:13px 3px 11px}
   }
   @media (max-width:400px){ .tabgroup button{font-size:11px;padding:13px 2px 11px} .mode-seg button{padding:3px 6px;font-size:10px} }
@@ -326,6 +434,9 @@
     #rows{grid-template-columns:1fr 1fr;gap:0 22px}
     .charts{grid-template-columns:1fr 1fr}
     .mixlist{grid-template-columns:repeat(3,1fr)}
+    .fx-sc{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+    .fx-drv{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .fx-hero-foot{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (min-width:980px){ .wrap{padding:0 24px} }
 </style>
@@ -351,6 +462,7 @@
       <button role="tab" data-act="tab" data-tab="screen" aria-selected="false"><span class="t-long">배당주 스크리닝</span><span class="t-short">스크리닝</span><span class="cnt" id="tab-cnt"></span></button>
       <button role="tab" data-act="tab" data-tab="history" aria-selected="false"><span class="t-long">히스토리</span><span class="t-short">히스토리</span></button>
       <button role="tab" data-act="tab" data-tab="perf" aria-selected="false"><span class="t-long">성과 트래커</span><span class="t-short">성과</span></button>
+      <button role="tab" data-act="tab" data-tab="fx" aria-selected="false"><span class="t-long">💱 환율 레이더</span><span class="t-short">환율</span></button>
     </div>
     <div class="mode-seg" id="modeSeg" role="group" aria-label="보기 방식">
       <button type="button" data-act="mode" data-mode="easy" aria-pressed="true">쉬운말</button>
@@ -474,6 +586,61 @@
     <p class="disc" id="perf-disc"></p>
     <a class="ask" href="prompt:미장 배당주 성과 트래커에서 주차별 수익률과 배당 반영 내역을 더 자세히 설명해줘">성과 더 자세히 물어보기</a>
   </section>
+
+  <section id="tab-fx" role="tabpanel" hidden>
+    <p class="empty" id="fx-empty" hidden>환율 데이터가 아직 없어요. 다음 갱신 후 다시 열어 주세요.</p>
+    <div id="fx-body">
+      <div class="fx-hero" id="fx-hero"></div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="지금은 · 오를 때 · 내릴 때">지금 · 상승 전망 · 하락 전망</span></h2><span class="hint" id="fx-sc-hint"></span></div>
+        <div class="fx-sc" id="fx-scenarios"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="원/달러 흐름">원/달러 추이</span></h2>
+          <div class="fx-seg" role="group" aria-label="기간">
+            <button type="button" data-act="fxrange" data-r="m1" aria-pressed="false">1M</button>
+            <button type="button" data-act="fxrange" data-r="m3" aria-pressed="false">3M</button>
+            <button type="button" data-act="fxrange" data-r="y1" aria-pressed="true">1Y</button>
+          </div>
+        </div>
+        <div class="chart fx-chart" id="fx-chart"></div>
+        <div class="fx-ctl">
+          <label for="fx-rate"><span data-easy="내가 환전한 단가">내 환전 단가 참고선</span>
+            <input id="fx-rate" type="number" inputmode="decimal" step="0.01" min="500" max="3000" value="1345"><span>원</span></label>
+          <span data-easy="바꾸면 차트·계산기에 바로 반영">바꾸면 차트와 계산기에 바로 반영</span>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="환율을 움직이는 힘">환율을 미는 힘</span></h2><span class="hint" data-easy="최근 흐름 기준">최근 한 달 · 두 달 흐름</span></div>
+        <div class="fx-drv" id="fx-drivers"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="은행들이 본 내년 환율">2027년 기관 전망</span></h2><span class="hint" data-easy="은행마다 크게 갈려요">KB 1,280 ~ 우리 1,460</span></div>
+        <div id="fx-forecast"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="어떻게 하면 좋을지 참고">행동 기준 (참고)</span></h2><span class="hint" data-easy="1년 범위 위치 기준">1년 범위 위치 기준</span></div>
+        <div id="fx-guide"></div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><h2><span data-easy="환전 계산기">내 환전 계산기</span></h2><span class="hint" data-easy="지금 환율 vs 내 단가">지금 환율 vs 내 단가</span></div>
+        <div class="fx-calc">
+          <div class="fx-calc-in"><label for="fx-calc-krw" data-easy="바꿀 원화">바꿀 원화</label><input id="fx-calc-krw" type="text" inputmode="numeric" autocomplete="off" value="10000000"><span class="u">원</span></div>
+          <div class="fx-calc-out" id="fx-calc-out"></div>
+          <div class="diff" id="fx-calc-diff"></div>
+        </div>
+      </div>
+
+      <p class="note" id="fx-note"></p>
+      <a class="ask" href="prompt:환율 레이더에서 지금 환율이 내 미장 배당 ETF(SGOV·SCHD)와 국장 투자에 어떤 영향인지 더 자세히 설명해줘">환율이 내 투자에 미치는 영향 더 물어보기</a>
+    </div>
+  </section>
 </main>
 
 <div class="sheet" id="sheet" aria-hidden="true">
@@ -489,7 +656,7 @@
 (function(){
   "use strict";
   var D = (typeof window !== "undefined" && window.DIV_DATA) ? window.DIV_DATA : {stocks:[],history:[],guide:{},changes:{},counts:{},sectorMix:[]};
-  var S = {tab:"guide", filter:"all", sector:"all", sort:"yield", q:"", star:{}};
+  var S = {tab:"guide", filter:"all", sector:"all", sort:"yield", q:"", star:{}, fxRange:"y1", fxMyRate:1345, fxCalc:10000000};
 
   /* ── 쉬운말 / 일반 모드 ─────────────────── */
   var PRE = "usdiv.v1.";
@@ -888,6 +1055,186 @@
     $("perf-disc").textContent = "기준: "+(P.startLabel||P.startDate||"")+" → "+(P.asOfLabel||P.asOf||"")+". 배당락일 기준 반영(세후 = 미국 배당세 15% 차감). "+(easy()?"정보 제공용 성과 추적이에요. 투자 권유가 아니에요.":"정보 제공용 성과 추적이며 투자 권유가 아닙니다.");
   }
 
+  // ── 환율 레이더 ──────────────────────────
+  var FX = D.fx || null;
+  function fxNum(v,d){ if(v==null||isNaN(v)) return "—"; return Number(v).toLocaleString("ko-KR",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
+  function fxPct(v,d){ if(v==null||isNaN(v)) return "—"; return (v>0?"+":"")+Number(v).toFixed(d==null?2:d)+"%"; }
+  function fxSigned(v,d){ if(v==null||isNaN(v)) return "—"; return (v>0?"+":"")+fxNum(v,d); }
+  function fxRangeState(){ var r="y1"; try{ var s=sessionStorage.getItem("fxRange"); if(s==="m1"||s==="m3"||s==="y1") r=s; }catch(e){} return r; }
+  function fxDefaultRate(){ return (FX && FX.myExchanges && FX.myExchanges.first && FX.myExchanges.first.rate)||1345; }
+  function fxMyRate(){ try{ var v=parseFloat(localStorage.getItem(PRE+"fxMyRate")); if(!isNaN(v)&&v>=500&&v<=3000) return v; }catch(e){} return fxDefaultRate(); }
+  function fxSlice(range){
+    var s=(FX && FX.usdkrw && FX.usdkrw.series)||[];
+    if(!s.length || range==="y1") return s.slice();
+    var days = range==="m1"?30:91;
+    var end = Date.parse(s[s.length-1].d+"T00:00:00Z");
+    var cut = end - days*86400000;
+    return s.filter(function(p){ return Date.parse(p.d+"T00:00:00Z") >= cut; });
+  }
+  function renderFxChart(){
+    if(!FX || !FX.usdkrw) return;
+    var range=S.fxRange||"y1", myRate=S.fxMyRate||fxDefaultRate();
+    var s=fxSlice(range);
+    var btns=document.querySelectorAll('[data-act="fxrange"]');
+    for(var i=0;i<btns.length;i++){ btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-r")===range?"true":"false"); }
+    var inp=$("fx-rate"); if(inp && document.activeElement!==inp) inp.value=myRate;
+    if(s.length<2){ $("fx-chart").innerHTML='<p class="empty">차트 데이터가 없습니다.</p>'; return; }
+    var W=600,H=232,L=8,Rr=60,T=20,B=24;
+    var vals=s.map(function(p){ return p.c; });
+    var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+    var pad=(hi-lo||1)*0.08; var mn=lo-pad, mx=hi+pad;
+    var y=function(v){ return T + (H-T-B) * (1-(v-mn)/(mx-mn)); };
+    var x=function(k){ return L + (W-L-Rr) * (k/(s.length-1)); };
+    var pts=s.map(function(p,k){ return x(k).toFixed(1)+","+y(p.c).toFixed(1); });
+    var inView = myRate>=mn && myRate<=mx;
+    var last=vals[vals.length-1];
+    var mid=s[Math.floor((s.length-1)/2)];
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="원/달러 '+range+' 추이">'+
+      '<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-Rr)+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-width="1"/>'+
+      '<line x1="'+L+'" y1="'+y(last).toFixed(1)+'" x2="'+(W-Rr)+'" y2="'+y(last).toFixed(1)+'" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="2 4"/>'+
+      '<path d="M'+x(0).toFixed(1)+','+(H-B)+' L'+pts.join(" L")+' L'+x(s.length-1).toFixed(1)+','+(H-B)+' Z" fill="var(--green)" opacity="0.08"/>'+
+      '<polyline points="'+pts.join(" ")+'" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+      (inView?'<line x1="'+L+'" y1="'+y(myRate).toFixed(1)+'" x2="'+(W-Rr)+'" y2="'+y(myRate).toFixed(1)+'" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="'+(W-Rr-4)+'" y="'+(y(myRate)-5).toFixed(1)+'" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--gold)">내 '+fxNum(myRate,0)+'</text>':"")+
+      '<text x="'+(W-Rr+4)+'" y="'+(y(last)+3.5).toFixed(1)+'" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink)">'+fxNum(last)+'</text>'+
+      '<circle cx="'+x(s.length-1).toFixed(1)+'" cy="'+y(last).toFixed(1)+'" r="3.2" fill="var(--green)"/>'+
+      '<text x="'+L+'" y="'+(H-8)+'" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(s[0].d.slice(5))+'</text>'+
+      '<text x="'+x(Math.floor((s.length-1)/2)).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(mid.d.slice(5))+'</text>'+
+      '<text x="'+(W-Rr)+'" y="'+(H-8)+'" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(s[s.length-1].d.slice(5))+'</text>'+
+      '<text x="'+L+'" y="'+(T-7)+'" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">구간 최고 '+fxNum(hi)+' · 최저 '+fxNum(lo)+'</text>'+
+      '</svg>';
+    var note='<p class="note">'+(inView?'점선 = 내 환전 단가 참고선 '+fxNum(myRate,0)+'원. ':('내 단가 '+fxNum(myRate,0)+'원은 이 구간 밖('+(myRate>mx?"위":"아래")+')에 있어요. '))+
+      esc(range==="m1"?"1개월":range==="m3"?"3개월":"1년")+' · 일별 종가 · 데이터: Yahoo Finance</p>';
+    $("fx-chart").innerHTML=svg+note;
+  }
+  function fxBadgeCls(zone){ return zone==="low"?"low":zone==="high"?"high":"mid"; }
+  function fxScenarioCard(sc, cls, label){
+    if(!sc) return "";
+    var imp=(sc.impacts||[]).map(function(x){ return '<div><b>'+esc(x.market)+'</b><span>'+esc(x.text)+'</span></div>'; }).join("");
+    var ev=(sc.evidence||[]).map(function(e){ return '<li>'+esc(e.text)+'<small>'+esc([e.source,e.asOf].filter(Boolean).join(" · "))+'</small></li>'; }).join("");
+    var src=(sc.source&&sc.source.url)?'<a class="fx-src" href="'+esc(sc.source.url)+'">출처: '+esc(sc.source.name)+' 「'+esc(sc.source.title)+'」 ('+esc(sc.source.date||sc.source.name)+')</a>':"";
+    return '<article class="fx-sc-card '+cls+'">'+
+      '<div class="fx-sc-h"><b>'+label+'</b>'+(sc.subtitle?'<span class="fx-sc-sub">'+esc(sc.subtitle)+'</span>':"")+'</div>'+
+      (sc.headline?'<div class="fx-sc-head">'+esc(sc.headline)+'</div>':"")+
+      (sc.levelHint?'<div class="fx-sc-head">'+esc(sc.levelHint)+'</div>':"")+
+      (sc.easy?'<p class="fx-sc-easy">'+esc(sc.easy)+'</p>':"")+
+      (sc.strength?'<div class="fx-sc-head">'+esc(sc.strength)+'</div>':"")+
+      (imp?'<div class="fx-imp">'+imp+'</div>':"")+
+      (ev?'<div class="fx-ev"><h4>근거</h4><ul>'+ev+'</ul></div>':"")+
+      src+'</article>';
+  }
+  function renderFxCalc(){
+    if(!FX || !FX.usdkrw) return;
+    var cur=FX.usdkrw.current, myRate=S.fxMyRate||fxDefaultRate(), krw=S.fxCalc;
+    if(krw==null||isNaN(krw)) krw=10000000;
+    var inp=$("fx-calc-krw"); if(inp && document.activeElement!==inp) inp.value=String(krw);
+    var usdNow=krw/cur, usdMy=krw/myRate, d=usdNow-usdMy;
+    var extra=(krw/cur)*myRate - krw;
+    $("fx-calc-out").innerHTML =
+      '<div><span>지금 환율 '+fxNum(cur)+'원으로 바꾸면</span><b>$'+fxNum(usdNow)+'</b></div>'+
+      '<div><span>내 단가 '+fxNum(myRate,0)+'원 기준</span><b>$'+fxNum(usdMy)+'</b></div>';
+    var box=$("fx-calc-diff");
+    box.className="diff"+(d<0?" neg":"");
+    if(Math.abs(d)<0.005){ box.innerHTML='내 단가와 지금 환율이 같아요.'; return; }
+    box.innerHTML=(d>0?'지금 환율이면 같은 원화로 <b>$'+fxNum(d)+' 더</b> 받아요.':'지금 환율이면 같은 원화로 <b>$'+fxNum(Math.abs(d))+' 덜</b> 받아요.')+
+      ' 같은 달러를 사려면 내 단가 '+fxNum(myRate,0)+'원 기준으로 약 <b>'+fxNum(Math.abs(extra),0)+'원 '+(extra>0?'더':'덜')+'</b> 들어요.';
+  }
+  function renderFx(){
+    var F=FX;
+    if(!F || !F.usdkrw){ if($("fx-empty")) $("fx-empty").hidden=false; if($("fx-body")) $("fx-body").hidden=true; return; }
+    $("fx-empty").hidden=true; $("fx-body").hidden=false;
+    var U=F.usdkrw, R=U.range1y||{}, chg=U.changes||{}, d1=chg.d1||{}, myRate=S.fxMyRate||fxDefaultRate();
+    var zc=fxBadgeCls(R.zone), pos=Math.max(0,Math.min(100,R.pos==null?50:R.pos));
+    var diff=U.current-myRate, diffPct=(U.current/myRate-1)*100;
+    var clsOf=function(v){ return v==null?"":(v>0?"up":v<0?"dn":""); };
+    var pinStyle = pos<18 ? 'left:'+pos+'%;transform:none' : pos>82 ? 'left:'+pos+'%;transform:translateX(-100%)' : 'left:'+pos+'%;transform:translateX(-50%)';
+    $("fx-hero").innerHTML =
+      '<div class="fx-hero-top"><div>'+
+        '<div class="k">원/달러 (USD/KRW)'+(U.timeKst?' · '+esc(U.timeKst)+' KST':'')+'</div>'+
+        '<div class="big">'+fxNum(U.current)+'<small>원</small></div>'+
+        '<div class="chg"><span class="'+clsOf(d1.pct)+'">전일 '+(d1.abs!=null?fxSigned(d1.abs)+'원 ('+fxPct(d1.pct)+')':'—')+'</span>'+
+          '<span class="'+clsOf(chg.d20&&chg.d20.pct)+'">20일 '+(chg.d20?fxPct(chg.d20.pct):'—')+'</span>'+
+          '<span class="'+clsOf(chg.d60&&chg.d60.pct)+'">60일 '+(chg.d60?fxPct(chg.d60.pct):'—')+'</span></div>'+
+      '</div><div style="text-align:right">'+
+        '<span class="fx-badge '+zc+'">'+esc(R.zoneLabel||'')+'</span>'+
+        (F.stale?'<div style="margin-top:6px"><span class="fx-badge stale">이전 데이터</span></div>':'')+
+      '</div></div>'+
+      '<div class="fx-gauge"><div style="display:flex"><i class="z-low"></i><i class="z-mid"></i><i class="z-high"></i></div>'+
+        '<span class="zi" style="left:2px">하단 0~30%</span><span class="zi" style="left:34%">중단 30~70%</span><span class="zi" style="right:2px">상단 70~100%</span>'+
+        '<span class="pinv" style="'+pinStyle+'">'+fxNum(U.current)+'원 · '+Math.round(pos)+'%</span>'+
+        '<span class="pin" style="left:'+pos+'%"></span></div>'+
+      '<div class="fx-gauge-lb"><span>1년 최저 '+fxNum(R.min)+'원</span><span>1년 최고 '+fxNum(R.max)+'원</span></div>'+
+      '<div class="fx-hero-foot">'+
+        '<div><span>내 환전 단가 (참고선)</span><b>'+fxNum(myRate,0)+'원</b></div>'+
+        '<div><span>내 단가 대비 지금</span><b class="'+clsOf(diff)+'">'+fxSigned(diff)+'원 ('+fxPct(diffPct)+')</b></div>'+
+        '<div><span>1년 평균 / 중앙값</span><b>'+fxNum(U.stats.y1.avg)+' / '+fxNum(U.stats.y1.median)+'</b></div>'+
+        '<div><span>기준</span><b>'+esc((F.asOf||'')+' 기준')+'</b></div>'+
+      '</div>';
+
+    var SC=F.scenarios||{};
+    $("fx-scenarios").innerHTML =
+      fxScenarioCard(SC.current,"cur","지금은")+
+      fxScenarioCard(SC.bull_usd,"bull","📈 상승 전망")+
+      fxScenarioCard(SC.bear_usd,"bear","📉 하락 전망");
+    $("fx-sc-hint").textContent = F.asOf ? F.asOf.slice(5)+" 기준 · 쉬운말" : "";
+
+    renderFxChart();
+
+    $("fx-drivers").innerHTML=(F.drivers||[]).map(function(d){
+      var c20=d.changes&&d.changes.d20, c60=d.changes&&d.changes.d60;
+      var isRate=d.unit==="%";
+      var ch20Val=c20?(isRate?c20.abs:c20.pct):null, ch20Txt=!c20?"—":isRate?fxSigned(c20.abs*100,0)+"bp (20일)":fxPct(c20.pct)+" (20일)";
+      var ch60Txt=!c60?"—":isRate?fxSigned(c60.abs*100,0)+"bp":fxPct(c60.pct);
+      var cls=d.signal==="up"?"up":d.signal==="down"?"down":"flat";
+      var rp=d.range1y||{};
+      var der="";
+      if(d.derived){
+        var dd=d.derived, dc=dd.changes||{};
+        der='<div class="fx-der"><b>100엔당 원/엔 '+fxNum(dd.current)+'원</b><span>20일 '+(dc.d20?fxPct(dc.d20.pct):'—')+' · 1년 범위 '+Math.round(dd.range1y.pos)+'% ('+esc(dd.range1y.zoneName||'')+')</span></div>';
+      }
+      return '<div class="d">'+
+        '<div class="d-top"><b>'+esc(d.name)+'</b><span class="sig '+cls+'">'+esc(d.pressureLabel||'')+'</span></div>'+
+        '<div class="d-num">'+(isRate?d.current.toFixed(2):fxNum(d.current))+(isRate?'<small>%</small>':(d.unit?'<small>'+esc(d.unit)+'</small>':''))+'<em class="'+clsOf(ch20Val)+'">'+ch20Txt+'</em></div>'+
+        '<div class="d-meta">60일 '+ch60Txt+' · 1년 범위 '+Math.round(rp.pos)+'% ('+esc(rp.zoneName||'')+') · '+esc(d.date||'')+'</div>'+
+        '<div class="fx-mini"><i style="left:'+Math.max(0,Math.min(100,rp.pos||0))+'%"></i></div>'+
+        '<p class="d-easy">'+esc(d.easy)+'</p>'+der+'</div>';
+    }).join("") || '<p class="empty">드라이버 데이터가 없습니다.</p>';
+
+    var FC=F.forecasts||{};
+    $("fx-forecast").innerHTML=(function(){
+      if(!FC.range) return "";
+      var items=FC.items||[];
+      var dom=[FC.range.low, FC.range.high, U.current];
+      items.forEach(function(it){ dom.push(it.value); if(it.valueHigh) dom.push(it.valueHigh); });
+      var lo=Math.min.apply(null,dom)-15, hi=Math.max.apply(null,dom)+15;
+      var pp=function(v){ return Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100)).toFixed(1); };
+      var mk='<span class="mk now" style="left:'+pp(U.current)+'%"><span>지금 '+fxNum(U.current,0)+'</span></span>'+
+             '<span class="mk" style="left:'+pp(FC.range.low)+'%"><span>KB '+FC.range.low+'</span></span>'+
+             '<span class="mk" style="left:'+pp(FC.range.high)+'%"><span>우리 '+FC.range.high+'</span></span>';
+      var rng='<span class="rng" style="left:'+pp(FC.range.low)+'%;width:'+(pp(FC.range.high)-pp(FC.range.low)).toFixed(1)+'%"></span>';
+      var list=items.map(function(it){
+        var v=it.valueHigh?(fxNum(it.value,0)+"~"+fxNum(it.valueHigh,0)+"원"):(fxNum(it.value,0)+"원");
+        return '<li><b>'+esc(it.org)+'<small>'+esc(it.target)+'</small></b><span class="v">'+v+'</span><span class="n">'+esc(it.note)+'</span></li>';
+      }).join("");
+      return '<div class="fx-fc"><div class="fx-fcbar"><span class="trk"></span>'+rng+mk+'</div>'+
+        '<div class="fx-gauge-lb"><span>'+Math.round(lo)+'원</span><span>전망 격차 '+FC.range.gap+'원</span><span>'+Math.round(hi)+'원</span></div>'+
+        '<ul class="fx-fclist">'+list+'</ul>'+
+        '<p class="note" style="margin:8px 0 0">'+esc(FC.note||'')+'</p>'+
+        '<a class="fx-src" href="'+esc(FC.source.url)+'">출처: '+esc(FC.source.name)+' 「'+esc(FC.source.title)+'」 ('+esc(FC.source.date||FC.asOf||'')+')</a></div>';
+    })();
+
+    var G=F.actionGuide||{}, curZone=R.zone;
+    $("fx-guide").innerHTML =
+      '<div class="fx-lv">'+(G.levels||[]).map(function(l){
+        return '<div class="'+(l.key===curZone?'on':'')+'"><b>'+esc(l.zone)+(l.key===curZone?'<em>지금 여기</em>':'')+'</b><span>'+esc(l.action)+'</span></div>';
+      }).join("")+'</div>'+
+      '<div class="sec-t">국장 쓸 때 체크 포인트</div><ul class="fx-list">'+(G.krCheckpoints||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul>'+
+      '<div class="sec-t">내 환전 규칙 (기록 기준)</div><ul class="fx-list">'+(G.myRules||[]).map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul>'+
+      '<p class="note" style="margin-top:8px">'+esc(G.disclaimer||'')+'</p>';
+
+    renderFxCalc();
+    $("fx-note").textContent = (F.note||"") + (F.stale ? " (수집 실패로 이전 데이터 표시 중" + (F.staleReason?": "+F.staleReason:"") + ")" : "");
+  }
+
   // ── 상세 ────────────────────────────────
   function barsHTML(it){
     var arr=(it.divAnnual||[]).slice(-6);
@@ -967,7 +1314,7 @@
 
   // ── 탭/이벤트 ───────────────────────────
   function renderTab(){
-    ["guide","screen","history","perf"].forEach(function(t){
+    ["guide","screen","history","perf","fx"].forEach(function(t){
       var sec=$("tab-"+t); if(sec) sec.hidden=(S.tab!==t);
     });
     var btns=document.querySelectorAll('[data-act="tab"]');
@@ -976,6 +1323,7 @@
     if(S.tab==="screen"){ renderFilters(); renderScreen(); }
     if(S.tab==="history") renderHistory();
     if(S.tab==="perf") renderPerf();
+    if(S.tab==="fx") renderFx();
   }
   function onClick(e){
     var el=e.target.closest?e.target.closest("[data-act]"):null;
@@ -993,6 +1341,7 @@
       if(open){ var it=byId(t); if(it) $("sheet-body").innerHTML=sheetHTML(it); }
     }
     else if(act==="filter"){ S.filter=el.getAttribute("data-f"); renderFilters(); renderScreen(); }
+    else if(act==="fxrange"){ S.fxRange=el.getAttribute("data-r"); try{sessionStorage.setItem("fxRange",S.fxRange);}catch(_){} renderFxChart(); }
     else if(act==="mode"){ MODE = el.getAttribute("data-mode")==="pro"?"pro":"easy"; try{localStorage.setItem(PRE+"mode",MODE);}catch(_){} applyMode(); }
   }
   function applyMode(){
@@ -1025,7 +1374,9 @@
   }
   function init(){
     S.star=stars();
-    try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf"].indexOf(t)>=0) S.tab=t; }catch(_){}
+    S.fxRange=fxRangeState(); S.fxMyRate=fxMyRate();
+    try{ var cv=parseInt(sessionStorage.getItem("fxCalc"),10); if(!isNaN(cv)&&cv>=0) S.fxCalc=cv; }catch(_){}
+    try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf","fx"].indexOf(t)>=0) S.tab=t; }catch(_){}
     renderHead();
     if(!(D.stocks||[]).length){
       $("verdict").innerHTML='<li><i class="mark"></i><span>데이터를 불러오지 못했습니다. 다음 갱신 후 다시 열어 주세요.</span></li>';
@@ -1037,6 +1388,10 @@
     if(sec) sec.addEventListener("change", function(){ S.sector=sec.value; renderScreen(); });
     var so=$("sort");
     if(so) so.addEventListener("change", function(){ S.sort=so.value; renderScreen(); });
+    var fr=$("fx-rate");
+    if(fr) fr.addEventListener("input", function(){ var v=parseFloat(fr.value); if(!isNaN(v)&&v>=500&&v<=3000){ S.fxMyRate=v; try{localStorage.setItem(PRE+"fxMyRate",String(v));}catch(_){} if(S.tab==="fx") renderFx(); } });
+    var fc=$("fx-calc-krw");
+    if(fc) fc.addEventListener("input", function(){ var v=parseInt(String(fc.value).replace(/[^0-9]/g,""),10); if(!isNaN(v)&&v>=0){ S.fxCalc=v; try{sessionStorage.setItem("fxCalc",String(v));}catch(_){} renderFxCalc(); } });
     document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
     applyMode();
   }
