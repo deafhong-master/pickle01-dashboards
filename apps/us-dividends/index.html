@@ -417,6 +417,38 @@
   .fx-calc .diff.neg{background:var(--red-wash)}
   .fx-calc .diff b{font-family:var(--mono);font-weight:500}
 
+  /* ── 🇯🇵 엔화 여행 레이더 ─────────────── */
+  .jpy-sec{margin-top:30px;padding-top:20px;border-top:2px solid var(--ink)}
+  .jpy-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-bottom:12px}
+  .jpy-sec-head h2{font-family:var(--cond);font-size:24px;font-weight:600;letter-spacing:.01em;line-height:1.1}
+  .jpy-sec-head h2 span{display:block;font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);letter-spacing:.02em;margin-top:4px;line-height:1.4}
+  .jpy-hero{border-top-color:var(--blue)}
+  .jpy-sc{display:grid;gap:10px}
+  .jpy-trk{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:13px 13px 12px;box-shadow:var(--shadow)}
+  .jpy-trk-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  .jpy-trk-in>div{min-width:0}
+  .jpy-trk-in label{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .jpy-trk-in .fld{display:flex;align-items:center;gap:5px;margin-top:4px}
+  .jpy-trk-in input{flex:1;min-width:0;width:100%;font:inherit;font-family:var(--mono);font-size:17px;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:9px 8px;text-align:right}
+  .jpy-trk-in .u{font-size:11.5px;color:var(--muted)}
+  .jpy-presets{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px}
+  .jpy-bar{position:relative;height:14px;margin-top:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .jpy-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:6px;transition:width .25s}
+  .jpy-bar.over i{background:var(--green)}
+  .jpy-bar-lb{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .jpy-bar-lb b{color:var(--ink);font-weight:500}
+  .jpy-trk-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px dotted var(--line)}
+  .jpy-trk-out div{min-width:0}
+  .jpy-trk-out span{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+  .jpy-trk-out b{display:block;font-family:var(--mono);font-size:17px;font-weight:500;margin-top:2px;letter-spacing:-.01em;white-space:nowrap}
+  .jpy-trk-out small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:1px}
+  .jpy-trk .diff{margin-top:10px;padding:9px 10px;border-radius:3px;background:var(--wash);font-size:12.5px;line-height:1.55}
+  .jpy-trk .diff b{font-family:var(--mono);font-weight:500}
+  .jpy-tips{display:grid;gap:8px}
+  .jpy-tip{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:10px 12px;min-width:0}
+  .jpy-tip b{display:block;font-size:12.5px;letter-spacing:.01em}
+  .jpy-tip span{display:block;font-size:12px;line-height:1.55;color:var(--ink-2);margin-top:2px}
+
   /* ── 넓은 화면 ───────────────────────── */
   @media (max-width:560px){
     .tabgroup .t-long{display:none}
@@ -437,6 +469,9 @@
     .fx-sc{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
     .fx-drv{grid-template-columns:repeat(2,minmax(0,1fr))}
     .fx-hero-foot{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .jpy-sc{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+    .jpy-tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .jpy-trk-out{grid-template-columns:repeat(4,minmax(0,1fr))}
   }
   @media (min-width:980px){ .wrap{padding:0 24px} }
 </style>
@@ -637,6 +672,71 @@
         </div>
       </div>
 
+      <div class="jpy-sec" id="jpy-sec">
+        <div class="jpy-sec-head">
+          <h2>🇯🇵 엔화 여행 레이더<span>100엔당 원/엔 · 3인 가족 3박 4일 일본 여행 현지 체류비</span></h2>
+          <span class="hint" id="jpy-asof"></span>
+        </div>
+        <div class="fx-hero jpy-hero" id="jpy-hero"></div>
+
+        <div class="block">
+          <div class="block-head"><h2>100엔당 원/엔 추이</h2>
+            <div class="fx-seg" role="group" aria-label="엔화 기간">
+              <button type="button" data-act="jpyrange" data-r="m1" aria-pressed="false">1M</button>
+              <button type="button" data-act="jpyrange" data-r="m3" aria-pressed="false">3M</button>
+              <button type="button" data-act="jpyrange" data-r="y1" aria-pressed="true">1Y</button>
+            </div>
+          </div>
+          <div class="chart fx-chart" id="jpy-chart"></div>
+          <div class="fx-ctl">
+            <label for="jpy-rate"><span>내 목표 매수가 참고선</span>
+              <input id="jpy-rate" type="number" inputmode="decimal" step="0.01" min="500" max="2000" value="830"><span>원</span></label>
+            <span>바꾸면 차트와 트래커에 바로 반영</span>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><h2>엔화 오를 때 vs 내릴 때</h2><span class="hint" id="jpy-sc-hint"></span></div>
+          <div class="jpy-sc" id="jpy-scenarios"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><h2>일본 여행경비 모으기 트래커</h2><span class="hint" id="jpy-goal-hint"></span></div>
+          <div class="jpy-trk" id="jpy-tracker">
+            <div class="jpy-trk-in">
+              <div>
+                <label for="jpy-goal">목표 엔화</label>
+                <div class="fld"><input id="jpy-goal" type="text" inputmode="numeric" autocomplete="off" value="150000" aria-label="목표 엔화"><span class="u">엔</span></div>
+              </div>
+              <div>
+                <label for="jpy-saved">이미 모아 둔 엔화</label>
+                <div class="fld"><input id="jpy-saved" type="text" inputmode="numeric" autocomplete="off" value="0" aria-label="이미 모아 둔 엔화"><span class="u">엔</span></div>
+              </div>
+            </div>
+            <div class="jpy-presets">
+              <div class="fx-seg" role="group" aria-label="목표 엔화 빠른 선택">
+                <button type="button" data-act="jpygoal" data-yen="120000" aria-pressed="false">12만</button>
+                <button type="button" data-act="jpygoal" data-yen="150000" aria-pressed="true">15만</button>
+                <button type="button" data-act="jpygoal" data-yen="180000" aria-pressed="false">18만</button>
+                <button type="button" data-act="jpygoal" data-yen="220000" aria-pressed="false">22만</button>
+              </div>
+              <span class="hint">현실 범위 12~18만 엔 · 넉넉히 20~25만 엔</span>
+            </div>
+            <div class="jpy-bar" id="jpy-bar"><i id="jpy-bar-i"></i></div>
+            <div class="jpy-bar-lb" id="jpy-bar-lb"></div>
+            <div class="jpy-trk-out" id="jpy-trk-out"></div>
+            <div class="diff" id="jpy-diff"></div>
+            <p class="note" id="jpy-trk-note"></p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-head"><h2>엔화 모으는 요령</h2></div>
+          <div class="jpy-tips" id="jpy-tips"></div>
+        </div>
+        <p class="note" id="jpy-note"></p>
+      </div>
+
       <p class="note" id="fx-note"></p>
       <a class="ask" href="prompt:환율 레이더에서 지금 환율이 내 미장 배당 ETF(SGOV·SCHD)와 국장 투자에 어떤 영향인지 더 자세히 설명해줘">환율이 내 투자에 미치는 영향 더 물어보기</a>
     </div>
@@ -656,7 +756,7 @@
 (function(){
   "use strict";
   var D = (typeof window !== "undefined" && window.DIV_DATA) ? window.DIV_DATA : {stocks:[],history:[],guide:{},changes:{},counts:{},sectorMix:[]};
-  var S = {tab:"guide", filter:"all", sector:"all", sort:"yield", q:"", star:{}, fxRange:"y1", fxMyRate:1345, fxCalc:10000000};
+  var S = {tab:"guide", filter:"all", sector:"all", sort:"yield", q:"", star:{}, fxRange:"y1", fxMyRate:1345, fxCalc:10000000, jpyRange:"y1", jpyTarget:830, jpyGoal:150000, jpySaved:0};
 
   /* ── 쉬운말 / 일반 모드 ─────────────────── */
   var PRE = "usdiv.v1.";
@@ -1232,7 +1332,159 @@
       '<p class="note" style="margin-top:8px">'+esc(G.disclaimer||'')+'</p>';
 
     renderFxCalc();
+    renderJpy();
     $("fx-note").textContent = (F.note||"") + (F.stale ? " (수집 실패로 이전 데이터 표시 중" + (F.staleReason?": "+F.staleReason:"") + ")" : "");
+  }
+
+  // ── 🇯🇵 엔화 여행 레이더 ──────────────────
+  function jpyData(){ return FX && FX.jpy100 ? FX.jpy100 : null; }
+  function jpyRangeState(){ var r="y1"; try{ var s=sessionStorage.getItem("jpyRange"); if(s==="m1"||s==="m3"||s==="y1") r=s; }catch(e){} return r; }
+  function jpyTarget(){ try{ var v=parseFloat(localStorage.getItem(PRE+"jpyTargetRate")); if(!isNaN(v)&&v>=500&&v<=2000) return v; }catch(e){} return 830; }
+  function jpyGoalYen(){ try{ var v=parseInt(localStorage.getItem(PRE+"jpyGoalYen"),10); if(!isNaN(v)&&v>0&&v<=1000000) return v; }catch(e){} return (jpyData()&&jpyData().tripGoal&&jpyData().tripGoal.yen)||150000; }
+  function jpySavedYen(){ try{ var v=parseInt(localStorage.getItem(PRE+"jpySavedYen"),10); if(!isNaN(v)&&v>=0&&v<=1000000) return v; }catch(e){} return 0; }
+  function jpyWon(v){ return Math.round(v).toLocaleString("ko-KR")+"원"; }
+  function jpyYen(v){ return Number(v).toLocaleString("ko-KR")+"엔"; }
+  function jpySlice(range){
+    var s=(jpyData()&&jpyData().series)||[];
+    if(!s.length || range==="y1") return s.slice();
+    var days = range==="m1"?30:91;
+    var end = Date.parse(s[s.length-1].d+"T00:00:00Z");
+    var cut = end - days*86400000;
+    return s.filter(function(p){ return Date.parse(p.d+"T00:00:00Z") >= cut; });
+  }
+  function renderJpyChart(){
+    var J=jpyData(); if(!J || !J.series || !J.series.length) return;
+    var range=S.jpyRange||"y1", target=S.jpyTarget||jpyTarget();
+    var s=jpySlice(range);
+    var btns=document.querySelectorAll('[data-act="jpyrange"]');
+    for(var i=0;i<btns.length;i++){ btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-r")===range?"true":"false"); }
+    var inp=$("jpy-rate"); if(inp && document.activeElement!==inp) inp.value=target;
+    if(s.length<2){ $("jpy-chart").innerHTML='<p class="empty">차트 데이터가 없습니다.</p>'; return; }
+    var W=600,H=232,L=8,Rr=64,T=20,B=24;
+    var vals=s.map(function(p){ return p.v; });
+    var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals);
+    var pad=(hi-lo||1)*0.08; var mn=lo-pad, mx=hi+pad;
+    var y=function(v){ return T + (H-T-B) * (1-(v-mn)/(mx-mn)); };
+    var x=function(k){ return L + (W-L-Rr) * (k/(s.length-1)); };
+    var pts=s.map(function(p,k){ return x(k).toFixed(1)+","+y(p.v).toFixed(1); });
+    var inView = target>=mn && target<=mx;
+    var last=vals[vals.length-1];
+    var mid=s[Math.floor((s.length-1)/2)];
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="100엔당 원/엔 '+range+' 추이">'+
+      '<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-Rr)+'" y2="'+(H-B)+'" stroke="var(--line)" stroke-width="1"/>'+
+      '<line x1="'+L+'" y1="'+y(last).toFixed(1)+'" x2="'+(W-Rr)+'" y2="'+y(last).toFixed(1)+'" stroke="var(--line-2)" stroke-width="1" stroke-dasharray="2 4"/>'+
+      '<path d="M'+x(0).toFixed(1)+','+(H-B)+' L'+pts.join(" L")+' L'+x(s.length-1).toFixed(1)+','+(H-B)+' Z" fill="var(--blue)" opacity="0.08"/>'+
+      '<polyline points="'+pts.join(" ")+'" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+      (inView?'<line x1="'+L+'" y1="'+y(target).toFixed(1)+'" x2="'+(W-Rr)+'" y2="'+y(target).toFixed(1)+'" stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="5 4"/><text x="'+(W-Rr-4)+'" y="'+(y(target)-5).toFixed(1)+'" text-anchor="end" font-size="10" font-family="JetBrains Mono, monospace" fill="var(--gold)">목표 '+fxNum(target,0)+'</text>':"")+
+      '<text x="'+(W-Rr+4)+'" y="'+(y(last)+3.5).toFixed(1)+'" font-size="10.5" font-family="JetBrains Mono, monospace" fill="var(--ink)">'+fxNum(last)+'</text>'+
+      '<circle cx="'+x(s.length-1).toFixed(1)+'" cy="'+y(last).toFixed(1)+'" r="3.2" fill="var(--blue)"/>'+
+      '<text x="'+L+'" y="'+(H-8)+'" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(s[0].d.slice(5))+'</text>'+
+      '<text x="'+x(Math.floor((s.length-1)/2)).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(mid.d.slice(5))+'</text>'+
+      '<text x="'+(W-Rr)+'" y="'+(H-8)+'" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">'+esc(s[s.length-1].d.slice(5))+'</text>'+
+      '<text x="'+L+'" y="'+(T-7)+'" font-size="9.5" font-family="JetBrains Mono, monospace" fill="var(--muted)">구간 최고 '+fxNum(hi)+' · 최저 '+fxNum(lo)+'</text>'+
+      '</svg>';
+    var note='<p class="note">'+(inView?'점선 = 내 목표 매수가 참고선 '+fxNum(target,0)+'원. ':('내 목표가 '+fxNum(target,0)+'원은 이 구간 밖('+(target>mx?"위":"아래")+')에 있어요. '))+
+      esc(range==="m1"?"1개월":range==="m3"?"3개월":"1년")+' · 100엔당 원 · 일별 종가 · 데이터: Yahoo Finance</p>';
+    $("jpy-chart").innerHTML=svg+note;
+  }
+  function renderJpyTracker(){
+    var J=jpyData(); if(!J) return;
+    var cur=J.current, target=S.jpyTarget||jpyTarget(), goal=S.jpyGoal||jpyGoalYen(), saved=S.jpySaved||0;
+    var gi=$("jpy-goal"), si=$("jpy-saved");
+    if(gi && document.activeElement!==gi) gi.value=String(goal);
+    if(si && document.activeElement!==si) si.value=String(saved);
+    var pb=document.querySelectorAll('[data-act="jpygoal"]');
+    for(var i=0;i<pb.length;i++){ pb[i].setAttribute("aria-pressed", parseInt(pb[i].getAttribute("data-yen"),10)===goal?"true":"false"); }
+    var pct = goal>0 ? (saved/goal*100) : 0;
+    var visPct = Math.max(0, Math.min(100, pct));
+    var remYen = Math.max(0, goal - saved);
+    var remKrwNow = remYen * cur / 100;
+    var remKrwTarget = remYen * target / 100;
+    var goalKrwNow = goal * cur / 100;
+    var savedKrwNow = saved * cur / 100;
+    var over = saved > goal;
+    var done = goal>0 && saved>=goal;
+    var bar=$("jpy-bar"), bi=$("jpy-bar-i");
+    if(bar) bar.className="jpy-bar"+(pct>=100?" over":"");
+    if(bi) bi.style.width=visPct.toFixed(1)+"%";
+    $("jpy-bar-lb").innerHTML='<span>모은 엔화 <b>'+jpyYen(saved)+'</b> / 목표 <b>'+jpyYen(goal)+'</b></span><span><b>'+Math.round(pct)+'%</b></span>';
+    $("jpy-trk-out").innerHTML=
+      '<div><span>남은 엔화</span><b>'+jpyYen(remYen)+'</b></div>'+
+      '<div><span>남은 필요 원화 (지금 환율)</span><b>'+jpyWon(remKrwNow)+'</b><small>100엔당 '+fxNum(cur)+'원 기준</small></div>'+
+      '<div><span>목표가 '+fxNum(target,0)+'원이면</span><b>'+jpyWon(remKrwTarget)+'</b><small>남은 엔화 기준</small></div>'+
+      '<div><span>모은 엔화 현재 가치</span><b>'+jpyWon(savedKrwNow)+'</b><small>1만 엔 = '+jpyWon(cur*100)+'</small></div>';
+    var box=$("jpy-diff"); box.className="diff";
+    var txt;
+    if(goal<=0){ txt="목표 엔화 금액을 1엔 이상 입력해 주세요."; }
+    else if(done){ txt='목표 '+jpyYen(goal)+'을 다 모았어요! 지금 환율로 약 <b>'+jpyWon(savedKrwNow)+'</b>어치예요.'+(over?' 목표보다 <b>'+jpyYen(saved-goal)+'</b> 더 모았어요.':''); }
+    else if(saved<=0){ txt='아직 모은 엔화가 없어요. 지금 100엔당 <b>'+fxNum(cur)+'원</b> 기준으로 목표 '+jpyYen(goal)+'은 약 <b>'+jpyWon(goalKrwNow)+'</b>이에요.'; }
+    else {
+      var dTarget = remKrwNow - remKrwTarget;
+      var tail = Math.abs(dTarget)<1 ? "목표가와 지금 환율이 같아요." :
+        (dTarget>0 ? '목표가 '+fxNum(target,0)+'원에 모으면 지금보다 약 <b>'+jpyWon(dTarget)+' 덜</b> 들어요.' :
+                     '목표가 '+fxNum(target,0)+'원에 모으면 지금보다 약 <b>'+jpyWon(-dTarget)+' 더</b> 들어요.');
+      txt='지금 100엔당 <b>'+fxNum(cur)+'원</b> 기준으로 남은 '+jpyYen(remYen)+'은 약 <b>'+jpyWon(remKrwNow)+'</b>이에요. '+tail;
+    }
+    box.innerHTML=txt;
+    $("jpy-goal-hint").textContent='목표 '+jpyYen(goal)+' · 지금 환율로 약 '+jpyWon(goalKrwNow);
+    var JN=$("jpy-trk-note"), tg=J.tripGoal||{};
+    if(JN){
+      var rng=tg.range&&tg.ample ? ' 참고 범위 12만~18만 엔('+jpyWon(tg.range.krwLow)+'~'+jpyWon(tg.range.krwHigh)+'), 넉넉히 20만~25만 엔('+jpyWon(tg.ample.krwLow)+'~'+jpyWon(tg.ample.krwHigh)+')이에요.' : '';
+      JN.textContent=(tg.note||"")+rng;
+    }
+  }
+  function renderJpy(){
+    var J=jpyData(), sec=$("jpy-sec");
+    if(!J || !J.current){ if(sec) sec.hidden=true; return; }
+    if(sec) sec.hidden=false;
+    var F=FX, R=J.range1y||{}, target=S.jpyTarget||jpyTarget();
+    var zc=fxBadgeCls(J.zoneKey||R.zone), pos=Math.max(0,Math.min(100,R.pos==null?50:R.pos));
+    var d1=J.change1d||{}, d20=J.change20d||{}, d60=J.change60d||{}, d1y=J.change1y||{};
+    var diff=J.current-target, diffPct=(J.current/target-1)*100;
+    var clsOf=function(v){ return v==null?"":(v>0?"up":v<0?"dn":""); };
+    var pinStyle = pos<18 ? 'left:'+pos+'%;transform:none' : pos>82 ? 'left:'+pos+'%;transform:translateX(-100%)' : 'left:'+pos+'%;transform:translateX(-50%)';
+    var st1=(J.stats&&J.stats["1y"])||{};
+    var minD=(R.minDate||"").slice(5).replace("-","/"), maxD=(R.maxDate||"").slice(5).replace("-","/");
+    $("jpy-asof").textContent = J.asOf ? J.asOf.slice(5)+" 기준"+(J.timeKst?' · '+J.timeKst+' KST':'') : "";
+    $("jpy-hero").innerHTML =
+      '<div class="fx-hero-top"><div>'+
+        '<div class="k">100엔당 원/엔 (JPY/KRW)'+(J.timeKst?' · '+esc(J.timeKst)+' KST':'')+'</div>'+
+        '<div class="big">'+fxNum(J.current)+'<small>원</small></div>'+
+        '<div class="chg"><span class="'+clsOf(d1.pct)+'">전일 '+(d1.abs!=null?fxSigned(d1.abs)+'원 ('+fxPct(d1.pct)+')':'—')+'</span>'+
+          '<span class="'+clsOf(d20.pct)+'">20일 '+(d20.pct!=null?fxPct(d20.pct):'—')+'</span>'+
+          '<span class="'+clsOf(d60.pct)+'">60일 '+(d60.pct!=null?fxPct(d60.pct):'—')+'</span>'+
+          '<span class="'+clsOf(d1y.pct)+'">1년 '+(d1y.pct!=null?fxPct(d1y.pct):'—')+'</span></div>'+
+      '</div><div style="text-align:right">'+
+        '<span class="fx-badge '+zc+'">'+esc(J.zone||R.zoneLabel||'')+'</span>'+
+        (F.stale?'<div style="margin-top:6px"><span class="fx-badge stale">이전 데이터</span></div>':'')+
+      '</div></div>'+
+      '<div class="fx-gauge"><div style="display:flex"><i class="z-low"></i><i class="z-mid"></i><i class="z-high"></i></div>'+
+        '<span class="zi" style="left:2px">하단 0~30%</span><span class="zi" style="left:34%">중단 30~70%</span><span class="zi" style="right:2px">상단 70~100%</span>'+
+        '<span class="pinv" style="'+pinStyle+'">'+fxNum(J.current)+'원 · '+Math.round(pos)+'%</span>'+
+        '<span class="pin" style="left:'+pos+'%"></span></div>'+
+      '<div class="fx-gauge-lb"><span>1년 최저 '+fxNum(R.min)+'원'+(minD?' ('+esc(minD)+')':'')+'</span><span>1년 최고 '+fxNum(R.max)+'원'+(maxD?' ('+esc(maxD)+')':'')+'</span></div>'+
+      '<div class="fx-hero-foot">'+
+        '<div><span>내 목표 매수가 (참고선)</span><b>'+fxNum(target,0)+'원</b></div>'+
+        '<div><span>목표가 대비 지금</span><b class="'+clsOf(diff)+'">'+fxSigned(diff)+'원 ('+fxPct(diffPct)+')</b></div>'+
+        '<div><span>1년 평균 / 중앙값</span><b>'+fxNum(st1.avg)+' / '+fxNum(st1.median)+'</b></div>'+
+        '<div><span>1년 백분위 (낮을수록 쌈)</span><b>'+fxNum(J.percentile1y,1)+'%</b></div>'+
+      '</div>';
+
+    var SC=J.scenarios||{};
+    $("jpy-scenarios").innerHTML =
+      fxScenarioCard(SC.bull_jpy,"bull","📈 엔화 오를 때 (엔고)")+
+      fxScenarioCard(SC.bear_jpy,"bear","📉 엔화 내릴 때 (엔저)");
+    $("jpy-sc-hint").textContent = J.asOf ? J.asOf.slice(5)+" 기준 · 쉬운말" : "";
+
+    $("jpy-tips").innerHTML=(J.tips||[]).map(function(t){
+      return '<div class="jpy-tip"><b>'+esc(t.title)+'</b><span>'+esc(t.text)+'</span></div>';
+    }).join("");
+
+    var tg=J.tripGoal||{};
+    $("jpy-note").textContent=(J.note||"")+(tg.trip?' · 기준: '+tg.trip+'.':"")+(F.stale?" (수집 실패로 이전 데이터 표시 중)":"");
+
+    renderJpyChart();
+    renderJpyTracker();
   }
 
   // ── 상세 ────────────────────────────────
@@ -1342,6 +1594,8 @@
     }
     else if(act==="filter"){ S.filter=el.getAttribute("data-f"); renderFilters(); renderScreen(); }
     else if(act==="fxrange"){ S.fxRange=el.getAttribute("data-r"); try{sessionStorage.setItem("fxRange",S.fxRange);}catch(_){} renderFxChart(); }
+    else if(act==="jpyrange"){ S.jpyRange=el.getAttribute("data-r"); try{sessionStorage.setItem("jpyRange",S.jpyRange);}catch(_){} renderJpyChart(); }
+    else if(act==="jpygoal"){ var gy=parseInt(el.getAttribute("data-yen"),10); if(!isNaN(gy)&&gy>0){ S.jpyGoal=gy; try{localStorage.setItem(PRE+"jpyGoalYen",String(gy));}catch(_){} renderJpyTracker(); } }
     else if(act==="mode"){ MODE = el.getAttribute("data-mode")==="pro"?"pro":"easy"; try{localStorage.setItem(PRE+"mode",MODE);}catch(_){} applyMode(); }
   }
   function applyMode(){
@@ -1375,6 +1629,7 @@
   function init(){
     S.star=stars();
     S.fxRange=fxRangeState(); S.fxMyRate=fxMyRate();
+    S.jpyRange=jpyRangeState(); S.jpyTarget=jpyTarget(); S.jpyGoal=jpyGoalYen(); S.jpySaved=jpySavedYen();
     try{ var cv=parseInt(sessionStorage.getItem("fxCalc"),10); if(!isNaN(cv)&&cv>=0) S.fxCalc=cv; }catch(_){}
     try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf","fx"].indexOf(t)>=0) S.tab=t; }catch(_){}
     renderHead();
@@ -1392,6 +1647,18 @@
     if(fr) fr.addEventListener("input", function(){ var v=parseFloat(fr.value); if(!isNaN(v)&&v>=500&&v<=3000){ S.fxMyRate=v; try{localStorage.setItem(PRE+"fxMyRate",String(v));}catch(_){} if(S.tab==="fx") renderFx(); } });
     var fc=$("fx-calc-krw");
     if(fc) fc.addEventListener("input", function(){ var v=parseInt(String(fc.value).replace(/[^0-9]/g,""),10); if(!isNaN(v)&&v>=0){ S.fxCalc=v; try{sessionStorage.setItem("fxCalc",String(v));}catch(_){} renderFxCalc(); } });
+    var jr=$("jpy-rate");
+    if(jr) jr.addEventListener("input", function(){ var v=parseFloat(jr.value); if(!isNaN(v)&&v>=500&&v<=2000){ S.jpyTarget=v; try{localStorage.setItem(PRE+"jpyTargetRate",String(v));}catch(_){} if(S.tab==="fx") renderJpy(); } });
+    var jg=$("jpy-goal");
+    if(jg){
+      jg.addEventListener("input", function(){ var v=parseInt(String(jg.value).replace(/[^0-9]/g,""),10); if(!isNaN(v)&&v>0&&v<=1000000){ S.jpyGoal=v; try{localStorage.setItem(PRE+"jpyGoalYen",String(v));}catch(_){} renderJpyTracker(); } });
+      jg.addEventListener("blur", function(){ if(S.tab==="fx") renderJpyTracker(); });
+    }
+    var jsv=$("jpy-saved");
+    if(jsv){
+      jsv.addEventListener("input", function(){ var v=parseInt(String(jsv.value).replace(/[^0-9]/g,""),10); if(!isNaN(v)&&v>=0&&v<=1000000){ S.jpySaved=v; try{localStorage.setItem(PRE+"jpySavedYen",String(v));}catch(_){} renderJpyTracker(); } });
+      jsv.addEventListener("blur", function(){ if(S.tab==="fx") renderJpyTracker(); });
+    }
     document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
     applyMode();
   }
