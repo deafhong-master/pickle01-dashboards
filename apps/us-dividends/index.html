@@ -1592,7 +1592,7 @@
     var w=$("newsPillWords");
     if(w) w.innerHTML=kws.map(function(k,i){ return (i?'<span class="np-dot">·</span>':'')+'<span class="np-h">#'+esc(k)+'</span>'; }).join("");
     pill.title=(nk.date||"")+(nk.sessionLabel?" "+nk.sessionLabel:"")+" 브리핑 · 누르면 주야 경제이슈 아카이브로 이동";
-    if(location.protocol==="http:"||location.protocol==="https:") pill.href=nk.webUrl||pill.href;
+    if(typeof location!=="undefined" && (location.protocol==="http:"||location.protocol==="https:")) pill.href=nk.webUrl||pill.href;
     pill.hidden=false;
   }
 
