@@ -3,6 +3,35 @@
  "version": 1,
  "updated_at": "2026-12-28T16:12:20+09:00",
  "trading_date": "2026-12-28",
+ "newsKeywords": {
+  "date": "2026-12-28",
+  "weekday": "월",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2026-12-28-evening",
+  "title": "주야 12시간 브리핑 · 12/28(월) 저녁",
+  "keywords": [
+   "쿠바",
+   "코스피",
+   "일본은행"
+  ],
+  "items": [
+   {
+    "keyword": "쿠바",
+    "title": "美, 쿠바 아바나항 정밀 타격…원/달러 야간 1,340.5원 돌파"
+   },
+   {
+    "keyword": "코스피",
+    "title": "코스피 5,139(-2.05%)…개인 2.17조 매도 vs 외인·기관 2.27조 방어"
+   },
+   {
+    "keyword": "일본은행",
+    "title": "일본은행(BOJ) 의견 요약…'엔저·AI 메모리·유조선' 물가 경고"
+   }
+  ],
+  "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
+  "webUrl": "https://deafhong-master.github.io/pickle01-dashboards/apps/economic-briefing/"
+ },
  "mode": "live",
  "intraday": false,
  "criteria": {

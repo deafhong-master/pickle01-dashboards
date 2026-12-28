@@ -335,6 +335,16 @@
   .fx-hero-foot div{min-width:0}
   .fx-hero-foot div span{display:block;font-size:10px;color:var(--muted);letter-spacing:.02em}
   .fx-hero-foot div b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;margin-top:1px;white-space:normal;word-break:keep-all}
+  /* ── 오늘 이슈 뉴스 키워드 배지 (딱 1줄 알약) ── */
+  .news-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 6px;max-width:100%;margin:0 0 11px;padding:4px 11px 4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--wash);color:var(--ink);font-size:11.5px;line-height:1.45;letter-spacing:-.005em;text-decoration:none}
+  .news-pill[hidden]{display:none}
+  .news-pill:hover{border-color:var(--green)}
+  .news-pill:active{opacity:.7}
+  .news-pill .np-k{color:var(--muted);font-weight:600;white-space:nowrap}
+  .news-pill .np-w{display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px 5px;min-width:0}
+  .news-pill .np-h{font-weight:700;white-space:nowrap}
+  .news-pill .np-dot{color:var(--muted)}
+  .news-pill .np-go{color:var(--muted);white-space:nowrap}
   .fx-sc{display:grid;gap:10px}
   .fx-sc-card{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:12px 13px;box-shadow:var(--shadow);min-width:0}
   .fx-sc-card.cur{border-top:3px solid var(--ink)}
@@ -625,7 +635,14 @@
   <section id="tab-fx" role="tabpanel" hidden>
     <p class="empty" id="fx-empty" hidden>환율 데이터가 아직 없어요. 다음 갱신 후 다시 열어 주세요.</p>
     <div id="fx-body">
-      <div class="fx-hero" id="fx-hero"></div>
+      <div class="fx-hero" id="fx-hero">
+        <a class="news-pill" id="newsPill" href="pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5" aria-label="오늘 이슈 뉴스 키워드 — 주야 경제이슈 아카이브 열기" hidden>
+          <span class="np-k" id="newsPillLabel">오늘 이슈:</span>
+          <span class="np-w" id="newsPillWords"></span>
+          <span class="np-go" aria-hidden="true">→</span>
+        </a>
+        <div id="fxHeroBody"></div>
+      </div>
 
       <div class="block">
         <div class="block-head"><h2><span data-easy="지금은 · 오를 때 · 내릴 때">지금 · 상승 전망 · 하락 전망</span></h2><span class="hint" id="fx-sc-hint"></span></div>
@@ -1247,7 +1264,7 @@
     var diff=U.current-myRate, diffPct=(U.current/myRate-1)*100;
     var clsOf=function(v){ return v==null?"":(v>0?"up":v<0?"dn":""); };
     var pinStyle = pos<18 ? 'left:'+pos+'%;transform:none' : pos>82 ? 'left:'+pos+'%;transform:translateX(-100%)' : 'left:'+pos+'%;transform:translateX(-50%)';
-    $("fx-hero").innerHTML =
+    $("fxHeroBody").innerHTML =
       '<div class="fx-hero-top"><div>'+
         '<div class="k">원/달러 (USD/KRW)'+(U.timeKst?' · '+esc(U.timeKst)+' KST':'')+'</div>'+
         '<div class="big">'+fxNum(U.current)+'<small>원</small></div>'+
@@ -1564,6 +1581,21 @@
     document.body.style.overflow="";
   }
 
+  // ── 오늘 이슈 뉴스 키워드 배지 (📰 주야 경제이슈 아카이브) ──
+  function kstTodayStr(){ try { return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10); } catch(e){ return ""; } }
+  function renderNewsPill(){
+    var pill=$("newsPill"); if(!pill) return;
+    var nk=D.newsKeywords, kws=(nk&&nk.keywords)||[];
+    if(!kws.length){ pill.hidden=true; return; }
+    var lbl=$("newsPillLabel");
+    if(lbl) lbl.textContent=(nk.date===kstTodayStr()?"오늘 이슈":"최근 이슈")+":";
+    var w=$("newsPillWords");
+    if(w) w.innerHTML=kws.map(function(k,i){ return (i?'<span class="np-dot">·</span>':'')+'<span class="np-h">#'+esc(k)+'</span>'; }).join("");
+    pill.title=(nk.date||"")+(nk.sessionLabel?" "+nk.sessionLabel:"")+" 브리핑 · 누르면 주야 경제이슈 아카이브로 이동";
+    if(location.protocol==="http:"||location.protocol==="https:") pill.href=nk.webUrl||pill.href;
+    pill.hidden=false;
+  }
+
   // ── 탭/이벤트 ───────────────────────────
   function renderTab(){
     ["guide","screen","history","perf","fx"].forEach(function(t){
@@ -1633,6 +1665,7 @@
     try{ var cv=parseInt(sessionStorage.getItem("fxCalc"),10); if(!isNaN(cv)&&cv>=0) S.fxCalc=cv; }catch(_){}
     try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf","fx"].indexOf(t)>=0) S.tab=t; }catch(_){}
     renderHead();
+    renderNewsPill();
     if(!(D.stocks||[]).length){
       $("verdict").innerHTML='<li><i class="mark"></i><span>데이터를 불러오지 못했습니다. 다음 갱신 후 다시 열어 주세요.</span></li>';
     }

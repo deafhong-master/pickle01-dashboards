@@ -104,6 +104,22 @@
   .comp-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:10px;color:var(--mast-muted)}
   .comp-legend b{color:var(--mast-ink);font-weight:600}
   .hero-right{min-width:0}
+  /* ── 오늘 이슈 뉴스 키워드 배지 (딱 1줄 알약) ── */
+  .news-pill{
+    display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px 6px;
+    max-width:100%;margin:0 0 12px;padding:4px 11px 4px 10px;
+    border:1px solid rgba(246,244,238,.24);border-radius:999px;
+    background:rgba(246,244,238,.07);color:var(--mast-ink);
+    font-size:11.5px;line-height:1.45;letter-spacing:-.005em;
+    text-decoration:none;
+  }
+  .news-pill:hover{border-color:rgba(246,244,238,.45)}
+  .news-pill:active{opacity:.7}
+  .news-pill .np-k{color:var(--mast-muted);font-weight:600;white-space:nowrap}
+  .news-pill .np-w{display:inline-flex;align-items:center;flex-wrap:wrap;gap:1px 5px;min-width:0}
+  .news-pill .np-h{font-weight:700;white-space:nowrap}
+  .news-pill .np-dot{color:var(--mast-muted)}
+  .news-pill .np-go{color:var(--mast-muted);white-space:nowrap}
 
   /* ── 탭 ───────────────────────────────────── */
   .tabbar{
@@ -836,6 +852,11 @@
         <div class="stamp" id="stamp">장 마감</div>
       </div>
       <h1>한국장 관심종목</h1>
+      <a class="news-pill hidden" id="newsPill" href="pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5" aria-label="오늘 이슈 뉴스 키워드 — 주야 경제이슈 아카이브 열기">
+        <span class="np-k" id="newsPillLabel">오늘 이슈:</span>
+        <span class="np-w" id="newsPillWords"></span>
+        <span class="np-go" aria-hidden="true">→</span>
+      </a>
       <div class="hero">
         <div>
           <div class="hero-label" id="heroLabel">Screened</div>
@@ -1463,6 +1484,27 @@
       "<br>⏰ 종가매매 — 15:10 추출 · 등락 +3~15% · 거래대금 300억↑ · 종가 ≥ 고가×" + (0.97) +
       " · 양봉 · 수급은 전일 기준(당일 집계 전) · watchlist와 별도 누적" +
       "<br>익일 성과 — 기준 = 해당일 확정 종가 · 익일 시초가 / 고가(+2% 도달) / 종가(장중 현재가) · 거래비용 0.23% 별도(차감 전)";
+  }
+
+  /* ── 오늘 이슈 뉴스 키워드 배지 (📰 주야 경제이슈 아카이브) ── */
+  function kstTodayStr() {
+    try { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); } catch (e) { return ""; }
+  }
+  function renderNewsPill() {
+    var pill = document.getElementById("newsPill");
+    if (!pill) return;
+    var nk = DATA && DATA.newsKeywords;
+    var kws = (nk && nk.keywords) || [];
+    if (!kws.length) { pill.classList.add("hidden"); return; }
+    var lbl = document.getElementById("newsPillLabel");
+    if (lbl) lbl.textContent = (nk.date === kstTodayStr() ? "오늘 이슈" : "최근 이슈") + ":";
+    var words = document.getElementById("newsPillWords");
+    if (words) words.innerHTML = kws.map(function (k, i) {
+      return (i ? '<span class="np-dot">·</span>' : "") + '<span class="np-h">#' + esc(k) + "</span>";
+    }).join("");
+    pill.title = (nk.date || "") + (nk.sessionLabel ? " " + nk.sessionLabel : "") + " 브리핑 · 누르면 주야 경제이슈 아카이브로 이동";
+    if (location.protocol === "http:" || location.protocol === "https:") pill.href = nk.webUrl || pill.href;
+    pill.classList.remove("hidden");
   }
 
   /* ── 주도주 분석 탭 ───────────────────────── */
@@ -3008,6 +3050,7 @@
     renderJongga();
     renderHeader();
   });
+  renderNewsPill();
   applyMode();
   try {
     var saved = sessionStorage.getItem(PRE + "tab");
