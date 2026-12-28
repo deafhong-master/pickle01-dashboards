@@ -345,6 +345,30 @@
   .news-pill .np-h{font-weight:700;white-space:nowrap}
   .news-pill .np-dot{color:var(--muted)}
   .news-pill .np-go{color:var(--muted);white-space:nowrap}
+  /* ── 다가오는 일정 D-day (딱 1줄 알약 · 누르면 날짜·설명 펼침) ── */
+  .event-strip{display:block;width:fit-content;max-width:100%;margin:0 0 11px;border:1px solid var(--line);border-radius:999px;background:var(--wash);color:var(--ink)}
+  .event-strip[hidden]{display:none}
+  .event-strip[open]{width:100%;border-radius:12px}
+  .event-strip .es-sum{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:0 6px;max-width:100%;padding:4px 11px 4px 10px;border-radius:999px;cursor:pointer;list-style:none;font-size:11px;line-height:1.45;letter-spacing:-.005em;white-space:nowrap}
+  .event-strip .es-sum::-webkit-details-marker{display:none}
+  .event-strip .es-k{color:var(--muted);font-weight:600;white-space:nowrap}
+  .event-strip .es-w{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:0 5px;min-width:0;overflow:hidden}
+  .event-strip .es-i{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+  .event-strip .es-sep{color:var(--muted)}
+  .event-strip .es-d{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.01em;color:var(--muted)}
+  .event-strip .es-i.near .es-d{color:var(--green)}
+  .event-strip .es-i.near .es-l{font-weight:600}
+  .event-strip .es-i.dday .es-d{background:var(--green);color:#F6F1E2;border-radius:3px;padding:0 4px;font-weight:700}
+  .event-strip .es-i.dday .es-l{font-weight:700}
+  .event-strip .es-more{display:grid;gap:3px;padding:6px 12px 9px 11px;margin-top:2px;border-top:1px dotted var(--line);font-size:11px;line-height:1.5;color:var(--muted)}
+  .event-strip .es-more b{color:var(--ink);font-weight:600}
+  .event-strip .es-more .es-m-d{font-family:var(--mono);font-size:10px;margin-right:5px;color:var(--ink-2)}
+  @media (max-width:400px){
+    .event-strip .es-sum{font-size:10.5px;gap:0 4px;padding:3px 8px}
+    .event-strip .es-k{font-size:10px}
+    .event-strip .es-w{gap:0 3px}
+    .event-strip .es-i{gap:2px}
+  }
   .fx-sc{display:grid;gap:10px}
   .fx-sc-card{background:var(--card);border:1px solid var(--line-2);border-radius:3px;padding:12px 13px;box-shadow:var(--shadow);min-width:0}
   .fx-sc-card.cur{border-top:3px solid var(--ink)}
@@ -641,6 +665,13 @@
           <span class="np-w" id="newsPillWords"></span>
           <span class="np-go" aria-hidden="true">→</span>
         </a>
+        <details class="event-strip" id="eventStrip" hidden>
+          <summary class="es-sum">
+            <span class="es-k">다가오는 일정:</span>
+            <span class="es-w" id="eventStripWords"></span>
+          </summary>
+          <div class="es-more" id="eventStripMore"></div>
+        </details>
         <div id="fxHeroBody"></div>
       </div>
 
@@ -1597,6 +1628,70 @@
     pill.hidden=false;
   }
 
+  // ── 다가오는 일정 D-day (data/market_events.json → D.marketEvents) ──
+  var WD_KO=["일","월","화","수","목","금","토"];
+  function evUtc(s){
+    var p=String(s||"").split("-");
+    return Date.UTC(+p[0]||0,(+p[1]||1)-1,+p[2]||1);
+  }
+  function eventGroups(today){
+    var me=D.marketEvents, list=(me&&me.events)||[];
+    var by={}, dates=[];
+    list.forEach(function(e){
+      if(!e||!e.date||e.date<today) return;
+      if(!by[e.date]){ by[e.date]=[]; dates.push(e.date); }
+      by[e.date].push(e);
+    });
+    dates.sort();
+    return dates.map(function(d){
+      var items=by[d];
+      var diff=Math.round((evUtc(d)-evUtc(today))/86400000);
+      return {date:d, diff:diff, dday:diff<=0?"D-DAY":"D-"+diff,
+              label:items.map(function(x){ return x.label; }).join("·"),
+              notes:items.map(function(x){ return x.note||x.label; })};
+    });
+  }
+  function renderEventStrip(){
+    var el=$("eventStrip"); if(!el) return;
+    el.hidden=false;
+    var today=kstTodayStr();
+    var groups=today?eventGroups(today):[];
+    if(!groups.length){ el.hidden=true; return; }
+    var w=$("eventStripWords"), more=$("eventStripMore");
+    function itemHtml(g,i){
+      var cls=g.diff===0?" dday":(g.diff<=3?" near":"");
+      return (i?'<span class="es-sep" aria-hidden="true">·</span>':'')+
+        '<span class="es-i'+cls+'"><b class="es-d">'+g.dday+'</b>'+
+        '<span class="es-l">'+esc(g.label)+'</span></span>';
+    }
+    // 1줄 유지: 최대 3개 → 좁은 화면에서 넘치면 2개로 줄인다 (줄바꿈 없음)
+    var n=Math.min(3,groups.length);
+    if(w){
+      w.innerHTML=groups.slice(0,n).map(itemHtml).join("");
+      if(w.clientWidth>0){
+        while(n>1 && w.scrollWidth>w.clientWidth+1){
+          n--;
+          w.innerHTML=groups.slice(0,n).map(itemHtml).join("");
+        }
+      }
+    }
+    if(more) more.innerHTML=groups.slice(0,3).map(function(g){
+      var p=g.date.split("-");
+      var wd=WD_KO[new Date(evUtc(g.date)).getUTCDay()];
+      return '<div><span class="es-m-d">'+(+p[1])+"/"+(+p[2])+"("+wd+") "+g.dday+'</span><b>'+
+        esc(g.label)+'</b> — '+esc(g.notes.join(" / "))+'</div>';
+    }).join("");
+    el.title=groups.slice(0,3).map(function(g){
+      return g.dday+" "+g.date.slice(5).replace("-","/")+" "+g.label;
+    }).join("\n")+"\n가까운 일정 자동 표시 (Asia/Seoul 기준) · 누르면 날짜·설명 펼침";
+  }
+  if(typeof window!=="undefined" && window.addEventListener){
+    window.addEventListener("resize", function(){
+      clearTimeout(renderEventStrip._t);
+      renderEventStrip._t=setTimeout(renderEventStrip, 120);
+    });
+  }
+
   // ── 탭/이벤트 ───────────────────────────
   function renderTab(){
     ["guide","screen","history","perf","fx"].forEach(function(t){
@@ -1608,7 +1703,7 @@
     if(S.tab==="screen"){ renderFilters(); renderScreen(); }
     if(S.tab==="history") renderHistory();
     if(S.tab==="perf") renderPerf();
-    if(S.tab==="fx") renderFx();
+    if(S.tab==="fx"){ renderFx(); renderEventStrip(); }
   }
   function onClick(e){
     var el=e.target.closest?e.target.closest("[data-act]"):null;
@@ -1667,6 +1762,7 @@
     try{ var t=sessionStorage.getItem("tab"); if(t&&["guide","screen","history","perf","fx"].indexOf(t)>=0) S.tab=t; }catch(_){}
     renderHead();
     renderNewsPill();
+    renderEventStrip();
     if(!(D.stocks||[]).length){
       $("verdict").innerHTML='<li><i class="mark"></i><span>데이터를 불러오지 못했습니다. 다음 갱신 후 다시 열어 주세요.</span></li>';
     }
