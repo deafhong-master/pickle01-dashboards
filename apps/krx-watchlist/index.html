@@ -803,6 +803,23 @@
   .jg-ndt .jg-ndt-foot{margin-top:6px;font-family:var(--mono);font-size:8.5px;color:var(--muted);line-height:1.5}
   .jg-ndt .jg-ndt-foot b{display:inline;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:0}
   .jg-ndt .jg-badge{margin-left:4px;vertical-align:1px}
+  /* 5거래일(D+1~D+5) 흐름 요약 카드 */
+  .jg-wk{margin:6px 0 4px;border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:10px 11px 9px;min-width:0}
+  .jg-wk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .jg-wk .jg-nd-cell .v{font-size:18px}
+  .jg-wk-empty{margin:2px 0 0;font-size:10.5px;line-height:1.55;color:var(--muted);letter-spacing:-.005em}
+  .jg-badge.track{border-color:var(--ink-2);color:var(--ink);background:var(--surface-2)}
+  .jg-wkrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px}
+  .jg-wkrow .tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .jg-ndc .dn{font-family:var(--mono);font-size:8px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .jg-ndc.hit .dn{color:var(--bell)}
+  /* 상세 시트의 5거래일 흐름 박스 */
+  .jg-wkt .jg-wkt-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+  .jg-wkt-day{min-width:0;border:1px solid var(--line-soft);border-radius:3px;padding:4px 3px 3px;background:var(--surface);text-align:center}
+  .jg-wkt-day b{display:block;font-family:var(--mono);font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+  .jg-wkt-day span{display:block;font-family:var(--mono);font-size:8.5px;font-weight:600;white-space:nowrap;line-height:1.4;font-variant-numeric:tabular-nums}
+  .jg-wkt-day span.dl{font-size:7.5px;font-weight:500;color:var(--muted)}
+  .jg-wkt-day.empty{opacity:.42}
   /* 마감 벨 타임라인 */
   .jg-clock{display:flex;align-items:flex-start;padding:9px 2px 0;overflow-x:auto;scrollbar-width:none}
   .jg-clock::-webkit-scrollbar{display:none}
@@ -1006,6 +1023,7 @@
         </ul>
         <span class="gsym">고가 대비 = 종가 ÷ 당일 고가 − 1 · 회전율 = 거래대금 ÷ 시가총액 × 100</span>
         <p><b>익일 성과</b>는 그날 후보의 <b>다음 거래일</b> 시초가·고가·종가(장중에는 현재가)를 그날 확정 종가 기준으로 잰 값입니다. 고가 수익률이 +2% 이상이면 <b>+2% 도달</b> 배지가 붙고, 장중 값에는 <b>장중</b> 배지가 붙으며, 다음 실행 때 일봉 마감치로 <b>확정</b>됩니다. 표시된 수익률은 <b>거래비용 0.23%</b>(수수료 0.015%×2 + 증권거래세 0.20%)를 빼기 전 수치입니다.</p>
+        <p><b>5거래일 흐름(D+1~D+5)</b>은 그날 확정 종가 기준으로 이후 최대 5거래일의 <b>최고 도달</b>(MFE, 기간 중 가장 높았을 때)·<b>최저 낙폭</b>(MAE, 가장 낮았을 때)·<b>마지막 종가</b> 수익률을 잔 값입니다. 기간 중 고가가 +2% / +5% 이상 닿으면 도달로 세고, 5거래일이 다 채워지면 <b>확정</b>, 그 전에는 <b>D+n 진행 중</b>·<b>장중</b>으로 표시한 뒤 매 실행마다 자동으로 이어 갱신합니다.</p>
         <p class="gfoot">관심종목 흐름(watchlist)과는 완전히 별도입니다. 이 화면 종목은 자동 추적 목록에 편입되지 않고, 매일 추출 결과만 날짜별로 쌓입니다.</p>
       </div>
     </div>
@@ -1048,6 +1066,7 @@
     <div class="meta-line" id="jgMeta"></div>
     <div class="jg-kpi" id="jgKpi"></div>
     <div class="jg-nd" id="jgNext" hidden></div>
+    <div class="jg-wk" id="jgWeek" hidden></div>
     <div class="jg-clock" id="jgClock"></div>
     <p class="jg-note" id="jgNote"></p>
     <div class="jg-daterow" id="jgDateRow" hidden>
@@ -1499,7 +1518,8 @@
         "<br>과열·초소형 주의 — 담은 날 자금 유입강도 5%↑·15%↑·아주 작은 회사 조합을 배지·필터로 따로 표시 (담는 규칙은 그대로)" +
         "<br>자금 유입강도 = 오늘 오간 돈 ÷ 회사 몸값(시총) · 수급 = 외국인·기관이 산 것 − 판 것" +
         "<br>⏰ 종가매매 — 평일 15:10에 따로 추출 · 오른 정도 +3~15% · 거래대금 300억↑ · 고가 3% 안쪽 양봉 · 수급은 어제(전일) 것" +
-        "<br>다음 날 성과 — 기준은 뽑힌 날 확정 종가 · 다음 날 시초가 / 고가(+2% 닿았나) / 종가(장중엔 지금) · 거래비용 0.23% 빼기 전";
+        "<br>다음 날 성과 — 기준은 뽑힌 날 확정 종가 · 다음 날 시초가 / 고가(+2% 닿았나) / 종가(장중엔 지금) · 거래비용 0.23% 빼기 전" +
+        "<br>5거래일 흐름 — 며칠 사이 최고·최저·마지막 종가 수익률 · 최고는 보통 며칠째에 나오나 · +2%/+5% 닿은 비율";
       return;
     }
     foot.innerHTML =
@@ -1522,7 +1542,8 @@
       "↑) · 업종 분류는 네이버 금융 기준" +
       "<br>⏰ 종가매매 — 15:10 추출 · 등락 +3~15% · 거래대금 300억↑ · 종가 ≥ 고가×" + (0.97) +
       " · 양봉 · 수급은 전일 기준(당일 집계 전) · watchlist와 별도 누적" +
-      "<br>익일 성과 — 기준 = 해당일 확정 종가 · 익일 시초가 / 고가(+2% 도달) / 종가(장중 현재가) · 거래비용 0.23% 별도(차감 전)";
+      "<br>익일 성과 — 기준 = 해당일 확정 종가 · 익일 시초가 / 고가(+2% 도달) / 종가(장중 현재가) · 거래비용 0.23% 별도(차감 전)" +
+      "<br>5거래일 흐름 — D+1~D+5 최고 도달(MFE) / 최저 낙폭(MAE) / 마지막 종가 수익률 · +2% · +5% 도달률 · 고점 평균 발생일 · 최대 5거래일";
   }
 
   /* ── 오늘 이슈 뉴스 키워드 배지 (📰 주야 경제이슈 아카이브) ── */
@@ -1814,6 +1835,104 @@
       " · 거래비용 0.23% 차감 전" + (nd.asOf ? " · " + esc(nd.asOf) + " 기준" : "") + "</div></div>";
   }
 
+  /* ── 5거래일(D+1~D+5) 추적 ───────────────── */
+  function jgDn(n) { return (n == null || isNaN(n)) ? "—" : (easy() ? (n + "일째") : ("D+" + n)); }
+  function jgDnAvg(v) {
+    if (v == null || isNaN(v)) return "—";
+    var s = Number(v).toFixed(1);
+    return easy() ? (s + "일째") : ("D+" + s);
+  }
+  function jgWkBadge(WK) {
+    if (WK.status === "final") return '<span class="jg-badge final">' + pick("5거래일 확정", "5거래일 확정") + "</span>";
+    if (WK.status === "pending") return '<span class="jg-badge">' + pick("다음 날 시작", "D+1 대기") + "</span>";
+    if (WK.isIntraday) return '<span class="jg-badge intra">' + pick("장중 " + (WK.asOf || ""), "장중" + (WK.asOf ? " · " + WK.asOf : "")) + "</span>";
+    return '<span class="jg-badge track">' + (easy() ? (WK.barsCompleted + "일째 진행 중") : ("D+" + WK.barsCompleted + " 진행 중")) + "</span>";
+  }
+
+  function jgWeekCard(WK) {
+    if (!WK) return "";
+    var range = (WK.fromDate && WK.toDate)
+      ? esc(jgDayLbl(WK.fromDate)) + (WK.fromDate !== WK.toDate ? " ~ " + esc(jgDayLbl(WK.toDate)) : "")
+      : "";
+    var title = pick("며칠 안에 얼마나 올랐고 흔들렸을까", "5거래일 흐름 (D+1~D+5)") +
+      (range ? " <small>" + range + "</small>" : "");
+    var head = '<div class="jg-nd-hd"><h3>' + title + "</h3>" + jgWkBadge(WK) + "</div>";
+    if (WK.status === "pending" || !WK.summary) {
+      return head + '<p class="jg-wk-empty">' +
+        pick("뽑힌 다음 날부터 최대 5거래일 동안 얼마나 올랐고(최고), 얼마나 내려갔고(최저), 얼마에 끝났는지 쌓아요. 내일 장이 끝나면 첫날(1일째)이 채워져요.",
+          "아직 다음 거래일(D+1)이 없습니다. 다음 거래일 종료 후 D+1~D+5(최대 5거래일)의 최고·최저·종가 수익률과 +2%/+5% 도달 여부가 자동으로 누적됩니다.") +
+        "</p>";
+    }
+    var S = WK.summary || {}, C = WK.core, ST = WK.stock, ET = WK.etf;
+    var foot = "<span>" + pick("마지막 날 종가 평균 ", "마지막 종가 평균 ") +
+      '<b class="' + dirCls(S.lastCloseAvgPct) + '">' + pct(S.lastCloseAvgPct) + "</b>" +
+      (WK.barsCompleted ? " (" + jgDn(WK.barsCompleted) + ")" : "") + "</span>";
+    if (C && C.count) {
+      foot += "<span>" + pick("핵심 ", "핵심 ") + C.count + pick("개", "종목") + " — 최고 <b class=\"" +
+        dirCls(C.maxHighAvgPct) + "\">" + pct(C.maxHighAvgPct) + "</b> · +2% <b>" + jgPctRate(C.hit2Rate) + "</b></span>";
+    }
+    if (ST && ST.count && ET && ET.count) {
+      foot += "<span>개별주 " + ST.count + " — 최고 <b class=\"" + dirCls(ST.maxHighAvgPct) + "\">" + pct(ST.maxHighAvgPct) +
+        "</b> · ETF " + ET.count + " — 최고 <b class=\"" + dirCls(ET.maxHighAvgPct) + "\">" + pct(ET.maxHighAvgPct) + "</b></span>";
+    }
+    return head +
+      '<div class="jg-wk-grid">' +
+      '<div class="jg-nd-cell"><span class="l">' + pick("며칠 사이 최고 평균", "최고 도달 평균 (MFE)") + '</span><span class="v ' + dirCls(S.maxHighAvgPct) + '">' + pct(S.maxHighAvgPct) + "</span>" +
+      '<span class="s">' + pick("고점은 보통 ", "고점 평균 발생 ") + jgDnAvg(S.maxHighDayAvg) + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("최저까지 내려간 평균", "최저 낙폭 평균 (MAE)") + '</span><span class="v ' + dirCls(S.minLowAvgPct) + '">' + pct(S.minLowAvgPct) + "</span>" +
+      '<span class="s">' + pick("저점은 보통 ", "저점 평균 발생 ") + jgDnAvg(S.minLowDayAvg) + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("+2% 닿은 비율", "+2% 도달률") + '</span><span class="v">' + jgPctRate(S.hit2Rate) + "</span>" +
+      '<span class="s">' + (S.hit2Count || 0) + "/" + S.count + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("+5% 닿은 비율", "+5% 도달률") + '</span><span class="v">' + jgPctRate(S.hit5Rate) + "</span>" +
+      '<span class="s">' + (S.hit5Count || 0) + "/" + S.count + "</span></div>" +
+      "</div>" +
+      '<div class="jg-nd-foot">' + foot + "</div>";
+  }
+
+  function jgWeekRow(r) {
+    var wt = r.weekTrack;
+    if (!wt || !wt.barsCompleted) return "";
+    var tag = wt.hit5Pct ? "<em>+5%</em>" : (wt.hit2Pct ? "<em>+2%</em>" : "");
+    return '<div class="jg-wkrow"><span class="tag">' + pick("5일 사이", "D+1~5") + "</span>" +
+      '<span class="jg-ndc' + (wt.hit2Pct ? " hit" : "") + '"><i>최고</i><b class="' + dirCls(wt.maxHighPct) + '">' + pct(wt.maxHighPct) + '</b><span class="dn">' + jgDn(wt.maxHighDay) + "</span>" + tag + "</span>" +
+      '<span class="jg-ndc"><i>최저</i><b class="' + dirCls(wt.minLowPct) + '">' + pct(wt.minLowPct) + '</b><span class="dn">' + jgDn(wt.minLowDay) + "</span></span>" +
+      '<span class="jg-ndc"><i>마지막</i><b class="' + dirCls(wt.lastClosePct) + '">' + pct(wt.lastClosePct) + "</b></span>" +
+      "</div>";
+  }
+
+  function jgWeekBox(item) {
+    var wt = item.weekTrack;
+    if (!wt) return "";
+    var title = pick("며칠 사이 흐름 (5거래일)", "5거래일 흐름 (D+1~D+5)");
+    if (!wt.barsCompleted) {
+      return '<div class="review-box jg-ndt jg-wkt"><b>' + title + " " + jgWkBadge(wt) + "</b>" +
+        '<div class="jg-ndt-foot">' + pick("아직 다음 거래일이 없어요. 내일 장이 끝나면 첫날(1일째) 수익률이 채워져요.",
+          "아직 D+1 봉이 없습니다. 다음 거래일부터 최고·최저·종가 수익률이 자동으로 누적됩니다.") + "</div></div>";
+    }
+    var daysHtml = wt.days.map(function (d) {
+      return '<div class="jg-wkt-day"><b>' + jgDn(d.dayOffset) + '</b><span class="dl">' +
+        esc(String(d.date || "").slice(5).replace("-", ".")) + "</span>" +
+        '<span class="' + dirCls(d.highReturnPct) + '">고 ' + pct(d.highReturnPct) + "</span>" +
+        '<span class="' + dirCls(d.closeReturnPct) + '">종 ' + pct(d.closeReturnPct) + "</span></div>";
+    }).join("");
+    for (var i = wt.days.length + 1; i <= 5; i++) {
+      daysHtml += '<div class="jg-wkt-day empty"><b>' + jgDn(i) + '</b><span class="dl">—</span><span>—</span><span>—</span></div>';
+    }
+    var rng = esc(jgDayLbl(wt.days[0].date)) +
+      (wt.days.length > 1 ? " ~ " + esc(jgDayLbl(wt.days[wt.days.length - 1].date)) : "");
+    return '<div class="review-box jg-ndt jg-wkt"><b>' + title + " · " + rng + " " + jgWkBadge(wt) + "</b>" +
+      '<div class="jg-nd-grid">' +
+      '<div class="jg-nd-cell"><span class="l">' + pick("며칠 사이 최고", "최고 도달 (MFE)") + '</span><span class="v ' + dirCls(wt.maxHighPct) + '">' + pct(wt.maxHighPct) + '</span><span class="s">' + jgDn(wt.maxHighDay) + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("최저까지", "최저 낙폭 (MAE)") + '</span><span class="v ' + dirCls(wt.minLowPct) + '">' + pct(wt.minLowPct) + '</span><span class="s">' + jgDn(wt.minLowDay) + "</span></div>" +
+      '<div class="jg-nd-cell"><span class="l">' + pick("마지막 날 종가", "마지막 종가") + '</span><span class="v ' + dirCls(wt.lastClosePct) + '">' + pct(wt.lastClosePct) + '</span><span class="s">' + jgDn(wt.lastCloseDay) + "</span></div>" +
+      "</div>" +
+      '<div class="jg-wkt-days">' + daysHtml + "</div>" +
+      '<div class="jg-ndt-foot">' + pick("고가 +2% 닿음 ", "고가 +2% 도달 ") + "<b>" + (wt.hit2Pct ? "예" : "아니요") + "</b>" + (wt.hit2Day ? " (" + jgDn(wt.hit2Day) + ")" : "") +
+      " · " + pick("+5% 닿음 ", "+5% 도달 ") + "<b>" + (wt.hit5Pct ? "예" : "아니요") + "</b>" + (wt.hit5Day ? " (" + jgDn(wt.hit5Day) + ")" : "") +
+      " · 진입 기준가 <b>" + won(wt.entryPrice) + "원</b>" + (wt.entryBasis === "confirmed_close" ? " (확정 종가)" : " (추출가)") +
+      " · 거래비용 0.23% 차감 전" + (wt.asOf ? " · " + esc(wt.asOf) + " 기준" : "") + "</div></div>";
+  }
+
   function jgItem(r, maxVal) {
     var w = Math.min(100, (r.tradingValue || 0) / (maxVal || 1) * 100);
     var fwd = r.foreignNetPrev, ins = r.institutionNetPrev;
@@ -1833,7 +1952,7 @@
       (r.isEtf ? '<span class="jg-etf">ETF</span>' : "") + "</div>" +
       '<div class="jg-sub">' + esc(r.market || "") + ' · <span>' + esc(r.code) + "</span> · <b>" +
       won(r.currentPrice) + "원</b></div>" +
-      '<div class="jg-chips">' + chips + "</div>" + jgNextDayRow(r) + "</div>" +
+      '<div class="jg-chips">' + chips + "</div>" + jgNextDayRow(r) + jgWeekRow(r) + "</div>" +
       '<div class="jg-r"><b class="' + dirCls(r.changeRate) + '">' + pct(r.changeRate) + "</b>" +
       "<small>" + money(r.tradingValue) + "</small>" +
       '<div class="bar"><i style="width:' + w.toFixed(1) + '%"></i></div></div>' +
@@ -1850,6 +1969,7 @@
     var dateRow = document.getElementById("jgDateRow");
     var pills = document.getElementById("jgPills");
     var nbox = document.getElementById("jgNext");
+    var wbox = document.getElementById("jgWeek");
     var J = jgData(), D = jgDay() || {}, H = jgHistory(), S = D.summary || {};
 
     // 기준일 고르기
@@ -1877,6 +1997,7 @@
       if (note) note.textContent = "";
       if (pills) pills.innerHTML = "";
       if (nbox) { nbox.hidden = true; nbox.innerHTML = ""; }
+      if (wbox) { wbox.hidden = true; wbox.innerHTML = ""; }
       list.innerHTML = J.available
         ? '<div class="empty" style="border-style:dashed"><div class="k">Close auction · Empty</div><h2>' +
           pick("이 날은 조건에 맞는 종목이 없었어요", "해당일 후보가 없습니다") + "</h2><p>" +
@@ -1910,6 +2031,11 @@
       var ndHtml = jgNextDayCard(D.nextDay);
       nbox.hidden = !ndHtml;
       nbox.innerHTML = ndHtml;
+    }
+    if (wbox) {
+      var wkHtml = jgWeekCard(D.weekSummary);
+      wbox.hidden = !wkHtml;
+      wbox.innerHTML = wkHtml;
     }
 
     if (clock) {
@@ -2757,6 +2883,7 @@
           : pick("아님", "아님")) +
         "</div>" +
         jgNextDayBox(item) +
+        jgWeekBox(item) +
         '<div class="review-box"><b>' + pick("왜 뽑혔나", "추출 사유") + "</b>" +
         pick(
           "오늘 " + pct(item.changeRate) + " 오르면서 고가 " + (item.highPrice != null ? won(item.highPrice) + "원" : "") +
@@ -2770,8 +2897,8 @@
             " · 전일 수급 " + (item.supplySummary || "—") + (item.bothBuyPrev ? " (양매수)" : "")) +
         "</div>" +
         '<div class="review-box" style="border-left-color:var(--line)"><b>' + pick("이 자리, 이렇게 봐요", "전략 가정") + "</b>" +
-        pick("오늘 15:00~15:20 사이에 사서, 다음 날 시초나 오전에 파는 자리를 노리는 후보예요. 다음 날 아침에 어떻게 열리는지가 핵심이라, 다음 날 시초가·고가·종가 성과를 날짜별로 쌓아 보여 줘요.",
-          "15:00~15:20 진입 → 익일 시초~오전 청산 가정. 익일 성과(시초가·고가 +2% 도달·종가/현재가)는 해당일 확정 종가 기준으로 추적합니다. 거래비용 0.23%는 별도(차감 전)입니다.") +
+        pick("오늘 15:00~15:20 사이에 사서, 다음 날 시초나 오전에 파는 자리를 노리는 후보예요. 다음 날 아침에 어떻게 열리는지가 핵심이라, 다음 날 시초가·고가·종가 성과와 최대 5거래일 동안의 최고·최저·종가 흐름을 날짜별로 쌓아 보여 줘요.",
+          "15:00~15:20 진입 → 익일 시초~오전 청산 가정. 익일 성과(시초가·고가 +2% 도달·종가/현재가)에 더해 D+1~D+5 최고 도달(MFE)·최저 낙폭(MAE)·마지막 종가를 확정 종가 기준으로 추적합니다. 거래비용 0.23%는 별도(차감 전)입니다.") +
         "</div>";
     } else {
       html =
