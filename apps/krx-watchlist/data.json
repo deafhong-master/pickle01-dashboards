@@ -6,27 +6,27 @@
  "newsKeywords": {
   "date": "2026-12-29",
   "weekday": "화",
-  "session": "morning",
-  "sessionLabel": "아침 07:05",
-  "briefId": "2026-12-29-morning",
-  "title": "주야 12시간 브리핑 · 12/29(화) 아침",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2026-12-29-evening",
+  "title": "📰 주야 12시간 브리핑 · 12/29(화) 저녁",
   "keywords": [
-   "반도체",
-   "무역수지",
+   "코스피",
+   "한국은행",
    "유가"
   ],
   "items": [
    {
-    "keyword": "반도체",
-    "title": "반도체지수 반등(+0.84%)…단 CXMT 제외에 마이크론·하이닉스 ADR↓"
+    "keyword": "코스피",
+    "title": "배당락일·쿠바 공습 딛고 亞증시 동반 반등 · 외환스왑 연장"
    },
    {
-    "keyword": "무역수지",
-    "title": "美 11월 상품 무역적자 사상 최대(-1,627억 달러) · 국채 입찰 부진"
+    "keyword": "한국은행",
+    "title": "한국 기업 체감경기(CBSI) 2년 만 최대 하락 · 새해 전망 '비관'"
    },
    {
     "keyword": "유가",
-    "title": "쿠바발 불안 진정에 유가·금값 동반 하락…달러 강세만 남았다"
+    "title": "호르무즈 유조선 피격 경계에 유가·금 낮 동안 반등"
    }
   ],
   "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
