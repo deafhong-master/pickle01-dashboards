@@ -275,6 +275,39 @@
   }
   .checkpoint b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--dusk);margin-bottom:3px}
 
+  /* ── 🚦 매크로 신호등 (radar 가 있는 회차만) ──────────── */
+  .radar{
+    --rl:#B36B12; --rl-soft:#F6E6CB; --rl-ink:#7A4A06;
+    margin:10px 0 0;padding:9px 11px 10px;border-radius:10px;
+    border:1px solid color-mix(in srgb, var(--rl) 38%, transparent);
+    background:var(--rl-soft);
+  }
+  .radar.lv-green{--rl:#2E7D4F; --rl-soft:#E2F2E7; --rl-ink:#1F5F3A}
+  .radar.lv-yellow{--rl:#B36B12; --rl-soft:#F6E6CB; --rl-ink:#7A4A06}
+  .radar.lv-red{--rl:#B42318; --rl-soft:#FBE4E0; --rl-ink:#9A1C12}
+  @media (prefers-color-scheme: dark){
+    .radar.lv-green{--rl:#4FA376; --rl-soft:#152A1E; --rl-ink:#8FDDB0}
+    .radar.lv-yellow{--rl:#E5A45E; --rl-soft:#2C2318; --rl-ink:#F2C27F}
+    .radar.lv-red{--rl:#E0604F; --rl-soft:#33191A; --rl-ink:#FFA79A}
+  }
+  .radar .rhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .radar .rbadge{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.02em;
+    color:var(--rl-ink);background:color-mix(in srgb,var(--card) 82%, transparent);
+    border:1px solid var(--rl);border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap;
+  }
+  .radar .rtitle{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--rl-ink)}
+  .radar .rlines{margin:7px 0 0;display:flex;flex-direction:column;gap:4px}
+  .radar .rline{display:flex;align-items:baseline;gap:7px}
+  .radar .rk{
+    flex:0 0 auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;font-weight:600;
+    color:var(--rl-ink);border:1px solid color-mix(in srgb, var(--rl) 34%, transparent);
+    background:color-mix(in srgb,var(--card) 62%, transparent);
+    border-radius:4px;padding:1px 5px;white-space:nowrap;line-height:1.5;
+  }
+  .radar .rv{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+
   .notes{margin-top:10px;display:flex;flex-direction:column;gap:4px}
   .note{display:flex;gap:8px;font-size:12px;line-height:1.55;color:var(--ink3)}
   .note b{flex:0 0 auto;font-weight:600;color:var(--ink2)}
@@ -365,6 +398,11 @@
   var SESS = {
     morning: {label: "아침 07:05", icon: "🌅", cls: "morning"},
     evening: {label: "저녁 19:00", icon: "🌆", cls: "evening"}
+  };
+  var RADAR = {
+    green: {emoji: "🟢", label: "안정"},
+    yellow: {emoji: "🟡", label: "경계"},
+    red: {emoji: "🔴", label: "위험"}
   };
   var WD = ["일","월","화","수","목","금","토"];
   var S = {q: "", session: "all", date: "all", tag: null};
@@ -462,6 +500,7 @@
 
   function briefText(b){
     var parts = [b.date, b.title, b.summary, b.window, b._s.label];
+    if (b.radar) parts.push(b.radar.label, b.radar.summary, b.radar.meaning, b.radar.action);
     (b.schedule || []).forEach(function(s){ parts.push(s.time, s.event); });
     (b.notes || []).forEach(function(n){ parts.push(n.label, n.text); });
     (b.sources || []).forEach(function(s){ parts.push(s.name); });
@@ -532,6 +571,26 @@
     '</details>';
   }
 
+  function radarHtml(b){
+    var r = b && b.radar;
+    if (!r || typeof r !== "object") return "";
+    var lv = RADAR[r.level] ? r.level : "yellow";
+    var info = RADAR[lv];
+    var label = r.label || info.label;
+    var lines = "";
+    if (r.summary) lines += '<div class="rline"><span class="rk">신호</span><span class="rv">' + hl(r.summary) + '</span></div>';
+    if (r.meaning) lines += '<div class="rline"><span class="rk">의미</span><span class="rv">' + hl(r.meaning) + '</span></div>';
+    if (r.action)  lines += '<div class="rline"><span class="rk">체크포인트</span><span class="rv">' + hl(r.action) + '</span></div>';
+    if (!lines) return "";
+    return '<section class="radar lv-' + lv + '" aria-label="매크로 신호등">' +
+      '<div class="rhead">' +
+        '<span class="rbadge">' + info.emoji + ' ' + esc(label) + '</span>' +
+        '<span class="rtitle">🚦 매크로 신호등</span>' +
+      '</div>' +
+      '<div class="rlines">' + lines + '</div>' +
+    '</section>';
+  }
+
   function briefHtml(b){
     var q = S.q.trim().toLowerCase();
     var win = b.window ? '<div class="bwin">' + hl(b.window) + '</div>' : "";
@@ -571,6 +630,7 @@
         (b._latest ? '<span class="latest">LATEST</span>' : "") +
       '</div>' +
       win +
+      radarHtml(b) +
       '<h2 class="headline">' + hl(b.title) + '</h2>' +
       '<p class="summary">' + hl(b.summary) + '</p>' +
       (items ? '<div class="items">' + items + '</div>' : "") +
