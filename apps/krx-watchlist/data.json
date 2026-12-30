@@ -6,27 +6,27 @@
  "newsKeywords": {
   "date": "2026-12-30",
   "weekday": "수",
-  "session": "morning",
-  "sessionLabel": "아침 07:05",
-  "briefId": "2026-12-30-morning",
-  "title": "📰 주야 12시간 브리핑 · 12/30(수) 아침",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2026-12-30-evening",
+  "title": "주야 12시간 브리핑 · 12/30(수) 저녁",
   "keywords": [
-   "금리",
-   "나스닥",
-   "유가"
+   "코스피",
+   "한국은행",
+   "AI"
   ],
   "items": [
    {
-    "keyword": "금리",
-    "title": "미 7년물 국채 입찰 부진, 10년물 5.06%·달러 강세"
+    "keyword": "코스피",
+    "title": "2026년 폐장일: 코스피 -1.16%(연간 +22.9%) · 코스닥 +2.27%(연간 -15.8%)"
    },
    {
-    "keyword": "나스닥",
-    "title": "뉴욕증시 약보합, 필라델피아 반도체(SOX)만 -2.0% 하락"
+    "keyword": "한국은행",
+    "title": "한은 금리 전망 정면충돌: \"3.25%서 끝\" vs \"내년 1분기 추가 인상\""
    },
    {
-    "keyword": "유가",
-    "title": "유가·금은 임계치 아래로 진정, 호르무즈 기뢰 불씨는 여전"
+    "keyword": "AI",
+    "title": "금융위, 'AI 에이전트' 금융거래 내년 1분기 실증 착수"
    }
   ],
   "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
