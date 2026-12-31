@@ -6,27 +6,27 @@
  "newsKeywords": {
   "date": "2026-12-31",
   "weekday": "목",
-  "session": "morning",
-  "sessionLabel": "아침 07:05",
-  "briefId": "2026-12-31-morning",
-  "title": "📰 주야 12시간 브리핑 · 12/31(목) 아침",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2026-12-31-evening",
+  "title": "주야 12시간 브리핑 · 12/31(목) 저녁",
   "keywords": [
-   "금리",
-   "반도체",
-   "유가"
+   "환율",
+   "유가",
+   "아시아증시"
   ],
   "items": [
    {
-    "keyword": "금리",
-    "title": "연준 의사록 '빅스텝' 경고에 뉴욕증시 사흘째 하락·다우 5만선 붕괴"
-   },
-   {
-    "keyword": "반도체",
-    "title": "AI·반도체 악재 겹침: 오픈AI 자체 칩 보도·엔비디아 2.5%↓"
+    "keyword": "환율",
+    "title": "올해 마지막 원/달러 1,325.9원(-7.1원)…원/엔 19년 만의 최저"
    },
    {
     "keyword": "유가",
-    "title": "미 원유재고 +496만 배럴 급증…유가 2%대 하락·시카고 PMI 둔화"
+    "title": "중동 불안 재점화에 유가 하루 새 4% 급반등…금도 반등"
+   },
+   {
+    "keyword": "아시아증시",
+    "title": "아시아 연말 마감 혼조…중화권 연간 -9~-11%, 구리·보안주 급등"
    }
   ],
   "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
