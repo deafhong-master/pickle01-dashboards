@@ -6,27 +6,27 @@
  "newsKeywords": {
   "date": "2027-01-01",
   "weekday": "금",
-  "session": "morning",
-  "sessionLabel": "아침 07:05",
-  "briefId": "2027-01-01-morning",
-  "title": "주야 12시간 브리핑 · 1/1(금) 새해 아침",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2027-01-01-evening",
+  "title": "📰 주야 12시간 브리핑 · 1/1(금) 저녁",
   "keywords": [
-   "유가",
-   "국채금리",
-   "뉴욕증시"
+   "수출입",
+   "금리",
+   "관세"
   ],
   "items": [
    {
-    "keyword": "유가",
-    "title": "브렌트유 90달러·WTI 80달러 돌파, 구리 +10% 급등"
+    "keyword": "수출입",
+    "title": "한국 수출 사상 첫 1조 달러 돌파…반도체가 45% 견인"
    },
    {
-    "keyword": "국채금리",
-    "title": "미 10년물 금리 5.20% 급등…2년물도 4.98%"
+    "keyword": "금리",
+    "title": "5대 금융회장·전문가, 2027년 한은 기준금리 1~2회 추가 인상 우세"
    },
    {
-    "keyword": "뉴욕증시",
-    "title": "뉴욕증시 4일째 하락으로 2026년 마감…연간 한 자릿수 상승"
+    "keyword": "관세",
+    "title": "美 '정제 구리 15% 관세' 오늘 발효…대중국 칩 규제·중국 PMI 49.5 겹침"
    }
   ],
   "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
