@@ -6,27 +6,27 @@
  "newsKeywords": {
   "date": "2027-01-02",
   "weekday": "토",
-  "session": "morning",
-  "sessionLabel": "아침 07:05",
-  "briefId": "2027-01-02-morning",
-  "title": "📰 주야 12시간 브리핑 · 1/2(토) 아침",
+  "session": "evening",
+  "sessionLabel": "저녁 19:00",
+  "briefId": "2027-01-02-evening",
+  "title": "주야 12시간 브리핑 · 1/2(토) 저녁",
   "keywords": [
+   "이란",
    "반도체",
-   "관세",
    "코스피"
   ],
   "items": [
    {
-    "keyword": "반도체",
-    "title": "美 대중 AI칩 수출통제법 발효 + 중국 위안화 바스켓서 유로가 달러 첫 추월"
+    "keyword": "이란",
+    "title": "미·이스라엘 이란 실제 공습 재개…유조선 입항 금지·주말 유가 +7.8%"
    },
    {
-    "keyword": "관세",
-    "title": "트럼프, 캐나다산 차·부품 관세 25%→35% 인상…현대차·한국도 거론"
+    "keyword": "반도체",
+    "title": "삼성·SK 중국 공장 美 장비 연간 허가 12/31 만료…건별 심사 전환"
    },
    {
     "keyword": "코스피",
-    "title": "1/4(월) 새해 첫 거래 개막…삼성전자 잠정실적·CES 2027·美 NFP 대기"
+    "title": "증권가 유가 3단계 시나리오 & 코스피 신용융자 20조 원 경계"
    }
   ],
   "url": "pickle://mini-app?id=ad05b079-b60b-4daa-8f14-e34443f2aef5",
